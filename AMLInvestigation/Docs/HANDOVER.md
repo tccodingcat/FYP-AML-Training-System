@@ -2,7 +2,7 @@
 
 ## Current baseline
 
-Existing Unity project inspected on disk, with the latest `game dev` conversation and M10 documentation reconciled. It is not a new project. The local repository now has root commit `4bf05c8` on `main`, with `origin` set to `https://github.com/tccodingcat/FYP-AML-Training-System.git`. The remote push still needs verification. Preserve the project and do not reinitialize it. The [full technical handover](HANDOVER_FULL.md) is a dated 28 November snapshot and records the source, scoring, test and research details; its earlier Git-status statements predate this commit.
+Existing Unity project inspected on disk, with the latest `game dev` conversation and M10 documentation reconciled. It is not a new project. The repository is on `main` with `origin` set to `https://github.com/tccodingcat/FYP-AML-Training-System.git`; the initial baseline (`4bf05c8`) and detailed handover (`d540e44`) were pushed and verified against `origin/main`. Preserve the project and do not reinitialize it. The [full technical handover](HANDOVER_FULL.md) is a dated 28 November snapshot and records the source, scoring, test and research details; its earlier Git-status statements predate these commits.
 
 | Component | Current baseline |
 |---|---|

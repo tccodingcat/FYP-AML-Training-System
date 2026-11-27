@@ -4,8 +4,8 @@ Status labels: Done (evidence recorded), In progress, Pending approval, Pending 
 
 | Priority | Task | Current status / acceptance |
 |---|---|---|
-| P0 | Establish local repository baseline | In progress: inspect Git, preserve existing files, add shared docs and root allowlist. Review exact staged paths; commit only intended source/docs. |
-| P0 | Publish private remote | Pending owner action: create empty private GitHub repo, confirm URL/privacy, push only reviewed baseline. No external action is required for local prep. |
+| P0 | Establish local repository baseline | Done: source and shared docs committed on `main` at `4bf05c8`; detailed handover added at `d540e44`. |
+| P0 | Publish GitHub remote | Done: owner accepted Public visibility; `main` pushed to `tccodingcat/FYP-AML-Training-System`, and `origin/main` verified at `d540e44`. |
 | P0 | Reproducible baseline | Pending verification: check Unity project from clean checkout, pin editor/packages, run .NET harness and M10 build/player checks. Use isolated save fixtures. |
 | P1 | Complete full-marks explanation from current scoring rules | Pending: inspect policy, M8 cases and tests, distinguish current scenario-specific evidence/decision rules from historical builds. |
 | P1 | Physical input and second Windows machine check | Pending verification: user verifies real input, UI layout and standalone distribution without Unity Editor. |
