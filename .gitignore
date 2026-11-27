@@ -1,0 +1,20 @@
+# The existing Git root also contains academic/private files. Only the Unity
+# project and explicitly listed shared repository documents belong here.
+/*
+!/.gitignore
+!/README.md
+!/AGENTS.md
+!/AMLInvestigation/
+
+# Local/editor-specific settings and raw evidence remain on this machine.
+/AMLInvestigation/.vscode/
+/AMLInvestigation/Docs/TestEvidence/
+# Keep the existing AMLInvestigation/.gitignore (Unity caches, builds and tests).
+**/.DS_Store
+**/Thumbs.db
+**/.env
+**/.env.*
+**/*.pfx
+**/*.pem
+**/*.key
+

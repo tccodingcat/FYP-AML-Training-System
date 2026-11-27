@@ -1,0 +1,109 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1f739700c589404418b7479426f7f633, type: 3}
+  m_Name: M6-P-CLOSE
+  m_EditorClassIdentifier: Assembly-CSharp::AmlTrainer.Unity.ScenarioAsset
+  Definition:
+    Id: P-CLOSE
+    Version: M6.0
+    RuleVersion: M6.0
+    Title: Account P301 review
+    Brief: Review the payment alert. Use the account records to decide whether you
+      can explain the movement of funds or need more information.
+    Provenance: Fictional teaching dataset inspired by typologies discussed in the
+      FYP proposal. Names, amounts, dates, links and replies are invented, not evidence
+      from the original prosecution. Internal escalation only; not an STR or legal
+      advice.
+    IsNetwork: 0
+    IsPractice: 1
+    Accounts:
+    - Id: P301
+      Name: Jamie Cheung
+      Occupation: Engineer
+      MonthlyIncome: HKD 40,000
+      Purpose: Salary; planned property deposit
+      X: 0
+      Y: 0
+    Transactions:
+    - Id: PC-T1
+      From: Sale solicitor
+      To: P301
+      Time: 2026-09-01 10:00
+      Channel: Transfer
+      Narrative: Sale proceeds
+      Amount: 600000
+    - Id: PC-T2
+      From: P301
+      To: Purchase solicitor
+      Time: 2026-09-03 11:00
+      Channel: Transfer
+      Narrative: Documented deposit
+      Amount: 600000
+    Evidence:
+    - Id: PC-E1
+      Title: Profile and planned deposit
+      Body: Customer previously notified the bank of a property sale and planned
+        purchase deposit.
+      Source: Synthetic scenario record v1.0; amounts in HKD. Not an original case
+        exhibit.
+      InitiallyAvailable: 1
+    - Id: PC-E2
+      Title: Solicitor's completion statement
+      Body: '01 Sep / Sale solicitor / HKD 600,000 due to Jamie Cheung from the completed
+        sale.
+
+
+        03 Sep / Purchase solicitor / HKD 600,000 due from Jamie
+        Cheung for the deposit on a new property. Compare these dates, counterparties
+        and amounts with the two ledger entries.'
+      Source: Synthetic scenario record v1.0; amounts in HKD. Not an original case
+        exhibit.
+      InitiallyAvailable: 1
+    - Id: PC-E3
+      Title: Service preference
+      Body: Customer prefers mobile banking. This is not an adverse indicator.
+      Source: Synthetic scenario record v1.0; amounts in HKD. Not an original case
+        exhibit.
+      InitiallyAvailable: 1
+    Requests: []
+    Reasons:
+    - Id: profile
+      Label: Activity inconsistent with stated income/purpose
+    - Id: rapid
+      Label: Rapid onward movement of funds
+    - Id: legitimate
+      Label: Documented, plausible source and use of funds
+    - Id: gap
+      Label: A specific material information gap remains
+    Rules:
+    - Id: PC-R1
+      ReasonId: legitimate
+      Explanation: The known purpose and reconciled independent records provide a
+        plausible explanation in this limited teaching scenario.
+      Source: HKMA (2023), Guidance Paper on Transaction Monitoring, Transaction
+        Screening and Suspicious Transaction Reporting, section 2.1. https://www.hkma.gov.hk/media/eng/doc/key-information/guidelines-and-circular/2023/20230209e2a2.pdf
+        Numerical/time thresholds are scenario settings, not HKMA universal thresholds.
+      Requires:
+      - PC-E1
+      - PC-E2
+      Excludes: []
+      Evidence:
+      - PC-E1
+      - PC-E2
+    Policies:
+    - Requires: []
+      Excludes: []
+      Accepted: 00000000
+      AcceptedRequestIds: []
+      Explanation: Close this alert with the documented rationale; a large amount
+        alone is insufficient for escalation in this scenario.
+    RapidExamples: []

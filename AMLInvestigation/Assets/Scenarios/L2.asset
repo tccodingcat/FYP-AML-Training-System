@@ -1,0 +1,461 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1f739700c589404418b7479426f7f633, type: 3}
+  m_Name: L2
+  m_EditorClassIdentifier: Assembly-CSharp::AmlTrainer.Unity.ScenarioAsset
+  Definition:
+    Id: L2
+    Version: 1.0
+    RuleVersion: 1.0
+    Title: 02 / Following the network
+    Brief: Review five linked accounts in a fictional reduced network inspired by
+      the JUSTICEGATE typology. Trace funds, compare customer purposes, and distinguish
+      observed links from assumptions. Account links are generated only from the
+      30 listed transactions. Mark relevant accounts/routes and link your network
+      findings to evidence.
+    Provenance: Fictional teaching dataset inspired by typologies discussed in the
+      FYP proposal. Names, amounts, dates, links and replies are invented, not evidence
+      from the original prosecution. Internal escalation only; not an STR or legal
+      advice.
+    IsNetwork: 1
+    IsPractice: 0
+    Accounts:
+    - Id: A201
+      Name: Morgan Chan
+      Occupation: Student
+      MonthlyIncome: HKD 6,000
+      Purpose: Personal spending
+      X: 0.12
+      Y: 0.72
+    - Id: A202
+      Name: Riley Wong
+      Occupation: Shop assistant
+      MonthlyIncome: HKD 16,000
+      Purpose: Salary
+      X: 0.12
+      Y: 0.25
+    - Id: A203
+      Name: Harbour Supplies Ltd
+      Occupation: Small trader
+      MonthlyIncome: Declared sales HKD 80,000
+      Purpose: Supplier payments
+      X: 0.48
+      Y: 0.5
+    - Id: A204
+      Name: Taylor Ho
+      Occupation: Driver
+      MonthlyIncome: HKD 18,000
+      Purpose: Salary
+      X: 0.83
+      Y: 0.73
+    - Id: A205
+      Name: Quinn Lee
+      Occupation: Freelancer
+      MonthlyIncome: HKD 22,000
+      Purpose: Client payments
+      X: 0.83
+      Y: 0.25
+    Transactions:
+    - Id: N01
+      From: A201
+      To: A203
+      Time: 2026-09-14 09:00
+      Channel: Transfer
+      Narrative: Collection
+      Amount: 30000
+    - Id: N02
+      From: A202
+      To: A203
+      Time: 2026-09-14 09:05
+      Channel: Transfer
+      Narrative: Collection
+      Amount: 30000
+    - Id: N03
+      From: A203
+      To: A204
+      Time: 2026-09-14 09:20
+      Channel: Transfer
+      Narrative: Supplier stated
+      Amount: 35000
+    - Id: N04
+      From: A203
+      To: A205
+      Time: 2026-09-14 09:25
+      Channel: Transfer
+      Narrative: Supplier stated
+      Amount: 24000
+    - Id: N05
+      From: A204
+      To: A205
+      Time: 2026-09-14 09:40
+      Channel: Transfer
+      Narrative: Onward
+      Amount: 34000
+    - Id: N06
+      From: A201
+      To: A203
+      Time: 2026-09-15 09:00
+      Channel: Transfer
+      Narrative: Collection
+      Amount: 30000
+    - Id: N07
+      From: A202
+      To: A203
+      Time: 2026-09-15 09:05
+      Channel: Transfer
+      Narrative: Collection
+      Amount: 30000
+    - Id: N08
+      From: A203
+      To: A204
+      Time: 2026-09-15 09:20
+      Channel: Transfer
+      Narrative: Supplier stated
+      Amount: 35000
+    - Id: N09
+      From: A203
+      To: A205
+      Time: 2026-09-15 09:25
+      Channel: Transfer
+      Narrative: Supplier stated
+      Amount: 24000
+    - Id: N10
+      From: A204
+      To: A205
+      Time: 2026-09-15 09:40
+      Channel: Transfer
+      Narrative: Onward
+      Amount: 34000
+    - Id: N11
+      From: A201
+      To: A203
+      Time: 2026-09-16 09:00
+      Channel: Transfer
+      Narrative: Collection
+      Amount: 30000
+    - Id: N12
+      From: A202
+      To: A203
+      Time: 2026-09-16 09:05
+      Channel: Transfer
+      Narrative: Collection
+      Amount: 30000
+    - Id: N13
+      From: A203
+      To: A204
+      Time: 2026-09-16 09:20
+      Channel: Transfer
+      Narrative: Supplier stated
+      Amount: 35000
+    - Id: N14
+      From: A203
+      To: A205
+      Time: 2026-09-16 09:25
+      Channel: Transfer
+      Narrative: Supplier stated
+      Amount: 24000
+    - Id: N15
+      From: A204
+      To: A205
+      Time: 2026-09-16 09:40
+      Channel: Transfer
+      Narrative: Onward
+      Amount: 34000
+    - Id: N16
+      From: A201
+      To: A203
+      Time: 2026-09-17 09:00
+      Channel: Transfer
+      Narrative: Collection
+      Amount: 30000
+    - Id: N17
+      From: A202
+      To: A203
+      Time: 2026-09-17 09:05
+      Channel: Transfer
+      Narrative: Collection
+      Amount: 30000
+    - Id: N18
+      From: A203
+      To: A204
+      Time: 2026-09-17 09:20
+      Channel: Transfer
+      Narrative: Supplier stated
+      Amount: 35000
+    - Id: N19
+      From: A203
+      To: A205
+      Time: 2026-09-17 09:25
+      Channel: Transfer
+      Narrative: Supplier stated
+      Amount: 24000
+    - Id: N20
+      From: A204
+      To: A205
+      Time: 2026-09-17 09:40
+      Channel: Transfer
+      Narrative: Onward
+      Amount: 34000
+    - Id: N21
+      From: A201
+      To: A203
+      Time: 2026-09-18 09:00
+      Channel: Transfer
+      Narrative: Collection
+      Amount: 30000
+    - Id: N22
+      From: A202
+      To: A203
+      Time: 2026-09-18 09:05
+      Channel: Transfer
+      Narrative: Collection
+      Amount: 30000
+    - Id: N23
+      From: A203
+      To: A204
+      Time: 2026-09-18 09:20
+      Channel: Transfer
+      Narrative: Supplier stated
+      Amount: 35000
+    - Id: N24
+      From: A203
+      To: A205
+      Time: 2026-09-18 09:25
+      Channel: Transfer
+      Narrative: Supplier stated
+      Amount: 24000
+    - Id: N25
+      From: A204
+      To: A205
+      Time: 2026-09-18 09:40
+      Channel: Transfer
+      Narrative: Onward
+      Amount: 34000
+    - Id: N26
+      From: A201
+      To: A203
+      Time: 2026-09-19 09:00
+      Channel: Transfer
+      Narrative: Collection
+      Amount: 30000
+    - Id: N27
+      From: A202
+      To: A203
+      Time: 2026-09-19 09:05
+      Channel: Transfer
+      Narrative: Collection
+      Amount: 30000
+    - Id: N28
+      From: A203
+      To: A204
+      Time: 2026-09-19 09:20
+      Channel: Transfer
+      Narrative: Supplier stated
+      Amount: 35000
+    - Id: N29
+      From: A203
+      To: A205
+      Time: 2026-09-19 09:25
+      Channel: Transfer
+      Narrative: Supplier stated
+      Amount: 24000
+    - Id: N30
+      From: A204
+      To: A205
+      Time: 2026-09-19 09:40
+      Channel: Transfer
+      Narrative: Onward
+      Amount: 34000
+    Evidence:
+    - Id: L2-E1
+      Title: Customer profiles
+      Body: 'A201: student, 6,000/month. A202: shop assistant, 16,000. A203: small
+        trader, declared sales 80,000/month. A204: driver, 18,000. A205: freelancer,
+        22,000. All amounts HKD. No pooled collection service declared.'
+      Source: Synthetic scenario record v1.0; amounts in HKD. Not an original case
+        exhibit.
+      InitiallyAvailable: 1
+    - Id: L2-E2
+      Title: Linked transaction ledger
+      Body: 'Six cycles: A201->A203 30,000; A202->A203 30,000; A203->A204 35,000;
+        A203->A205 24,000; A204->A205 34,000. 30 transactions total. A203 receives
+        360,000 and sends 354,000 across six days. Review timestamps and routes.'
+      Source: Synthetic scenario record v1.0; amounts in HKD. Not an original case
+        exhibit.
+      InitiallyAvailable: 1
+    - Id: L2-E3
+      Title: Timing comparison
+      Body: In each cycle A201/A202 pay A203 at 09:00/09:05. A203 pays A204/A205
+        at 09:20/09:25. A204 pays A205 at 09:40. Sequence repeats on six days. Timing
+        supports coordination, but alone does not prove common ownership.
+      Source: Synthetic scenario record v1.0; amounts in HKD. Not an original case
+        exhibit.
+      InitiallyAvailable: 1
+    - Id: L2-E4
+      Title: Shared contact record
+      Body: A201, A202 and A203 declared the same contact phone in the synthetic
+        onboarding records. It is a corroborating link, not proof that they are one
+        person.
+      Source: Synthetic scenario record v1.0; amounts in HKD. Not an original case
+        exhibit.
+      InitiallyAvailable: 1
+    - Id: L2-E5
+      Title: Device review memo
+      Body: The same device identifier accessed A201 and A202 online banking within
+        the study window. The memo is a prewritten teaching record; no live tracking
+        service is connected.
+      Source: Synthetic scenario record v1.0; amounts in HKD. Not an original case
+        exhibit.
+      InitiallyAvailable: 1
+    - Id: L2-E6
+      Title: Cash-origin memo
+      Body: Prewritten investigator memo reports cash funding of A201 and A202 before
+        the displayed inter-account transactions. External cash legs are not included
+        in the 30-row network ledger. Source remains unclear.
+      Source: Synthetic scenario record v1.0; amounts in HKD. Not an original case
+        exhibit.
+      InitiallyAvailable: 1
+    - Id: L2-E7
+      Title: Virtual-asset onward memo
+      Body: A prewritten memo reports A205's later transfer to a virtual-asset service.
+        The external leg is not in the network ledger. Use of crypto by itself does
+        not prove laundering; assess the whole path.
+      Source: Synthetic scenario record v1.0; amounts in HKD. Not an original case
+        exhibit.
+      InitiallyAvailable: 1
+    - Id: L2-E8
+      Title: Trader's explanation
+      Body: A203 describes the receipts as sales collections and onward payments
+        as supplier settlement. No invoices or supplier agreements were provided
+        with the initial explanation.
+      Source: Synthetic scenario record v1.0; amounts in HKD. Not an original case
+        exhibit.
+      InitiallyAvailable: 1
+    - Id: L2-E9
+      Title: Account service preferences
+      Body: All five customers chose electronic statements. This common preference
+        is not meaningful independent evidence of common control.
+      Source: Synthetic scenario record v1.0; amounts in HKD. Not an original case
+        exhibit.
+      InitiallyAvailable: 1
+    - Id: L2-E10
+      Title: Requested contracts and invoices
+      Body: The company could not supply the requested underlying invoices or supplier
+        contracts. The profile mismatch, repeated routing and corroborating links
+        remain unresolved.
+      Source: Synthetic scenario record v1.0; amounts in HKD. Not an original case
+        exhibit.
+      InitiallyAvailable: 0
+    Requests:
+    - Id: contracts
+      Label: Request invoices and supplier contracts
+      Reply: Supporting records unavailable. L2-E10 added.
+      Reveals:
+      - L2-E10
+    Reasons:
+    - Id: profile
+      Label: Activity inconsistent with stated income/purpose
+    - Id: rapid
+      Label: Rapid onward movement of funds
+    - Id: network
+      Label: Connected accounts / common control
+    - Id: unsupported
+      Label: Explanation lacks supporting records
+    - Id: legitimate
+      Label: Documented, plausible source and use of funds
+    - Id: gap
+      Label: A specific material information gap remains
+    - Id: nationality
+      Label: Name or nationality alone proves laundering
+    - Id: amount
+      Label: Any large payment proves criminal activity
+    Rules:
+    - Id: L2-R1
+      ReasonId: profile
+      Explanation: Personal profiles and declared sales do not explain the scale
+        and pooled collection activity.
+      Source: HKMA (2023), Guidance Paper on Transaction Monitoring, Transaction
+        Screening and Suspicious Transaction Reporting, section 2.1. https://www.hkma.gov.hk/media/eng/doc/key-information/guidelines-and-circular/2023/20230209e2a2.pdf
+        Numerical/time thresholds are scenario settings, not HKMA universal thresholds.
+      Requires:
+      - L2-E1
+      - L2-E2
+      Excludes: []
+      Evidence:
+      - L2-E1
+      - L2-E2
+    - Id: L2-R2
+      ReasonId: rapid
+      Explanation: Repeated collection and redistribution within the same hour supports
+        a coordinated flow hypothesis.
+      Source: HKMA (2023), Guidance Paper on Transaction Monitoring, Transaction
+        Screening and Suspicious Transaction Reporting, section 2.1. https://www.hkma.gov.hk/media/eng/doc/key-information/guidelines-and-circular/2023/20230209e2a2.pdf
+        Numerical/time thresholds are scenario settings, not HKMA universal thresholds.
+      Requires:
+      - L2-E2
+      - L2-E3
+      Excludes: []
+      Evidence:
+      - L2-E2
+      - L2-E3
+    - Id: L2-R3
+      ReasonId: network
+      Explanation: Transaction paths plus shared contact/device data support an account-link
+        hypothesis; avoid claiming proven ownership.
+      Source: HKMA (2023), Guidance Paper on Transaction Monitoring, Transaction
+        Screening and Suspicious Transaction Reporting, section 2.1. https://www.hkma.gov.hk/media/eng/doc/key-information/guidelines-and-circular/2023/20230209e2a2.pdf
+        Numerical/time thresholds are scenario settings, not HKMA universal thresholds.
+      Requires:
+      - L2-E2
+      - L2-E4
+      - L2-E5
+      Excludes: []
+      Evidence:
+      - L2-E2
+      - L2-E4
+      - L2-E5
+    - Id: L2-R4
+      ReasonId: unsupported
+      Explanation: Assess unexplained cash origins, onward virtual-asset movement
+        and unsupported trading explanation together, not crypto alone.
+      Source: HKMA (2023), Guidance Paper on Transaction Monitoring, Transaction
+        Screening and Suspicious Transaction Reporting, section 2.1. https://www.hkma.gov.hk/media/eng/doc/key-information/guidelines-and-circular/2023/20230209e2a2.pdf
+        Numerical/time thresholds are scenario settings, not HKMA universal thresholds.
+      Requires:
+      - L2-E6
+      - L2-E7
+      - L2-E8
+      Excludes: []
+      Evidence:
+      - L2-E6
+      - L2-E7
+      - L2-E8
+    - Id: L2-R5
+      ReasonId: unsupported
+      Explanation: The inquiry did not resolve the missing commercial rationale.
+      Source: HKMA (2023), Guidance Paper on Transaction Monitoring, Transaction
+        Screening and Suspicious Transaction Reporting, section 2.1. https://www.hkma.gov.hk/media/eng/doc/key-information/guidelines-and-circular/2023/20230209e2a2.pdf
+        Numerical/time thresholds are scenario settings, not HKMA universal thresholds.
+      Requires:
+      - L2-E10
+      Excludes: []
+      Evidence:
+      - L2-E10
+    Policies:
+    - Requires: []
+      Excludes: []
+      Accepted: 0200000001000000
+      AcceptedRequestIds:
+      - contracts
+      Explanation: Refer the connected activity for internal review with a documented
+        path and supporting evidence. The targeted contracts request is also useful;
+        neither action declares guilt or files an external STR.

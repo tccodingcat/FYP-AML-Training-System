@@ -1,0 +1,431 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1f739700c589404418b7479426f7f633, type: 3}
+  m_Name: M6-L1
+  m_EditorClassIdentifier: Assembly-CSharp::AmlTrainer.Unity.ScenarioAsset
+  Definition:
+    Id: M6-L1
+    Version: M6.0
+    RuleVersion: M6.0
+    Title: Account A101 review
+    Brief: An alert was raised on 8 September. Compare the activity that day with
+      the customer's usual payments. If you identify rapid onward movement, pin a
+      receipt and the related outflow in Transactions. Cite the documents supporting
+      each finding before submitting your decision.
+    Provenance: Fictional teaching dataset inspired by typologies discussed in the
+      FYP proposal. Names, amounts, dates, links and replies are invented, not evidence
+      from the original prosecution. Internal escalation only; not an STR or legal
+      advice.
+    IsNetwork: 0
+    IsPractice: 0
+    Accounts:
+    - Id: A101
+      Name: Alex Lam (fictional)
+      Occupation: Part-time delivery worker
+      MonthlyIncome: HKD 12,000
+      Purpose: Salary and everyday spending
+      X: 0
+      Y: 0
+    Transactions:
+    - Id: T01
+      From: Remitter-1
+      To: A101
+      Time: 2026-09-08 09:00
+      Channel: FPS
+      Narrative: Third-party receipt
+      Amount: 40000
+    - Id: T02
+      From: A101
+      To: Cash
+      Time: 2026-09-08 09:20
+      Channel: ATM
+      Narrative: Cash withdrawal
+      Amount: 39000
+    - Id: T03
+      From: Remitter-2
+      To: A101
+      Time: 2026-09-08 10:00
+      Channel: FPS
+      Narrative: Third-party receipt
+      Amount: 40000
+    - Id: T04
+      From: A101
+      To: Recipient-2
+      Time: 2026-09-08 10:20
+      Channel: Transfer
+      Narrative: Outgoing bank transfer
+      Amount: 39000
+    - Id: T05
+      From: Remitter-3
+      To: A101
+      Time: 2026-09-08 11:00
+      Channel: FPS
+      Narrative: Third-party receipt
+      Amount: 40000
+    - Id: T06
+      From: A101
+      To: Cash
+      Time: 2026-09-08 11:20
+      Channel: ATM
+      Narrative: Cash withdrawal
+      Amount: 39000
+    - Id: T07
+      From: Remitter-4
+      To: A101
+      Time: 2026-09-08 12:00
+      Channel: FPS
+      Narrative: Third-party receipt
+      Amount: 40000
+    - Id: T08
+      From: A101
+      To: Recipient-4
+      Time: 2026-09-08 12:20
+      Channel: Transfer
+      Narrative: Outgoing bank transfer
+      Amount: 39000
+    - Id: T09
+      From: Remitter-5
+      To: A101
+      Time: 2026-09-08 13:00
+      Channel: FPS
+      Narrative: Third-party receipt
+      Amount: 40000
+    - Id: T10
+      From: A101
+      To: Cash
+      Time: 2026-09-08 13:20
+      Channel: ATM
+      Narrative: Cash withdrawal
+      Amount: 39000
+    - Id: T11
+      From: Remitter-6
+      To: A101
+      Time: 2026-09-08 14:00
+      Channel: FPS
+      Narrative: Third-party receipt
+      Amount: 40000
+    - Id: T12
+      From: A101
+      To: Recipient-6
+      Time: 2026-09-08 14:20
+      Channel: Transfer
+      Narrative: Outgoing bank transfer
+      Amount: 39000
+    - Id: T13
+      From: Remitter-7
+      To: A101
+      Time: 2026-09-08 15:00
+      Channel: FPS
+      Narrative: Third-party receipt
+      Amount: 40000
+    - Id: T14
+      From: A101
+      To: Cash
+      Time: 2026-09-08 15:20
+      Channel: ATM
+      Narrative: Cash withdrawal
+      Amount: 39000
+    - Id: T15
+      From: Employer
+      To: A101
+      Time: 2026-09-09 09:00
+      Channel: Payroll
+      Narrative: Monthly salary
+      Amount: 12000
+    - Id: B01
+      From: Employer
+      To: A101
+      Time: 2026-08-09 09:00
+      Channel: Payroll
+      Narrative: August salary
+      Amount: 12000
+    - Id: B02
+      From: A101
+      To: Market Lane Grocer
+      Time: 2026-08-10 18:32
+      Channel: Card
+      Narrative: Groceries
+      Amount: 186.4
+    - Id: B03
+      From: A101
+      To: City Transit
+      Time: 2026-08-11 07:48
+      Channel: Card
+      Narrative: Travel card top-up
+      Amount: 120
+    - Id: B04
+      From: A101
+      To: Harbour Mobile
+      Time: 2026-08-13 11:06
+      Channel: Direct debit
+      Narrative: Mobile plan
+      Amount: 88
+    - Id: B05
+      From: A101
+      To: Neighbourhood Pharmacy
+      Time: 2026-08-15 12:21
+      Channel: Card
+      Narrative: Pharmacy purchase
+      Amount: 134
+    - Id: B06
+      From: A101
+      To: Corner Cafe
+      Time: 2026-08-16 08:05
+      Channel: Card
+      Narrative: Breakfast
+      Amount: 36
+    - Id: B07
+      From: Sam W.
+      To: A101
+      Time: 2026-08-17 20:43
+      Channel: FPS
+      Narrative: 'Transfer reference: shared dinner'
+      Amount: 85.5
+    - Id: B08
+      From: A101
+      To: District Electric
+      Time: 2026-08-19 10:15
+      Channel: Direct debit
+      Narrative: Electricity bill
+      Amount: 315.6
+    - Id: B09
+      From: A101
+      To: City Books
+      Time: 2026-08-21 17:58
+      Channel: Card
+      Narrative: Books
+      Amount: 220
+    - Id: B10
+      From: A101
+      To: Station Supply
+      Time: 2026-08-23 13:10
+      Channel: Card
+      Narrative: Accessories
+      Amount: 64.5
+    - Id: B11
+      From: Station Supply
+      To: A101
+      Time: 2026-08-25 16:07
+      Channel: Refund
+      Narrative: Refund for purchase B10
+      Amount: 64.5
+    - Id: B12
+      From: A101
+      To: Market Lane Grocer
+      Time: 2026-08-28 19:22
+      Channel: Card
+      Narrative: Groceries
+      Amount: 273.8
+    - Id: B13
+      From: A101
+      To: Residential landlord
+      Time: 2026-09-01 08:12
+      Channel: Transfer
+      Narrative: September rent
+      Amount: 4500
+    - Id: B14
+      From: A101
+      To: City Transit
+      Time: 2026-09-03 07:41
+      Channel: Card
+      Narrative: Travel card top-up
+      Amount: 150
+    - Id: B15
+      From: A101
+      To: Noodle House
+      Time: 2026-09-05 19:04
+      Channel: Card
+      Narrative: Dinner
+      Amount: 78
+    - Id: B16
+      From: A101
+      To: Neighbourhood Pharmacy
+      Time: 2026-09-06 14:16
+      Channel: Card
+      Narrative: Pharmacy purchase
+      Amount: 112
+    - Id: B17
+      From: A101
+      To: Cash
+      Time: 2026-09-07 18:45
+      Channel: ATM
+      Narrative: Cash withdrawal
+      Amount: 400
+    - Id: B18
+      From: A101
+      To: Corner Cafe
+      Time: 2026-09-08 07:53
+      Channel: Card
+      Narrative: Breakfast
+      Amount: 42
+    - Id: B19
+      From: A101
+      To: Market Lane Grocer
+      Time: 2026-09-09 18:22
+      Channel: Card
+      Narrative: Groceries
+      Amount: 214.2
+    - Id: B20
+      From: Lee C.
+      To: A101
+      Time: 2026-09-10 20:11
+      Channel: FPS
+      Narrative: 'Transfer reference: shared meal'
+      Amount: 110
+    Evidence:
+    - Id: L1-E1
+      Title: Customer onboarding profile
+      Body: 'A101: Alex Lam, part-time delivery worker. Declared monthly income HKD
+        12,000. Expected use: salary and personal spending. No trading business declared.'
+      Source: Synthetic scenario record v1.0; amounts in HKD. Not an original case
+        exhibit.
+      InitiallyAvailable: 1
+    - Id: L1-E2
+      Title: Account statement
+      Body: 'A101 / 09 Aug to 10 Sep 2026 / HKD
+
+
+        The Transactions tab contains
+        all 35 posted entries for this statement. Each entry lists its posting time,
+        amount, direction, channel and counterparty. Compare alert-day entries with
+        the customer''s other activity.'
+      Source: Synthetic scenario record v1.0; amounts in HKD. Not an original case
+        exhibit.
+      InitiallyAvailable: 1
+    - Id: L1-E3
+      Title: Declared account purpose
+      Body: At onboarding the customer expected one salary credit monthly, ordinary
+        shopping and rent. No third-party collection arrangement or merchant activity
+        was declared.
+      Source: Synthetic scenario record v1.0; amounts in HKD. Not an original case
+        exhibit.
+      InitiallyAvailable: 1
+    - Id: L1-E4
+      Title: Customer explanation
+      Body: 'Customer says: ''Friends asked me to receive money and pass it on. I
+        keep a small fee.'' No invoices, employment agreement or relationship records
+        accompany this unsolicited explanation.'
+      Source: Synthetic scenario record v1.0; amounts in HKD. Not an original case
+        exhibit.
+      InitiallyAvailable: 1
+    - Id: L1-E5
+      Title: Branch accessibility note
+      Body: Customer uses a branch close to public transport. This is an ordinary
+        service preference and provides no independent evidence of illicit activity.
+      Source: Synthetic scenario record v1.0; amounts in HKD. Not an original case
+        exhibit.
+      InitiallyAvailable: 1
+    - Id: L1-E6
+      Title: Supporting records
+      Body: Requested relationship details and invoices could not be provided. This
+        does not prove a crime. It does not resolve the mismatch or rapid pass-through
+        pattern.
+      Source: Synthetic scenario record v1.0; amounts in HKD. Not an original case
+        exhibit.
+      InitiallyAvailable: 0
+    Requests:
+    - Id: support
+      Label: Ask for invoices and relationship details
+      Reply: The customer could not provide the requested invoices or relationship
+        records. The branch recorded this outcome in E6.
+      Reveals:
+      - L1-E6
+    - Id: occupation
+      Label: Confirm current occupation
+      Reply: Customer confirms delivery work; no change to the declared profile.
+      Reveals: []
+    Reasons:
+    - Id: profile
+      Label: Activity inconsistent with stated income/purpose
+    - Id: rapid
+      Label: Rapid onward movement of funds
+    - Id: unsupported
+      Label: Explanation lacks supporting records
+    - Id: amount
+      Label: Any large payment proves criminal activity
+    Rules:
+    - Id: L1-R1
+      ReasonId: profile
+      Explanation: Compare HKD 280,000 third-party inflows with HKD 12,000 monthly
+        income and personal account purpose.
+      Source: HKMA (2023), Guidance Paper on Transaction Monitoring, Transaction
+        Screening and Suspicious Transaction Reporting, section 2.1. https://www.hkma.gov.hk/media/eng/doc/key-information/guidelines-and-circular/2023/20230209e2a2.pdf
+        Numerical/time thresholds are scenario settings, not HKMA universal thresholds.
+      Requires:
+      - L1-E1
+      - L1-E2
+      - L1-E3
+      Excludes: []
+      Evidence:
+      - L1-E1
+      - L1-E2
+      - L1-E3
+    - Id: L1-R2
+      ReasonId: rapid
+      Explanation: Repeated outward movement within 20 minutes is a scenario-specific
+        pass-through pattern, not a universal legal threshold.
+      Source: HKMA (2023), Guidance Paper on Transaction Monitoring, Transaction
+        Screening and Suspicious Transaction Reporting, section 2.1. https://www.hkma.gov.hk/media/eng/doc/key-information/guidelines-and-circular/2023/20230209e2a2.pdf
+        Numerical/time thresholds are scenario settings, not HKMA universal thresholds.
+      Requires:
+      - L1-E2
+      Excludes: []
+      Evidence:
+      - L1-E2
+    - Id: L1-R3
+      ReasonId: unsupported
+      Explanation: The fee-based receipt explanation is not supported by records;
+        uncertainty is not proof of a crime.
+      Source: HKMA (2023), Guidance Paper on Transaction Monitoring, Transaction
+        Screening and Suspicious Transaction Reporting, section 2.1. https://www.hkma.gov.hk/media/eng/doc/key-information/guidelines-and-circular/2023/20230209e2a2.pdf
+        Numerical/time thresholds are scenario settings, not HKMA universal thresholds.
+      Requires:
+      - L1-E4
+      Excludes: []
+      Evidence:
+      - L1-E4
+    - Id: L1-R4
+      ReasonId: unsupported
+      Explanation: The requested supporting records were unavailable and the existing
+        concerns remain unresolved.
+      Source: HKMA (2023), Guidance Paper on Transaction Monitoring, Transaction
+        Screening and Suspicious Transaction Reporting, section 2.1. https://www.hkma.gov.hk/media/eng/doc/key-information/guidelines-and-circular/2023/20230209e2a2.pdf
+        Numerical/time thresholds are scenario settings, not HKMA universal thresholds.
+      Requires:
+      - L1-E6
+      Excludes: []
+      Evidence:
+      - L1-E6
+    Policies:
+    - Requires: []
+      Excludes: []
+      Accepted: 0200000001000000
+      AcceptedRequestIds:
+      - support
+      Explanation: Available profile, ledger and explanation justify internal escalation.
+        The targeted supporting-record request is also useful, but need not delay
+        referral. Closing leaves the documented concerns unresolved.
+    RapidExamples:
+    - Receipt: T01
+      Outflow: T02
+    - Receipt: T03
+      Outflow: T04
+    - Receipt: T05
+      Outflow: T06
+    - Receipt: T07
+      Outflow: T08
+    - Receipt: T09
+      Outflow: T10
+    - Receipt: T11
+      Outflow: T12
+    - Receipt: T13
+      Outflow: T14

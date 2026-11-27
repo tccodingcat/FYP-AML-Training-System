@@ -1,0 +1,268 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1f739700c589404418b7479426f7f633, type: 3}
+  m_Name: M2-L1
+  m_EditorClassIdentifier: Assembly-CSharp::AmlTrainer.Unity.ScenarioAsset
+  Definition:
+    Id: M2-L1
+    Version: M2.1
+    RuleVersion: M2.1
+    Title: The pass-through account
+    Brief: You are reviewing an alert on personal account A101. Compare the customer's
+      declared profile with the movement of funds and their explanation. Link your
+      findings to documents, then decide whether to close the alert or refer it for
+      internal review.
+    Provenance: Fictional teaching dataset inspired by typologies discussed in the
+      FYP proposal. Names, amounts, dates, links and replies are invented, not evidence
+      from the original prosecution. Internal escalation only; not an STR or legal
+      advice.
+    IsNetwork: 0
+    IsPractice: 0
+    Accounts:
+    - Id: A101
+      Name: Alex Lam (fictional)
+      Occupation: Part-time delivery worker
+      MonthlyIncome: HKD 12,000
+      Purpose: Salary and everyday spending
+      X: 0
+      Y: 0
+    Transactions:
+    - Id: T01
+      From: Remitter-1
+      To: A101
+      Time: 2026-09-08 09:00
+      Channel: FPS
+      Narrative: Third-party receipt
+      Amount: 40000
+    - Id: T02
+      From: A101
+      To: Cash
+      Time: 2026-09-08 09:20
+      Channel: ATM
+      Narrative: Onward movement
+      Amount: 39000
+    - Id: T03
+      From: Remitter-2
+      To: A101
+      Time: 2026-09-08 10:00
+      Channel: FPS
+      Narrative: Third-party receipt
+      Amount: 40000
+    - Id: T04
+      From: A101
+      To: Recipient-2
+      Time: 2026-09-08 10:20
+      Channel: Transfer
+      Narrative: Onward movement
+      Amount: 39000
+    - Id: T05
+      From: Remitter-3
+      To: A101
+      Time: 2026-09-08 11:00
+      Channel: FPS
+      Narrative: Third-party receipt
+      Amount: 40000
+    - Id: T06
+      From: A101
+      To: Cash
+      Time: 2026-09-08 11:20
+      Channel: ATM
+      Narrative: Onward movement
+      Amount: 39000
+    - Id: T07
+      From: Remitter-4
+      To: A101
+      Time: 2026-09-08 12:00
+      Channel: FPS
+      Narrative: Third-party receipt
+      Amount: 40000
+    - Id: T08
+      From: A101
+      To: Recipient-4
+      Time: 2026-09-08 12:20
+      Channel: Transfer
+      Narrative: Onward movement
+      Amount: 39000
+    - Id: T09
+      From: Remitter-5
+      To: A101
+      Time: 2026-09-08 13:00
+      Channel: FPS
+      Narrative: Third-party receipt
+      Amount: 40000
+    - Id: T10
+      From: A101
+      To: Cash
+      Time: 2026-09-08 13:20
+      Channel: ATM
+      Narrative: Onward movement
+      Amount: 39000
+    - Id: T11
+      From: Remitter-6
+      To: A101
+      Time: 2026-09-08 14:00
+      Channel: FPS
+      Narrative: Third-party receipt
+      Amount: 40000
+    - Id: T12
+      From: A101
+      To: Recipient-6
+      Time: 2026-09-08 14:20
+      Channel: Transfer
+      Narrative: Onward movement
+      Amount: 39000
+    - Id: T13
+      From: Remitter-7
+      To: A101
+      Time: 2026-09-08 15:00
+      Channel: FPS
+      Narrative: Third-party receipt
+      Amount: 40000
+    - Id: T14
+      From: A101
+      To: Cash
+      Time: 2026-09-08 15:20
+      Channel: ATM
+      Narrative: Onward movement
+      Amount: 39000
+    - Id: T15
+      From: Employer
+      To: A101
+      Time: 2026-09-09 09:00
+      Channel: Payroll
+      Narrative: Monthly salary
+      Amount: 12000
+    Evidence:
+    - Id: L1-E1
+      Title: Customer profile
+      Body: 'A101: Alex Lam, part-time delivery worker. Declared monthly income HKD
+        12,000. Expected use: salary and personal spending. No trading business declared.'
+      Source: Synthetic scenario record v1.0; amounts in HKD. Not an original case
+        exhibit.
+      InitiallyAvailable: 1
+    - Id: L1-E2
+      Title: Transaction summary
+      Body: '08 Sep 2026 / Account A101 / Amounts in HKD
+
+
+        Seven different
+        remitters each paid in 40,000: total 280,000.
+
+
+        Each receipt was
+        followed 20 minutes later by a 39,000 cash withdrawal or transfer. Total
+        outward movement: 273,000.
+
+
+        A separate 12,000 salary credit arrived
+        the next day.
+
+
+        This is a summary of the 15 synthetic ledger entries.
+        Timing and amounts are scenario settings.'
+      Source: Synthetic scenario record v1.0; amounts in HKD. Not an original case
+        exhibit.
+      InitiallyAvailable: 1
+    - Id: L1-E4
+      Title: Customer explanation
+      Body: 'Customer says: ''Friends asked me to receive money and pass it on. I
+        keep a small fee.'' No invoices, employment agreement or relationship records
+        accompany this unsolicited explanation.'
+      Source: Synthetic scenario record v1.0; amounts in HKD. Not an original case
+        exhibit.
+      InitiallyAvailable: 1
+    - Id: L1-E6
+      Title: Supporting-document reply
+      Body: Requested relationship details and invoices could not be provided. This
+        does not prove a crime. It does not resolve the mismatch or rapid pass-through
+        pattern.
+      Source: Synthetic scenario record v1.0; amounts in HKD. Not an original case
+        exhibit.
+      InitiallyAvailable: 0
+    Requests:
+    - Id: support
+      Label: Ask for invoices and relationship details
+      Reply: The customer could not provide invoices or relationship records. E4
+        has been added to the folder. This does not prove a crime; assess it alongside
+        the existing evidence. Return to the investigation before making a final
+        decision.
+      Reveals:
+      - L1-E6
+    Reasons:
+    - Id: profile
+      Label: Activity does not match the declared profile
+    - Id: rapid
+      Label: Funds move out rapidly after receipt
+    - Id: unsupported
+      Label: The explanation lacks supporting records
+    - Id: amount
+      Label: A large payment alone proves a crime
+    Rules:
+    - Id: L1-R1
+      ReasonId: profile
+      Explanation: Compare HKD 280,000 third-party inflows with HKD 12,000 monthly
+        income and personal account purpose.
+      Source: HKMA (2023), Guidance Paper on Transaction Monitoring, Transaction
+        Screening and Suspicious Transaction Reporting, section 2.1. https://www.hkma.gov.hk/media/eng/doc/key-information/guidelines-and-circular/2023/20230209e2a2.pdf
+        Numerical/time thresholds are scenario settings, not HKMA universal thresholds.
+      Requires:
+      - L1-E1
+      - L1-E2
+      Excludes: []
+      Evidence:
+      - L1-E1
+      - L1-E2
+    - Id: L1-R2
+      ReasonId: rapid
+      Explanation: Repeated outward movement within 20 minutes is a scenario-specific
+        pass-through pattern, not a universal legal threshold.
+      Source: HKMA (2023), Guidance Paper on Transaction Monitoring, Transaction
+        Screening and Suspicious Transaction Reporting, section 2.1. https://www.hkma.gov.hk/media/eng/doc/key-information/guidelines-and-circular/2023/20230209e2a2.pdf
+        Numerical/time thresholds are scenario settings, not HKMA universal thresholds.
+      Requires:
+      - L1-E2
+      Excludes: []
+      Evidence:
+      - L1-E2
+    - Id: L1-R3
+      ReasonId: unsupported
+      Explanation: The fee-based receipt explanation is not supported by records;
+        uncertainty is not proof of a crime.
+      Source: HKMA (2023), Guidance Paper on Transaction Monitoring, Transaction
+        Screening and Suspicious Transaction Reporting, section 2.1. https://www.hkma.gov.hk/media/eng/doc/key-information/guidelines-and-circular/2023/20230209e2a2.pdf
+        Numerical/time thresholds are scenario settings, not HKMA universal thresholds.
+      Requires:
+      - L1-E4
+      Excludes: []
+      Evidence:
+      - L1-E4
+    - Id: L1-R4
+      ReasonId: unsupported
+      Explanation: The requested supporting records were unavailable and the existing
+        concerns remain unresolved.
+      Source: HKMA (2023), Guidance Paper on Transaction Monitoring, Transaction
+        Screening and Suspicious Transaction Reporting, section 2.1. https://www.hkma.gov.hk/media/eng/doc/key-information/guidelines-and-circular/2023/20230209e2a2.pdf
+        Numerical/time thresholds are scenario settings, not HKMA universal thresholds.
+      Requires:
+      - L1-E6
+      Excludes: []
+      Evidence:
+      - L1-E6
+    Policies:
+    - Requires: []
+      Excludes: []
+      Accepted: 0200000001000000
+      AcceptedRequestIds:
+      - support
+      Explanation: Available profile, ledger and explanation justify internal escalation.
+        The targeted supporting-record request is also useful, but need not delay
+        referral. Closing leaves the documented concerns unresolved.

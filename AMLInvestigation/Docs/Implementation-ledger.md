@@ -1,0 +1,84 @@
+# Implementation ledger — approved FYP plan, 21 October 2026
+
+25 November M10: user requested right-click save deletion, title-end inline rename
+and removal of Continue Autosave. Delivered as Builds/M10/Windows/Northline-M10.exe.
+Rename preserves progress, identity and timestamp. Deletion confirms first and
+removes the slot's backup; completed assessments remain separate. Autosave uses
+the standard select-and-load flow. Unity: 0 errors/warnings. Core: 69 passed.
+Final player runs at both resolutions total 1,398 checks and 180 virtual pointer
+clicks, including rename/deletion persistence after restart. See M10-save-management.md.
+
+25 November M9: user requested Home, level selection, multiple manual saves and
+clarified that Autosave must overwrite a single rolling slot. Delivered as
+Builds/M9/Windows/Northline-M9.exe. Explicit SAVE GAME creates manual snapshots;
+completion records remain separate and can be viewed per game or across games.
+Unity: 0 errors/warnings. Core: 66 passed. At 1366x768 and 1920x1080 the final
+standalone runs total 980 checks and 126 virtual pointer clicks, including
+fresh-process corrupt-primary recovery, write-failure retry and record isolation.
+See M9-home-and-saves.md for storage, behaviour and input-testing limits.
+
+25 November M8: user approved bulk selection, pinned transaction extracts and marks
+for linking correct transactions to correct findings. Delivered separately as
+Builds/M8/Windows/Northline-M8.exe. Build: 0 errors/warnings. Core: 58 passed.
+At both resolutions: 1,813 checks and 174 virtual pointer clicks; fresh-player
+backup/reload also verifies 14 pinned IDs and 28 transaction-reason links.
+See M8-transactions.md for the 12-document/8-transaction linking rubric and scope.
+
+25 November M7: user authorized the filter, navigation and durable-progression
+improvements. Latest player is Builds/M7/Windows/Northline-M7.exe. Unity build
+succeeded with 0 errors/warnings; 50 core tests passed; at both resolutions the
+final standalone run passed 1,309 checks and 134 virtual pointer clicks, followed
+by successful four-attempt backup/reload verification. Screenshots were reviewed.
+See M7-improvements.md for scope, evidence, and physical-input test boundaries.
+Older milestone gates below are historical; M7 physical playtesting remains useful.
+
+3 November M2 handoff: user accepted M1 and authorized the first synthetic case
+loop. M2.1 delivered under Builds/M2/Windows with its own scene and scenario asset.
+37 core tests pass; final 1366x768 and 1920x1080 runs each pass 197 integration
+assertions. Build has 0 errors/warnings. Includes linked findings, a nonterminal
+one-time request, deterministic feedback and clean replay. Physical input is
+pending user acceptance. See M2-first-case.md; no M3 work before user feedback.
+
+3 November milestone handoff: user accepted M0 and authorized M1. M1.1 bank
+counter build delivered separately under Builds/M1/Windows. Final build has
+0 errors/warnings; 54 integration checks pass at each of 1366x768 and 1920x1080.
+Rendered screenshots were inspected. Manual M1 input acceptance is pending;
+see M1-bank-counter.md. Do not start M2 before user feedback.
+
+3 November update: the user requested a staged rebuild, starting with an
+independent M0 input demo, followed by a seated low-poly bank counter for Level 1.
+Do not modify the proposal or begin M1 before M0 user acceptance. Track this work
+in `M0-input-demo.md`. The historical "real-control" smoke claim below was
+overstated: RuntimeSmoke invokes callbacks directly and does not test real input.
+
+Authority: user's two-level AML implementation plan in this chat.
+
+Tasks: (1) pure C# scenario/session/policy tests; (2) persistence and export;
+(3) uGUI investigation and network; (4) Unity scene/assets/build;
+(5) documentation/proposal alignment and verification.
+
+Preflight: scenario IDs and evidence IDs are shared by session, policy, UI and records.
+Requests are nonterminal; only Close/Escalate complete attempts. Request decisions
+receive formative evaluation snapshots but do not unlock levels or add score.
+
+Ruling: existing repository has no commits, so a linked worktree has no baseline.
+Use the new local codex/aml-investigation branch and a separate AMLInvestigation
+directory; preserve all existing documents. Cost: same checkout rather than worktree.
+
+Ruling: exact Editor pinned to 6000.3.27f1 from Unity release feed. Install approved
+by user; user handles Hub authentication/licensing. Do not substitute Unity 2022.
+
+Ruling: prepare source while Editor downloads; generate the official template in a
+temporary workspace and merge its previously absent configuration into the project.
+No package manifest hand editing. Cost: explicit bootstrap step before Editor use.
+
+Research participants, external-machine checks and actual study results remain
+pending human participation; templates are not findings.
+
+22 October 2026 completion evidence: 24/24 deterministic core tests passed; Unity
+scene preparation completed without compile errors; Windows x64 build completed
+with zero errors and zero warnings; real-control smoke tests passed at 1366 × 768
+and 1920 × 1080. Both screenshots were visually checked for clipping, graph-route
+consistency and control contrast. The implemented proposal copy was updated through
+section 3.6, its fields/contents were refreshed in Word, and all 17 rendered pages
+were visually inspected. Human study and a second Windows machine remain external.

@@ -1,0 +1,115 @@
+# AML Investigation Trainer
+
+Latest work (25 November 2026): M10 adds right-click save deletion and inline title
+renaming. Select Autosave and use LOAD SELECTED; the separate Continue Autosave
+button has been removed. Completed assessment records remain separate from saves.
+See `Docs/M10-save-management.md`; M9's single rolling Autosave and independent
+manual snapshots, and M8's transaction evidence and scoring, are retained.
+Latest milestone player: `Builds/M10/Windows/Northline-M10.exe`.
+Verified: 0 Unity build errors/warnings, 69 core tests, and 1,398 player checks
+across 1366x768 and 1920x1080, including fresh-process save recovery.
+
+Offline English-language Windows training prototype for the FYP. All customer and
+transaction records are fictional. Escalation means **internal review**, not filing
+an STR, and the game is not legal advice or a production monitoring system.
+
+## Run
+
+Open `Builds/M10/Windows/Northline-M10.exe` for the latest seated investigation desk.
+The original prototype remains under `Builds/Windows/AMLInvestigation.exe`. Keep
+the executable beside its `_Data` folder, UnityPlayer.dll and other build files.
+Do not distribute only the `.exe`.
+
+For development, open this folder in Unity **6000.3.27f1**. Let package imports finish.
+Open `Assets/Scenes/M10SaveManagement.unity`, then Play. Use **AML > M10 > Build save management**
+for the latest standalone build. Earlier milestone preparation regenerates scenario assets from
+`ScenarioCatalog`, so source-controlled case changes remain reproducible. Edit the
+catalog and increment its scenario/rule version before regenerating changed content.
+
+## Play
+
+For M10: enter an anonymous player code and APPLY. Choose NEW GAME or select
+any save, including Autosave, and LOAD SELECTED to return to it. HOME saves
+current progress. SAVE GAME creates an independent manual snapshot. A101 is followed
+by practice P301 and P401, unlocked per game after durable completions. The network
+Level 2 described below belongs to the original prototype, not the M10 desk.
+Right-click a save row to delete it after confirmation. Click EDIT after its title
+to rename it; Enter saves the title, Escape or clicking away cancels.
+
+Original prototype flow:
+
+1. Enter an anonymous participant code, not a real name. Begin Level 1.
+2. Read the brief. Freely switch Profile, Transactions and Evidence. Use the
+   transaction filters to inspect accounts, channels and minimum amounts.
+3. Open evidence and choose Cite where relevant. Opening is recorded but is not
+   awarded understanding points.
+4. In Notebook, select reasons and pair each with cited evidence. Optional notes
+   are stored for human review and do not receive semantic grading.
+5. Request Information opens a list of specific requests. Each can be made once;
+   the scripted reply may unlock new evidence. Return to the investigation.
+6. Choose Close Alert or Escalate and submit. Read the score breakdown and rule
+   explanations. Acknowledge feedback to unlock Level 2, regardless of score.
+7. Replay creates a fresh attempt. Earlier results remain in History.
+
+Level 2 adds a fixed-layout account graph. Select an account for its graph detail,
+select a route to filter its supporting transactions, and mark accounts/routes.
+Marks are recorded for analysis; they do not independently grant points.
+
+The two Practice cases illustrate a documented legitimate payment and a targeted
+information request. These are invented teaching variations, not original case facts.
+
+## Score
+
+In M8, the existing 20 linking points comprise 12 for documents and 8 for
+correct transaction-to-finding links. Pinning alone earns no credit. Incorrect
+transaction links cost 2 transaction points each, clamped at zero. See the M8
+notes for the authored support requirements; earlier builds retain their own rules.
+
+Evidence 25; reasons 25; appropriate action 30; evidence-reason pairs 20.
+Within each component, correct selections receive a proportional share of the
+maximum, rounded away from zero at a midpoint. Irrelevant/unavailable evidence costs
+5 evidence points; unsupported reasons cost 10 reason points; invalid pairings cost
+5 pairing points. Components are clamped to their ranges. Selecting everything is
+not an effective strategy. Only currently available evidence activates requirements.
+
+Requests are nonterminal formative decisions. Their submission and evaluation
+snapshots are saved with the final attempt, never accumulated into its score.
+The final result assesses the final decision and the evidence available at that time.
+In the request practice only the specific invoice request earns appropriate-action
+credit; generic requests do not.
+
+## Records and privacy
+
+Records are local JSON under Unity's `Application.persistentDataPath`, normally
+`%USERPROFILE%/AppData/LocalLow/FYP/Northline AML Trainer/Attempts` for M9 on Windows.
+Each completed attempt records code, versions, UTC timestamps, viewed evidence,
+requests, selections, pairings, optional notes, marks and scores. No network upload,
+login or leaderboard is implemented. M9 supports mid-investigation resume under
+the separate Saves folder with one rolling Autosave and explicit manual entries.
+
+M9 history shows first and best results per code, game and scenario. Export writes a CSV
+summary and full JSON records to a timestamped folder under the same data directory.
+CSV free text is escaped against spreadsheet formula interpretation. Handle exports
+according to your approved study protocol. Do not enter confidential banking data.
+
+If saving fails, the result remains in memory and a visible Retry Save option is
+available. Retry before exiting. Corrupt records are skipped with a warning and
+left untouched; `.bak` retains the prior version of a replaced attempt record.
+
+## Tests and architecture
+
+With .NET 10 SDK: `dotnet run --project Tests/CoreTests.csproj -p:UseSharedCompilation=false`.
+This executes the same C# policy/session/storage/catalog files compiled by Unity,
+not a separately implemented scoring model. Unity runtime smoke testing is opt-in
+with `--aml-smoke`; it exercises actual named controls and writes results under
+`persistentDataPath/Smoke`. See `Docs/Verification.md` for actual status.
+
+- `Assets/Scripts/Core`: serializable models; deterministic policy; sessions; JSON
+  storage adapter; synthetic scenario factory. No Unity references.
+- `Assets/Scripts/Unity`: ScriptableObject adapter and uGUI/TMP presentation.
+- `Assets/Editor/ProjectSetup.cs`: reproducible scene/data setup and Windows build.
+- `Docs`: requirements, rules, study protocol and validation record.
+
+Game scores are not independent learning-test scores. Participant recruitment,
+study approval, pilot testing and a no-Editor Windows-machine acceptance check
+must be completed before claiming the full research project is finished.

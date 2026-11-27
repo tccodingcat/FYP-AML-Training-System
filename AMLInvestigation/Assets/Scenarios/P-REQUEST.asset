@@ -1,0 +1,143 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1f739700c589404418b7479426f7f633, type: 3}
+  m_Name: P-REQUEST
+  m_EditorClassIdentifier: Assembly-CSharp::AmlTrainer.Unity.ScenarioAsset
+  Definition:
+    Id: P-REQUEST
+    Version: 1.0
+    RuleVersion: 1.0
+    Title: Practice / The missing invoice
+    Brief: 'Fictional teaching variation: an expected business payment has an abbreviated
+      reference. Decide what specific information is needed. A request returns you
+      to the case; reassess after the reply.'
+    Provenance: Fictional teaching dataset inspired by typologies discussed in the
+      FYP proposal. Names, amounts, dates, links and replies are invented, not evidence
+      from the original prosecution. Internal escalation only; not an STR or legal
+      advice.
+    IsNetwork: 0
+    IsPractice: 1
+    Accounts:
+    - Id: P401
+      Name: Pat Ng
+      Occupation: Freelance designer
+      MonthlyIncome: HKD 25,000
+      Purpose: Client invoices
+      X: 0
+      Y: 0
+    Transactions:
+    - Id: PR-T1
+      From: Design client
+      To: P401
+      Time: 2026-09-05 12:00
+      Channel: Transfer
+      Narrative: INV-17
+      Amount: 28000
+    Evidence:
+    - Id: PR-E1
+      Title: Profile and receipt
+      Body: Freelance designer expects client receipts. A HKD 28,000 payment references
+        'INV-17' but the underlying invoice is not on file. No rapid onward movement
+        appears in this case.
+      Source: Synthetic scenario record v1.0; amounts in HKD. Not an original case
+        exhibit.
+      InitiallyAvailable: 1
+    - Id: PR-E2
+      Title: Missing supporting invoice
+      Body: The receipt's purpose cannot yet be reconciled. Request invoice INV-17
+        and payer relationship; a generic suspicion is not a substitute for this
+        targeted question.
+      Source: Synthetic scenario record v1.0; amounts in HKD. Not an original case
+        exhibit.
+      InitiallyAvailable: 1
+    - Id: PR-E3
+      Title: Invoice and payer confirmation
+      Body: Invoice INV-17 records HKD 28,000 design services. The named client,
+        payer, date and amount match the receipt. Supporting delivery confirmation
+        is supplied.
+      Source: Synthetic scenario record v1.0; amounts in HKD. Not an original case
+        exhibit.
+      InitiallyAvailable: 0
+    Requests:
+    - Id: invoice
+      Label: Request invoice INV-17 and payer relationship
+      Reply: Invoice and payer confirmation received. PR-E3 is now available; return
+        to investigation and reassess.
+      Reveals:
+      - PR-E3
+    - Id: address
+      Label: Request another address copy
+      Reply: Address unchanged. This does not resolve the payment-purpose question.
+      Reveals: []
+    Reasons:
+    - Id: profile
+      Label: Activity inconsistent with stated income/purpose
+    - Id: rapid
+      Label: Rapid onward movement of funds
+    - Id: network
+      Label: Connected accounts / common control
+    - Id: unsupported
+      Label: Explanation lacks supporting records
+    - Id: legitimate
+      Label: Documented, plausible source and use of funds
+    - Id: gap
+      Label: A specific material information gap remains
+    - Id: nationality
+      Label: Name or nationality alone proves laundering
+    - Id: amount
+      Label: Any large payment proves criminal activity
+    Rules:
+    - Id: PR-R1
+      ReasonId: gap
+      Explanation: A specific missing invoice prevents reconciliation; request it
+        and the payer relationship.
+      Source: HKMA (2023), Guidance Paper on Transaction Monitoring, Transaction
+        Screening and Suspicious Transaction Reporting, section 2.1. https://www.hkma.gov.hk/media/eng/doc/key-information/guidelines-and-circular/2023/20230209e2a2.pdf
+        Numerical/time thresholds are scenario settings, not HKMA universal thresholds.
+      Requires:
+      - PR-E1
+      - PR-E2
+      Excludes:
+      - PR-E3
+      Evidence:
+      - PR-E1
+      - PR-E2
+    - Id: PR-R2
+      ReasonId: legitimate
+      Explanation: The supplied invoice and payer details reconcile with the customer
+        profile and receipt.
+      Source: HKMA (2023), Guidance Paper on Transaction Monitoring, Transaction
+        Screening and Suspicious Transaction Reporting, section 2.1. https://www.hkma.gov.hk/media/eng/doc/key-information/guidelines-and-circular/2023/20230209e2a2.pdf
+        Numerical/time thresholds are scenario settings, not HKMA universal thresholds.
+      Requires:
+      - PR-E1
+      - PR-E3
+      Excludes: []
+      Evidence:
+      - PR-E1
+      - PR-E3
+    Policies:
+    - Requires: []
+      Excludes:
+      - PR-E3
+      Accepted: 01000000
+      AcceptedRequestIds:
+      - invoice
+      Explanation: Seek invoice INV-17 and payer relationship. Closing is premature;
+        current evidence does not justify an unsupported escalation.
+    - Requires:
+      - PR-E3
+      Excludes: []
+      Accepted: 00000000
+      AcceptedRequestIds: []
+      Explanation: The targeted reply resolves the material gap. Close with the reconciled
+        documents cited.
