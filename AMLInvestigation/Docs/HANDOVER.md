@@ -9,8 +9,8 @@ This is a continuation of an existing Unity project, not permission to restart i
 
 ## Read first
 
-1. The actual Unity project is `C:\Users\tc\OneDrive\Documents\ChatGPT\Fyp prototypr\AMLInvestigation`. The spelling `Fyp prototypr` is intentional in the existing path.
-2. Open **Unity 6000.3.27f1**, then `Assets/Scenes/M10SaveManagement.unity`. The latest player is `Builds/M10/Windows/Northline-M10.exe` with its entire Windows folder.
+1. The active Unity project is `C:\Users\tc\Documents\GitHub\FYP-AML-Training-System\AMLInvestigation`. The original development copy remains under OneDrive for historical reference; continue work in the GitHub clone.
+2. Open **Unity 6000.3.27f1**, then `Assets/Scenes/M10SaveManagement.unity`. The Git clone does not include generated builds; rebuild M10 here to create `Builds/M10/Windows/Northline-M10.exe` with its entire Windows folder. The earlier player remains in the legacy development copy.
 3. M10 contains **A101, practice P301 and practice P401**. The original prototype contains a network Level 2; that level has **not been integrated into the latest desk**.
 4. The latest scenario and scoring versions remain **M8.0**. A milestone called M10 does not imply rule version M10.
 5. The recorded M10 baseline is **69 core tests passed**, a Windows build with **0 errors / 0 warnings**, and **1,398 automated player checks / 180 virtual pointer clicks across two resolutions**, including fresh-process reload. Physical-device and external-machine acceptance are separate.
@@ -21,15 +21,16 @@ This is a continuation of an existing Unity project, not permission to restart i
 
 | Name used below | Absolute location | Meaning |
 |---|---|---|
-| `REPO` | `C:\Users\tc\OneDrive\Documents\ChatGPT\Fyp prototypr` | Existing repository root, also containing academic/private material |
-| `PROJECT` | `C:\Users\tc\OneDrive\Documents\ChatGPT\Fyp prototypr\AMLInvestigation` | Actual Unity project and development history |
+| `REPO` | `C:\Users\tc\Documents\GitHub\FYP-AML-Training-System` | Active Git repository root, outside OneDrive |
+| `PROJECT` | `C:\Users\tc\Documents\GitHub\FYP-AML-Training-System\AMLInvestigation` | Active Unity project |
+| Legacy development copy | `C:\Users\tc\OneDrive\Documents\ChatGPT\Fyp prototypr` | Original local project, builds and academic documents; the spelling `Fyp prototypr` is intentional |
 | `WORKSPACE` | `C:\Users\tc\.codex\.chatgpt-projects\g-p-6ad849a1ced48191bb9f9cbaced42a37` | Current ChatGPT project mirror and destination of this handover |
 | Synced references | `WORKSPACE\sources` | Read-only project references; may be replaced by sync |
 | Local workflow scaffold | `WORKSPACE\step1-local` | README, AGENTS and shared workflow documents; **not a full Unity checkout** |
 
 Paths such as `Assets/Scripts/Core/PolicyEngine.cs` below are relative to `PROJECT`, unless another root is stated. The current workspace's `sources/25017438d_FYP_Proposal.docx` is read-only. Do not edit, rename, move or delete synced files. This comprehensive handover is now the canonical `AMLInvestigation/Docs/HANDOVER.md` in the GitHub Desktop clone; the original source snapshot remains in `WORKSPACE`.
 
-Read `REPO/AGENTS.md` before future development. It directs agents to `PROJECT/Docs/PROJECT_CONTEXT.md`, `HANDOVER.md`, `TASKS.md` and `AI_WORKFLOW.md`, and requires preservation of milestones/data formats, isolated persistence tests, evidence-backed reporting and owner approval for pushes, remote changes, exposure of data, scoring/study changes and destructive operations. Current workspace permissions allow reading the actual project but do not automatically grant writes there. Obtain the required filesystem approval before a future implementation or test writes outside the current writable workspace.
+Read `REPO/AGENTS.md` before future development. It directs agents to `PROJECT/Docs/PROJECT_CONTEXT.md`, `HANDOVER.md`, `TASKS.md` and `AI_WORKFLOW.md`, and requires preservation of milestones/data formats, isolated persistence tests, evidence-backed reporting and owner approval for pushes, remote changes, exposure of data, scoring/study changes and destructive operations. Follow the current task's filesystem permissions before any implementation or test that writes to the project.
 
 ### Status vocabulary
 
@@ -574,7 +575,7 @@ These are signature references, not a complete compilable class. Interfaces `IRe
 The following commands are for an agent with authorized write access to `PROJECT`, since SDK/test execution creates `bin`, `obj` and temporary fixtures. They were **not executed as part of this handover**.
 
 ```powershell
-$project = 'C:\Users\tc\OneDrive\Documents\ChatGPT\Fyp prototypr\AMLInvestigation'
+$project = 'C:\Users\tc\Documents\GitHub\FYP-AML-Training-System\AMLInvestigation'
 dotnet run --project (Join-Path $project 'Tests/CoreTests.csproj') -p:UseSharedCompilation=false
 if ($LASTEXITCODE -ne 0) { throw 'Core tests failed' }
 ```
@@ -584,7 +585,7 @@ The harness includes `Program.cs`, `M2Tests.cs`, `M6FeedbackTests.cs`, `M8Tests.
 ### Explicit M10 build
 
 ```powershell
-$project = 'C:\Users\tc\OneDrive\Documents\ChatGPT\Fyp prototypr\AMLInvestigation'
+$project = 'C:\Users\tc\Documents\GitHub\FYP-AML-Training-System\AMLInvestigation'
 $editor = 'C:\Program Files\Unity\Hub\Editor\6000.3.27f1\Editor\Unity.exe'
 New-Item -ItemType Directory -Force (Join-Path $project 'Temp') | Out-Null
 $build = Start-Process -FilePath $editor -WorkingDirectory $project `
@@ -630,25 +631,25 @@ Existing local restore directories include `Temp/restore/M7-before`, `M8-before`
 
 Key existing files:
 
-- [Actual project README](<C:/Users/tc/OneDrive/Documents/ChatGPT/Fyp prototypr/AMLInvestigation/README.md>)
-- [Current scene](<C:/Users/tc/OneDrive/Documents/ChatGPT/Fyp prototypr/AMLInvestigation/Assets/Scenes/M10SaveManagement.unity>)
-- [Current player](<C:/Users/tc/OneDrive/Documents/ChatGPT/Fyp prototypr/AMLInvestigation/Builds/M10/Windows/Northline-M10.exe>)
-- [Policy engine](<C:/Users/tc/OneDrive/Documents/ChatGPT/Fyp prototypr/AMLInvestigation/Assets/Scripts/Core/PolicyEngine.cs>)
-- [Current scenario/rule factory](<C:/Users/tc/OneDrive/Documents/ChatGPT/Fyp prototypr/AMLInvestigation/Assets/Scripts/Core/M8Cases.cs>)
-- [Draft and resume implementation](<C:/Users/tc/OneDrive/Documents/ChatGPT/Fyp prototypr/AMLInvestigation/Assets/Scripts/Core/M2Investigation.cs>)
-- [Save store](<C:/Users/tc/OneDrive/Documents/ChatGPT/Fyp prototypr/AMLInvestigation/Assets/Scripts/Core/GameSaveStore.cs>)
-- [Home and save management](<C:/Users/tc/OneDrive/Documents/ChatGPT/Fyp prototypr/AMLInvestigation/Assets/Scripts/Unity/M9HomeMenu.cs>)
-- [Current build generator](<C:/Users/tc/OneDrive/Documents/ChatGPT/Fyp prototypr/AMLInvestigation/Assets/Editor/M10ProjectSetup.cs>)
-- [Implementation ledger](<C:/Users/tc/OneDrive/Documents/ChatGPT/Fyp prototypr/AMLInvestigation/Docs/Implementation-ledger.md>)
-- [M10 notes](<C:/Users/tc/OneDrive/Documents/ChatGPT/Fyp prototypr/AMLInvestigation/Docs/M10-save-management.md>)
-- [M9 save semantics](<C:/Users/tc/OneDrive/Documents/ChatGPT/Fyp prototypr/AMLInvestigation/Docs/M9-home-and-saves.md>)
-- [M8 scoring/evidence notes](<C:/Users/tc/OneDrive/Documents/ChatGPT/Fyp prototypr/AMLInvestigation/Docs/M8-transactions.md>)
-- [Requirements and rules](<C:/Users/tc/OneDrive/Documents/ChatGPT/Fyp prototypr/AMLInvestigation/Docs/Requirements-and-rules.md>)
-- [Study protocol](<C:/Users/tc/OneDrive/Documents/ChatGPT/Fyp prototypr/AMLInvestigation/Docs/Study-protocol.md>)
-- [AI workflow](<C:/Users/tc/OneDrive/Documents/ChatGPT/Fyp prototypr/AMLInvestigation/Docs/AI_WORKFLOW.md>)
-- [Shared backlog](<C:/Users/tc/OneDrive/Documents/ChatGPT/Fyp prototypr/AMLInvestigation/Docs/TASKS.md>)
+- [Actual project README](../README.md)
+- [Current scene](../Assets/Scenes/M10SaveManagement.unity)
+- Current player after building this clone: `../Builds/M10/Windows/Northline-M10.exe`. The historical M10 player is in the legacy development copy; builds are excluded from Git.
+- [Policy engine](../Assets/Scripts/Core/PolicyEngine.cs)
+- [Current scenario/rule factory](../Assets/Scripts/Core/M8Cases.cs)
+- [Draft and resume implementation](../Assets/Scripts/Core/M2Investigation.cs)
+- [Save store](../Assets/Scripts/Core/GameSaveStore.cs)
+- [Home and save management](../Assets/Scripts/Unity/M9HomeMenu.cs)
+- [Current build generator](../Assets/Editor/M10ProjectSetup.cs)
+- [Implementation ledger](Implementation-ledger.md)
+- [M10 notes](M10-save-management.md)
+- [M9 save semantics](M9-home-and-saves.md)
+- [M8 scoring/evidence notes](M8-transactions.md)
+- [Requirements and rules](Requirements-and-rules.md)
+- [Study protocol](Study-protocol.md)
+- [AI workflow](AI_WORKFLOW.md)
+- [Shared backlog](TASKS.md)
 
-Academic variants in REPO include `25017438d_FYP_Proposal_Implemented.docx`, APA7-with-figures and IEEE summary/proposal variants, a flow diagram, preview PDF and document-generation scripts. Their coexistence does not establish a single current submission format. Preserve all variants and verify with the owner which academic document is authoritative before editing. None was edited for this handover.
+Academic variants in the legacy OneDrive development copy include `25017438d_FYP_Proposal_Implemented.docx`, APA7-with-figures and IEEE summary/proposal variants, a flow diagram, preview PDF and document-generation scripts. Their coexistence does not establish a single current submission format. Preserve all variants and verify with the owner which academic document is authoritative before editing. None was edited for this handover.
 
 ## 14. Information still requiring verification
 
