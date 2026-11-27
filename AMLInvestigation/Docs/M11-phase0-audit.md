@@ -6,6 +6,7 @@ Baseline 8709260, isolated managed worktree on branch codex/m11-home-slots. Orig
 
 - Core: 69 passed, 0 failed (existing CS7022 harness warning only).
 - Separate generated-fixture checks (Tests/M11Phase0Checks.csproj): 3 passed. Healthy legacy saves and GameId-free assessment records remain byte-identical; original score/version retained; sibling index/settings ignored by M10 enumeration; save and assessment corrupt-primary recovery independently confirmed.
+- Unity-native JsonUtility check also passed for the same GameId-free legacy record: original 73 score, M6.0 rule version and primary/backup bytes unchanged. Output: Temp/M11-tests/phase0-unity-codec.txt. The existing 69-test Core harness also passed with TEMP/TMP explicitly confined to Temp/M11-tests/core-fixtures.
 - Saved M10 scene build: succeeded, 0 errors / 0 warnings, Unity 6000.3.27f1.
 - 1366x768: workflow 488 checks / 81 virtual pointer clicks; reload 211 / 9.
 - 1920x1080: workflow 488 checks / 81 virtual pointer clicks; reload 211 / 9.
