@@ -1,13 +1,14 @@
 # AML Investigation Trainer
 
-Latest work (25 November 2026): M10 adds right-click save deletion and inline title
-renaming. Select Autosave and use LOAD SELECTED; the separate Continue Autosave
-button has been removed. Completed assessment records remain separate from saves.
-See `Docs/M10-save-management.md`; M9's single rolling Autosave and independent
-manual snapshots, and M8's transaction evidence and scoring, are retained.
-Latest milestone player: `Builds/M10/Windows/Northline-M10.exe`.
-Verified: 0 Unity build errors/warnings, 69 core tests, and 1,398 player checks
-across 1366x768 and 1920x1080, including fresh-process save recovery.
+Latest implementation (28 November 2026): M11 on `codex/m11-home-slots` adds a
+four-entry Home, Autosave + seven manual slots, visible Older Saves, selected-slot
+confirmed overwrite, independent Home Records and S1 Settings (Reduce Motion and
+Windowed/Fullscreen). M11 has no rename UI; M10's scene and rename API are retained.
+Completed assessment records remain separate from checkpoints; M8 grading is unchanged.
+Latest local player: `Builds/M11/Windows/Northline-M11.exe`.
+See `Docs/M11-home-and-slots.md` and `Docs/M11-phase-results.md` for current
+verification, the independent M10 regression and remaining physical acceptance.
+The branch has not been pushed or merged.
 
 Offline English-language Windows training prototype for the FYP. All customer and
 transaction records are fictional. Escalation means **internal review**, not filing
@@ -15,18 +16,29 @@ an STR, and the game is not legal advice or a production monitoring system.
 
 ## Run
 
-Open `Builds/M10/Windows/Northline-M10.exe` for the latest seated investigation desk.
+Open `Builds/M11/Windows/Northline-M11.exe` for the latest seated investigation desk.
+M10 remains separately available under `Builds/M10/Windows/Northline-M10.exe`.
 The original prototype remains under `Builds/Windows/AMLInvestigation.exe`. Keep
 the executable beside its `_Data` folder, UnityPlayer.dll and other build files.
 Do not distribute only the `.exe`.
 
 For development, open this folder in Unity **6000.3.27f1**. Let package imports finish.
-Open `Assets/Scenes/M10SaveManagement.unity`, then Play. Use **AML > M10 > Build save management**
-for the latest standalone build. Earlier milestone preparation regenerates scenario assets from
+Open `Assets/Scenes/M11HomeAndSlots.unity`, then Play. Use **AML > M11 > Build home and slots**
+for the latest standalone build. This forks the saved M10 scene without regenerating it.
+Earlier milestone preparation regenerates scenario assets from
 `ScenarioCatalog`, so source-controlled case changes remain reproducible. Edit the
 catalog and increment its scenario/rule version before regenerating changed content.
 
 ## Play
+
+For M11: enter an anonymous player code and APPLY. Choose New Game or Load Game,
+select an occupied card, then LOAD SELECTED. HOME/normal exit retains the rolling
+Autosave. SAVE GAME (or SAVE CURRENT in Load Game) fills the lowest empty manual
+slot; when full, choose Save 1–7 and confirm overwrite. Older Saves retains excess
+legacy checkpoints for loading/deletion. Right-click an occupied card to delete
+after confirmation. Records opens directly from Home across games/cases; Settings
+controls motion and display. A failed completed-result save can be retried directly
+from Feedback before leaving. Progression remains A101 → P301 → P401 per game.
 
 For M10: enter an anonymous player code and APPLY. Choose NEW GAME or select
 any save, including Autosave, and LOAD SELECTED to return to it. HOME saves
@@ -81,11 +93,13 @@ credit; generic requests do not.
 ## Records and privacy
 
 Records are local JSON under Unity's `Application.persistentDataPath`, normally
-`%USERPROFILE%/AppData/LocalLow/FYP/Northline AML Trainer/Attempts` for M9 on Windows.
+`%USERPROFILE%/AppData/LocalLow/FYP/Northline AML Trainer/Attempts` for M9–M11 players on Windows.
 Each completed attempt records code, versions, UTC timestamps, viewed evidence,
 requests, selections, pairings, optional notes, marks and scores. No network upload,
 login or leaderboard is implemented. M9 supports mid-investigation resume under
 the separate Saves folder with one rolling Autosave and explicit manual entries.
+M11 adds sibling `SaveSlots/` assignment indexes and device `settings.json`; older
+milestone enumeration ignores them. Healthy browsing does not create these files.
 
 M9 history shows first and best results per code, game and scenario. Export writes a CSV
 summary and full JSON records to a timestamped folder under the same data directory.
@@ -99,6 +113,9 @@ left untouched; `.bak` retains the prior version of a replaced attempt record.
 ## Tests and architecture
 
 With .NET 10 SDK: `dotnet run --project Tests/CoreTests.csproj -p:UseSharedCompilation=false`.
+M11 adds `Tests/RunM11.ps1` and `Tests/RunM11.ps1 -MotionOn`, each using isolated
+fixtures for workflow, healthy reload and separate corrupt-primary recovery at both
+supported resolutions. Read the M11 documentation before diagnostic runs.
 This executes the same C# policy/session/storage/catalog files compiled by Unity,
 not a separately implemented scoring model. Unity runtime smoke testing is opt-in
 with `--aml-smoke`; it exercises actual named controls and writes results under

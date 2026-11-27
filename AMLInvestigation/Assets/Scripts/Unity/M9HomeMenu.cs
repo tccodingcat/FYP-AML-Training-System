@@ -25,6 +25,7 @@ namespace AmlTrainer.Unity
         public RectTransform ContextCard;
         public Button ContextDelete,ContextCancel,ContextOutside;
         public TMP_Text ConfirmHeading;
+        public M11HomeShell Modern;
         public M10SaveEntry EditingEntry {get;private set;}
         public string GameId {get;private set;}="";
         public bool HasActive {get;private set;}
@@ -52,7 +53,7 @@ namespace AmlTrainer.Unity
             Quit.onClick.AddListener(QuitGame);Help.onClick.AddListener(Shift.OpenGuide);ApplyCode.onClick.AddListener(ChangeParticipant);
             Records.onClick.AddListener(OpenRecords);
             Previous.onClick.AddListener(()=>{page--;Render();});Next.onClick.AddListener(()=>{page++;Render();});
-            Confirm.onClick.AddListener(()=>{var action=confirmedAction;Confirmation.SetActive(false);confirmedAction=null;action?.Invoke();});
+            Confirm.onClick.AddListener(()=>{var action=confirmedAction;Confirmation.SetActive(false);confirmedAction=null;action?.Invoke();Modern?.RestoreFocus();});
             Cancel.onClick.AddListener(CancelConfirmation);
             for(int i=0;i<Entries.Length;i++){int n=i;Entries[i].onClick.AddListener(()=>SelectEntry(n));}
             for(int i=0;i<Levels.Length;i++){int n=i;Levels[i].onClick.AddListener(()=>OpenLevel(n));}
@@ -78,9 +79,9 @@ namespace AmlTrainer.Unity
             {
                 if(EditingEntry!=null)CancelRename();
                 else if(SaveContext!=null&&SaveContext.activeSelf)CloseSaveContext();
-                else if(Confirmation.activeSelf)CancelConfirmation();
+                else if(Confirmation.activeSelf){Modern?.ConsumeEscape();CancelConfirmation();}
             }
-            if(!ready||applying||!HasActive||IsHome)return;
+            if(!ready||applying||!HasActive||IsHome||(Modern!=null&&Modern.BlockAutoSave))return;
             if(Time.unscaledTime>=nextCheck || dirtyAt>=0&&Time.unscaledTime>=dirtyAt)
             {nextCheck=Time.unscaledTime+1;dirtyAt=-1;SaveNow();}
         }
@@ -91,9 +92,22 @@ namespace AmlTrainer.Unity
             if(IsHome&&parkedView!=null)save.Progress.View=parkedView;
             return save;
         }
+        public GameSave CaptureForManual()=>Capture();
+        public void RefreshCheckpoints(){RefreshSaves(false);Render();}
+        public void Notify(string message,bool error=false)=>Message(message,error);
+        public void LoadCheckpoint(string id){RefreshSaves(false);selectedId=id;LoadSelected();}
+        public bool DeleteConfirmedCheckpoint(string id)
+        {
+            var save=saves.FirstOrDefault(s=>s.Id==id);if(save==null){Message("This save is no longer available.",true);return false;}
+            if(!Store.Delete(Code,id)){Message(Store.LastError,true);return false;}
+            if(id==GameSaveStore.AutosaveId&&HasActive&&Presenter.Case.Session.AttemptId==save.Progress.Session.AttemptId)
+            {deletedAutosaveAttempt=save.Progress.Session.AttemptId;fingerprint="";}
+            RefreshSaves(false);Render();return true;
+        }
         public bool SaveNow()
         {
             if(!ready||applying||!HasActive)return true;
+            if(Modern!=null&&Modern.BlockAutoSave)return true;
             var s=Presenter.Case.Session;
             if(IsHome && s.AttemptId==deletedAutosaveAttempt)return true;
             if(s.Completed)
@@ -111,10 +125,12 @@ namespace AmlTrainer.Unity
         }
         void Message(string message,bool error=false)
         {
+            if(Modern!=null)message=Modern.RewriteMessage(message);
             LastMessage=message;string concise=message.Length>145?message.Substring(0,142)+"...":message;
             Status.text=concise;SaveStatus.text=concise;
             var color=error?new Color(.64f,.18f,.09f):new Color(.10f,.30f,.29f);
             Status.color=color;SaveStatus.color=error?new Color(1,.65f,.4f):new Color(.92f,.94f,.86f);
+            Modern?.ShowMessage(concise,error);
         }
         public bool ReturnHome()
         {
@@ -122,7 +138,7 @@ namespace AmlTrainer.Unity
             if(!IsHome)parkedView=Presenter.CaptureProgress().View;
             Presenter.Desk.Close();Shift.Guide.SetActive(false);Root.SetActive(true);Root.transform.SetAsLastSibling();Shift.SetInteraction();
             SaveStatus.gameObject.SetActive(false);
-            Participant.SetTextWithoutNotify(Code);RefreshSaves(false);Render();return true;
+            Participant.SetTextWithoutNotify(Code);RefreshSaves(false);Render();Modern?.ShowHome();return true;
         }
         void HideHome()
         {
@@ -130,6 +146,7 @@ namespace AmlTrainer.Unity
             parkedView=null;
             Confirmation.SetActive(false);Root.SetActive(false);Shift.SetInteraction();
             SaveStatus.gameObject.SetActive(true);
+            Modern?.OnDeskActivated();
         }
         void ResumeActive()
         {
@@ -153,6 +170,7 @@ namespace AmlTrainer.Unity
         }
         void OpenRecords()
         {
+            if(Modern!=null){Modern.OpenRecords();return;}
             if(!HasActive || Presenter.Case.Session.ParticipantCode!=Code)
             {
                 var record=Presenter.RecordBook.Records.Where(r=>r.ParticipantCode==Code && !string.IsNullOrEmpty(r.GameId) &&
@@ -204,7 +222,7 @@ namespace AmlTrainer.Unity
             EventSystem.current.SetSelectedGameObject(ContextCancel.gameObject);
         }
         public void CloseSaveContext(){if(SaveContext!=null)SaveContext.SetActive(false);contextSaveId="";}
-        void CancelConfirmation(){Confirmation.SetActive(false);confirmedAction=null;}
+        void CancelConfirmation(){Confirmation.SetActive(false);confirmedAction=null;Modern?.RestoreFocus();}
         void RequestDelete()
         {
             string id=contextSaveId;var save=saves.FirstOrDefault(s=>s.Id==id);CloseSaveContext();if(save==null)return;
@@ -221,6 +239,7 @@ namespace AmlTrainer.Unity
         {
             CancelRename();CloseSaveContext();if(ConfirmHeading!=null)ConfirmHeading.text=heading;Label(Confirm,confirmLabel);
             confirmedAction=action;ConfirmMessage.text=text;Confirmation.SetActive(true);Confirmation.transform.SetAsLastSibling();
+            Modern?.OnLegacyConfirmation();
             EventSystem.current.SetSelectedGameObject(Cancel.gameObject);
         }
         public void RequestNewGame()
@@ -287,6 +306,7 @@ namespace AmlTrainer.Unity
                 finally{applying=false;}
                 if(final!=null && !Presenter.RecordBook.HasSavedAttempt(final.AttemptId))Presenter.RecordBook.Complete(final);
                 SaveNow();
+                Modern?.AfterCheckpointLoaded(save);
             }
             catch(Exception e){Message("Could not load this save. "+e.Message,true);}
         }
@@ -294,6 +314,7 @@ namespace AmlTrainer.Unity
         {
             if(!HasActive||Presenter.Case.Session.ParticipantCode!=Code||Presenter.Case.Session.Completed)
             {Message("Start or load an unfinished investigation first.",true);return;}
+            if(Modern!=null){Modern.BeginSave();return;}
             var save=Capture();
             if(!Store.SaveManual(save)){Message(Store.LastError,true);return;}
             selectedId=save.Id;RefreshSaves(false);page=Math.Max(0,saves.FindIndex(s=>s.Id==selectedId)/Entries.Length);Render();
@@ -328,10 +349,12 @@ namespace AmlTrainer.Unity
             int count=Presenter.RecordBook.Records.Count(r=>r.ParticipantCode==Code&&r.GameId==GameId);
             GameStatus.text="PLAYER "+Code+"  /  "+count+" completed records in this game\n"+
                 "Autosave updates one slot. SAVE GAME creates a separate manual snapshot.";
+            Modern?.RefreshState();
         }
         void QuitGame(){if(SaveBeforeQuit()){quitting=true;Application.Quit();}}
         bool SaveBeforeQuit()
         {
+            Modern?.BeforeQuit();
             if(Presenter.RecordBook.PendingCount>0)Presenter.RecordBook.RetryPending();
             if(Presenter.RecordBook.PendingCount>0){Message("A result is not saved. Open Records and retry before quitting.",true);return false;}
             return SaveNow();

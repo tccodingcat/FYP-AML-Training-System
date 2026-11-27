@@ -10,7 +10,7 @@ An FYP serious-game prototype for training frontline banking staff to assess AML
 - Inspect profiles, transaction histories and supporting evidence; cite evidence, pair it with findings, request specific information and submit an appropriate decision.
 - Rule-based grading assesses structured investigation choices with explanatory feedback. Free-text notes are not automatically graded.
 - Learning records and save slots are local. Escalation means internal review, not filing an STR. This is not a production AML monitoring or legal decision system.
-- The research proposal envisioned individual and linked-account investigation. The original prototype includes Level 2 network investigation; the latest M10 desk focuses on its current Level 1/practice sequence. Integrating Level 2 into that desk is not assumed complete.
+- The research proposal envisioned individual and linked-account investigation. The original prototype includes Level 2 network investigation; the latest M11 desk (with M10 preserved) focuses on its existing Level 1/practice sequence. Integrating Level 2 into that desk is not assumed complete. M11 adds Home/slots/Records/S1 Settings, without changing M8 grading or Format 1 saves.
 
 ## Shared source of truth
 

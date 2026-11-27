@@ -6,10 +6,11 @@ Status labels: Done (evidence recorded), In progress, Pending approval, Pending 
 |---|---|---|
 | P0 | Establish local repository baseline | Done: source and shared docs committed on `main` at `4bf05c8`; detailed handover added at `d540e44`. |
 | P0 | Publish GitHub remote | Done: owner accepted Public visibility; `main` pushed to `tccodingcat/FYP-AML-Training-System`, and `origin/main` verified at `d540e44`. |
-| P0 | Reproducible baseline | Pending verification: check Unity project from clean checkout, pin editor/packages, run .NET harness and M10 build/player checks. Use isolated save fixtures. |
+| P0 | Reproducible baseline | Done for this isolated checkout: Phase 0 freshly passed Core69, M10 build0/0, workflow488/reload211 at each supported resolution, three compatibility checks and native legacy-codec verification. See M11-phase0-audit.md. |
+| P0 | Implement reviewed M11 | Owner approved direction B, 8 slots/full warning/selected confirmed overwrite, visible older-save access and S1 Settings. Implemented on codex/m11-home-slots, no push/merge. Final automated evidence and owner acceptance checklist: M11-phase-results.md and M11-home-and-slots.md. |
 | P1 | Complete full-marks explanation from current scoring rules | Pending: inspect policy, M8 cases and tests, distinguish current scenario-specific evidence/decision rules from historical builds. |
 | P1 | Physical input and second Windows machine check | Pending verification: user verifies real input, UI layout and standalone distribution without Unity Editor. |
-| P1 | Decide next development milestone | Pending approval: review Level 1/polish and whether to integrate Level 2 network investigation into latest desk; define acceptance criteria first. |
+| P1 | Decide milestone after M11 | Pending approval after M11 physical acceptance: review Level 1/polish or Level 2 network integration; define acceptance criteria before additional scope. |
 | P2 | FYP domain and research evaluation | Pending approval/verification: supervisor review, approved protocol, pilot and independent learning measures. |
 
 The current source and the dated `Implementation-ledger.md` / `M10-save-management.md` establish the M10 baseline. Do not restart M0–M10 or invent a future milestone's completed status.

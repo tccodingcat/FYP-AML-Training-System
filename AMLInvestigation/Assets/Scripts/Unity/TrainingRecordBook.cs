@@ -43,6 +43,10 @@ namespace AmlTrainer.Unity
         public bool HasSavedCompletion(string participant, string scenario) => store.HasSavedCompletion(participant, scenario);
         public bool HasSavedCompletion(string participant,string scenario,string gameId)=>store.HasSavedCompletion(participant,scenario,gameId);
         public bool HasSavedAttempt(string id)=>store.HasSavedAttempt(id);
+        // M11's independent Home view reads the same raw records and export path.
+        public string PersistenceMessage=>message??"";
+        public void RefreshSavedRecords(){store.Load();message=store.LastError;}
+        public void ExportRecords()=>ExportAll();
 
         public void Initialize()
         {

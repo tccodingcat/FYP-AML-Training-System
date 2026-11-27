@@ -40,4 +40,4 @@ Baseline 8709260, isolated managed worktree on branch codex/m11-home-slots. Orig
 
 This phase verifies the existing M10 baseline, not M11. Virtual pointer/TMP tests are not physical keyboard/mouse acceptance. M11 implementation, new-slot fault injection, session-independent Records, Settings and motion are still pending at this gate.
 
-The Phase 0 review/technical-decision question is pending with the owner. No Phase 1 product implementation has started while awaiting that gate.
+Phase 0 findings have been reported to the owner. Settings S1 is explicitly selected. The owner requested phased implementation after reporting the differences; implementation now proceeds on the isolated branch using the checked technical decisions above. The additional technical-review question remains available for adjustments, rather than adding another approval requirement to the already-authorized scope.

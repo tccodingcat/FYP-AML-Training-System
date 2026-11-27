@@ -2,14 +2,16 @@
 
 ## Current baseline
 
-Existing Unity project inspected on disk, with the latest `game dev` conversation and M10 documentation reconciled. It is not a new project. The repository is on `main` with `origin` set to `https://github.com/tccodingcat/FYP-AML-Training-System.git`; the initial baseline (`4bf05c8`) and detailed handover (`d540e44`) were pushed and verified against `origin/main`. Preserve the project and do not reinitialize it. The [full technical handover](HANDOVER_FULL.md) is a dated 28 November snapshot and records the source, scoring, test and research details; its earlier Git-status statements predate these commits.
+M11 continues the existing M10 project on the isolated branch `codex/m11-home-slots`, based on `8709260`; Phase 0 checkpoints are `d4be03a` and `e14ccbe`. The original main checkout and remote are retained. **Do not push or merge without owner approval.** Read [M11 implementation and contracts](M11-home-and-slots.md), [phase results](M11-phase-results.md), [phase-zero differences](M11-phase0-audit.md) and the unchanged [reviewed spec](M11-spec-reviewed.md). Settings S1 was explicitly chosen after the spec: Reduce Motion + Windowed/Fullscreen.
+
+The [full technical handover](HANDOVER_FULL.md) remains a dated snapshot of earlier source/scoring/research context; its Git/latest-milestone statements predate M11. Initial commits `4bf05c8`/`d540e44` and their earlier publication are historical context, not authorization to publish this branch. Preserve the project and existing data formats.
 
 | Component | Current baseline |
 |---|---|
 | Editor | Unity 6000.3.27f1; exact revision in `ProjectSettings/ProjectVersion.txt` |
-| Player | M10 Windows x64; `Builds/M10/Windows/Northline-M10.exe` (local build) |
-| Latest scene | `Assets/Scenes/M10SaveManagement.unity` |
-| Build | AML > M10 > Build save management; earlier milestone build scripts retained |
+| Player | M11 Windows x64; `Builds/M11/Windows/Northline-M11.exe` (local ignored build); M10 retained separately |
+| Latest scene | `Assets/Scenes/M11HomeAndSlots.unity`; M9/M10 source scenes protected |
+| Build | AML > M11 > Build home and slots; reads saved M10 scene and writes only the new M11 scene |
 | Cases | A101, P301, P401 sequence in latest desk; previous network scenario remains in original prototype |
 | Milestones | Original two-level prototype, independent M0 input demo, M1–M10 investigation desk evolution |
 
@@ -24,6 +26,7 @@ Existing Unity project inspected on disk, with the latest `game dev` conversatio
 
 ## Implemented and documented as verified
 
+- M11: four-entry Home, eight cards (one Autosave + seven manual), deterministic lazy sidecar assignments, visible overflow, confirmed same-ID overwrite/deletion, Home-only session-independent Records and S1 Settings. Unscaled animation, Reduce Motion, modal input/focus protection and Feedback retry preserve the durability/unlock gate. M11 intentionally has no rename UI. Exact automated results and outstanding physical acceptance are in `M11-phase-results.md`.
 - M8: transaction selection, pinned extracts, structured transaction-to-finding links; linking rubric retained. No points merely for pinning.
 - M9: Home, level selection, one rolling Autosave, independent manual snapshots, completed assessment history distinct from save slots.
 - M10: right-click deletion with confirmation, inline title editing (Enter commits, Escape/clicking away cancels), ordinary Load Selected for Autosave. Renaming maintains identity, progress and timestamp; deletion also removes fixed backup and leaves records/other saves intact.
@@ -31,11 +34,11 @@ Existing Unity project inspected on disk, with the latest `game dev` conversatio
 
 ## Verification evidence and limitations
 
-M10 documentation dated 25 November reports 69 core tests passed, zero build errors/warnings, and 1,398 automated player checks across 1366×768 and 1920×1080, including fresh-process save persistence. On 28 November, on-disk build result (`Succeeded; errors=0; warnings=0`) and both 488-check workflow results were inspected; these are historical artifacts, not a new run. See `M10-save-management.md` for the complete claims and limits.
+On 28 November Phase 0 freshly reran the original 69 Core tests and the saved M10 build/workflow/reload at both resolutions. M11's expanded Core harness now passes 89 checks (69 retained + 17 slot/settings + 3 controlled-clock timeline checks). See `M11-phase-results.md` for final M11 workflow, healthy reload, recovery and fresh M10 regression counts; these are separate suites, not a combined milestone total.
 
-Fresh baseline reruns are still needed if a new checkout or behavior changes. The original prototype's early callback smoke tests were not physical keyboard/mouse acceptance. Latest harness uses virtual input; physical device acceptance and no-Editor machine acceptance remain pending. Formal study and study approval remain pending.
+Rerun relevant gates when the checkout or behavior changes. The original prototype's early callback smoke tests were not physical keyboard/mouse acceptance. Latest harness uses virtual input; physical device/fullscreen/DPI/normal-exit and no-Editor machine acceptance remain pending. Formal study and study approval remain pending. Keep all diagnostic fixtures under `Temp/M11-tests`; never use real AppData records for tests.
 
 ## Next handoff
 
-Read `TASKS.md`. The latest game-dev question was how to earn full marks; its response was interrupted before completion. Derive the answer from the current policy and authored scenario tests, not guesswork. Before new features, verify a reproducible checkout and agree whether to polish Level 1 or integrate Level 2 into the latest desk.
+Read `TASKS.md`, `M11-home-and-slots.md` and the final phase results first. Owner accepts M11 on real hardware before any further milestone. The historical full-marks explanation remains a separate backlog item; derive it from current rules/tests. Level 2 integration, additional settings and rubric changes are outside M11 and need separate scope approval.
 

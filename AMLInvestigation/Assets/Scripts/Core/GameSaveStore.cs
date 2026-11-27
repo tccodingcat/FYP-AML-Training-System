@@ -26,6 +26,29 @@ namespace AmlTrainer.Core
         public string AutosavePath(string participant)=>PathFor(participant,AutosaveId);
         public bool SaveAutosave(GameSave save)=>Write(save,AutosaveId);
         public bool SaveManual(GameSave save)=>Write(save,Guid.NewGuid().ToString("N"));
+        // M11-only explicit-ID path. Existing M9/M10 methods retain their behaviour.
+        public bool SaveManualAtId(GameSave save,string id,bool overwrite,Action<string> fault=null)
+        {
+            LastError="";
+            try
+            {
+                var session=save?.Progress?.Session;
+                if(!Guid.TryParseExact(id,"N",out _)||session==null||session.Completed||save.Format!=1||!Guid.TryParseExact(session.AttemptId,"N",out _))
+                    throw new ArgumentException("Choose a valid unfinished manual checkpoint.");
+                string file=PathFor(session.ParticipantCode,id);bool exists=File.Exists(file)||File.Exists(file+".bak");
+                if(overwrite&&!exists)throw new ArgumentException("The selected save is no longer available.");
+                if(!overwrite&&exists)throw new ArgumentException("That save identifier is already occupied.");
+                Directory.CreateDirectory(Path.GetDirectoryName(file));save.Id=id;save.UpdatedUtc=DateTime.UtcNow.ToString("o");
+                string temp=file+".tmp";File.WriteAllText(temp,codec.Encode(save),new UTF8Encoding(false));fault?.Invoke("temp");
+                if(File.Exists(file))File.Copy(file,file+".bak",true);else if(!File.Exists(file+".bak"))File.Copy(temp,file+".bak",true);
+                fault?.Invoke("backup");
+                if(File.Exists(file)){File.Copy(temp,file,true);fault?.Invoke("primary");File.Delete(temp);}
+                else {File.Move(temp,file);fault?.Invoke("primary");}
+                fault?.Invoke("cleanup");return true;
+            }
+            catch(Exception e) when(e is IOException||e is UnauthorizedAccessException||e is ArgumentException)
+            {LastError="Save failed; the slot will be checked again. "+e.Message;return false;}
+        }
         bool Write(GameSave save,string id)
         {
             LastError="";

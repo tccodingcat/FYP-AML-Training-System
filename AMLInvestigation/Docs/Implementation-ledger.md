@@ -1,5 +1,17 @@
 # Implementation ledger — approved FYP plan, 21 October 2026
 
+28 November M11: implemented reviewed Home/slots/Records/S1 Settings on isolated
+codex/m11-home-slots from 8709260; no push/merge. Build: Builds/M11/Windows/Northline-M11.exe,
+Unity 6000.3.27f1, 0 errors/warnings. Core: 89 pass (69 retained + 17 slot/settings + 3 timeline).
+At EACH resolution (1366x768, 1920x1080): reduced workflow 706 / 55 virtual clicks,
+animated workflow 703 / 54; each mode healthy reload 63 / 6 and separate recovery 65 / 6.
+M10 saved-scene regression rebuild 0/0; each resolution workflow 488 / 81 and reload 211 / 9.
+Twelve protected hashes/editor pin pass. Records remain raw/session-independent,
+seven manual slots retain overflow access, overwrite/delete confirmation binds exact
+target revision, and Feedback retry preserves durability/unlock. Source/capture review
+complete; physical input/fullscreen/normal-exit/external-machine acceptance pending.
+See M11-home-and-slots.md and M11-phase-results.md for scope, commands and gate sequencing.
+
 25 November M10: user requested right-click save deletion, title-end inline rename
 and removal of Continue Autosave. Delivered as Builds/M10/Windows/Northline-M10.exe.
 Rename preserves progress, identity and timestamp. Deletion confirms first and
