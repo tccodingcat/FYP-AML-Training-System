@@ -28,6 +28,6 @@
 
 ## R1 驗證與下一步
 
-R1前後同樣26checks／1virtualclick，Core96／27guards通過；saved M9–M12各build0／0，兩解像度相關workflow／reload／recovery均通過（M11／M12兩motion模式）。詳細數字與一次native-focus前提失敗的保留／補跑見[R1報告](R1-restore-refactor.md)。下一步依已核對方案整合ca2040b／最新origin/M12，僅normal push M12；不做R2，不推main。
+R1 前後各通過 26 項檢查，Core 96 項及 27 個保護雜湊通過。M9–M12 四個版本的建置均為 0 errors / 0 warnings。兩個解像度的流程、重載及相關復原結果詳見 [R1 報告](R1-restore-refactor.md)。2026-11-29 已完成整合，GitHub M12 首次核實為 a37d8f1。詳見[交付報告](M12-delivery-report.md)。
 
 ![M12 現有架構](Architecture/M12-system-architecture.png)

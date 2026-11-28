@@ -2,7 +2,7 @@
 
 Architecture stage1 checkpoint19c50b8 (source baselineee9b281). Project leader reviewed the architecture/plan and approved **R1 only**. R2 stays backlog. Owner's direct architecture/refactor/push request and target branchM12 were verified in the Project leader conversation. Later selective push is authorized after R1/regression. Actual external-filesystem operations may still need tool permission. No force push or main push. Unknown Notebook miss is deferred, no investigation expansion.
 
-**Current status:** R1 implementation, target characterization and M9–M12 regression are complete. No player/Editor process is being awaited. Next: commit R1, update the architecture snapshot, integrate both reviewed histories and push only M12. Final results: R1-restore-refactor.md. Earlier phase notes below are historical, not pending work.
+**Current status (2026-11-29).** R1 and M9–M12 regression are complete. The M12 delivery includes both reviewed histories. GitHub confirmed a37d8f1 on M12 and b5c4885 on main. See M12-delivery-report.md. Earlier phase notes below are historical.
 
 ## Execution plan
 

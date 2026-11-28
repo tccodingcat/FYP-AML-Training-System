@@ -16,7 +16,7 @@ An FYP serious-game prototype for training frontline banking staff to assess AML
 
 ## Shared source of truth
 
-Current sequence: architecture reviewed at19c50b8; approved R1 only completed atc0c55df, with26target checks before/after plus Core96／27guards and saved M9–M12 regressions. R2 stays backlog. Next selective delivery targets GitHub M12 only, preserving remote main and other clone ca2040b. Integration/publish state is recorded in the delivery plan. Owner deferred the unknown Notebook miss; do not expand its testing.
+Published baseline (2026-11-29): GitHub M12 first verified at a37d8f1. See M12-delivery-report.md for the manifest and verification. Architecture reviewed at 19c50b8, R1 code at c0c55df, 26 target checks before and after, 96 Core checks and 27 guards. R2 stays in the backlog. The previously observed Notebook miss remains deferred.
 
 Latest verification follow-up: M12-pointer-investigation.md records six bounded workflows without reproducing the Notebook click miss. Opt-in diagnostics now preserve frame state on a future failure; no player input fix or root cause is claimed. Physical acceptance remains pending.
 

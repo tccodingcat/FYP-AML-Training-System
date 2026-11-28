@@ -106,4 +106,4 @@ git ls-remote --heads origin M12 main
 
 - [SYSTEM_ARCHITECTURE.md](SYSTEM_ARCHITECTURE.md)＋[架構圖SVG](Architecture/M12-system-architecture.svg)／[PNG](Architecture/M12-system-architecture.png)／[Mermaid](Architecture/M12-modules.mmd)。
 - Source inventory、saved-scene GUID inventory 提供實際程式／場景依據；文字明列 source／歷史自動證據／待實機驗證／未實作方案。
-- 架構／Git方案已核對，R1邊界與順序已執行；R2不執行。handover consolidation與M12發布仍須按實際diff／祖先／排除清單檢查。
+- 架構及 Git 方案已核對，R1 已完成。2026-11-29 已驗證整合祖先、檔案及可達歷史並正常推送 M12，詳見[交付報告](M12-delivery-report.md)。R2 留待日後決定。

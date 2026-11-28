@@ -1,1 +1,10 @@
-{"status":"prepared, not yet pushed","target":"refs/heads/M12","mainMustRemain":"b5c48857cb8b2a317c46cfc7337e2196e8a02bab"}
+{
+  "status": "published and verified by git ls-remote",
+  "dateHongKong": "2026-11-29",
+  "target": "refs/heads/M12",
+  "verifiedPublishedCheckpoint": "a37d8f12ca5efb3c9962175b4ebd864667e2c2e4",
+  "observedRemoteMain": "b5c48857cb8b2a317c46cfc7337e2196e8a02bab",
+  "mergeCommit": "befa2256e732f7c368be412329f76b6dc8c56436",
+  "preservedHandoverAncestor": "ca2040b81b47184f6850fc052de52702835df9f9",
+  "note": "This records the first verified remote checkpoint. A subsequent documentation commit records this observation. Use git ls-remote for the latest tip."
+}

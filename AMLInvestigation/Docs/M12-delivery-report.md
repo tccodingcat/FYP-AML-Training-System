@@ -53,7 +53,7 @@ R1驗證source刻意保留供協作／回歸，不當作一次性的臨時程式
 
 **排除：**Library、Temp、Builds、Obj／Logs／UserSettings、Tests/bin／obj、Docs/TestEvidence、真實saves／Attempts／exports、私人／學術Word-PDF-PPT等檔案或秘密。掃描只證明指定path／suffix檢查，不能假稱全面秘密掃描。
 
-正常推送只用`HEAD:refs/heads/M12`，不推main／--all、不force、不變更remote URL。發布觀察點見[publish verification](Architecture/M12-publish-verification.json)；若其狀態尚為prepared，不應稱已推送。之後的文件驗證commit可向前延伸，遠端最新HEAD以Git為準。
+2026-11-29 已正常推送至 GitHub M12，並以 git ls-remote 讀回 a37d8f12ca5efb3c9962175b4ebd864667e2c2e4。遠端 main 仍為 b5c4885。469 個 tracked paths、相對 b5 的 126 項差異、72 個程式雜湊、27 個保護雜湊、Unity 版本、兩條來源歷史與四項設定均已核對。這次讀回的完整 SHA 保存在 [publish verification](Architecture/M12-publish-verification.json)。其後的文件提交記錄這次觀察。
 
 ## 接手與人工驗收
 
