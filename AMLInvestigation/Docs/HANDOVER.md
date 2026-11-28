@@ -2,6 +2,8 @@
 
 ## Current baseline
 
+Latest investigation: [M12 Notebook pointer report](M12-pointer-investigation.md). Original e9bc204 binary2 probes and fixed observation-only binary4 probes passed without reproducing the historical miss. Added opt-in failure-only diagnostic buffer and one explicit successful Notebook trace; normal player input/guards unchanged. Cause remains unknown, no player fix/RED→GREEN claimed. Probe batch reuse is now rejected to preserve evidence. Core96/0,27 guards+pin, diagnostic build0/0. Keep physical rapid-click acceptance pending.
+
 M12 continues completed M11 `fd85e0b` in the existing isolated branch `codex/m11-home-slots`. The owner approved the three concepts and M12 brief, explicitly authorizing this next milestone before outstanding M11 physical acceptance. Read [M12 implementation](M12-desk-focus.md), [final tests](M12-test-report.md), [execution ledger](M12-progress.md) and [approved brief](M12-design-brief.md). The original main checkout and remote are retained. **Do not push or merge without owner approval.**
 
 Latest M12 review continuation adds stable folder hinges/cover/paper stack, Notebook lining/spine/page edges and chamfers on two desk props through Editor/M12PolishSetup.cs / Assets/M12. No runtime or earlier-scene changes. Final current M12 build0/0, both resolutions reduced293/50 and animated298/54, reload9/0 each; Core96/0 and27 guards pass. One non-reproduced Notebook world-click test failure is retained; exact cause remains unverified. Read the latest test-report section before accepting physical interaction or performance. Previous M10/M11 player evidence was not rerun for this decoration-only batch.

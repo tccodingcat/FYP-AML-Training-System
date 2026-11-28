@@ -16,6 +16,8 @@ An FYP serious-game prototype for training frontline banking staff to assess AML
 
 ## Shared source of truth
 
+Latest verification follow-up: M12-pointer-investigation.md records six bounded workflows without reproducing the Notebook click miss. Opt-in diagnostics now preserve frame state on a future failure; no player input fix or root cause is claimed. Physical acceptance remains pending.
+
 Read `../README.md` for current run and test instructions; `Requirements-and-rules.md`, `Implementation-ledger.md`, and latest milestone documentation for specifics. Use actual implementation and dated evidence to settle discrepancies. Proposal documents are academic references, not evidence that a feature exists. Retain academic drafts and raw research material outside the repository.
 
 ## Research acceptance

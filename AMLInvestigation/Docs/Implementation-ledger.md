@@ -1,5 +1,14 @@
 # Implementation ledger — approved FYP plan, 21 October 2026
 
+28 November M12 pointer investigation: bounded original e9bc2042 runs and fixed
+observation-only binary4 runs passed; old Notebook OpenCount miss not reproduced.
+Added opt-in memory trace with failure-only export and one explicit success reference,
+no player input/guard changes or claimed RED→GREEN. Success frame77 count11→12 is
+not evidence of the historical failure state. Probe runner rejects reused batches;
+existing manifest preserved in rejection check. Build0/0, Core96/0,27 guards+pin.
+Cause remains unknown; physical rapid-click/window-focus acceptance still pending.
+See M12-pointer-investigation.md for exact batches/hashes/observation limits.
+
 28 November M12 review continuation: clearer stable Folder cover/hinges/paper stack,
 Notebook lining/spine/page edges; only monitor/notebook desk props gain small chamfers.
 Editor-only builder/assets/new M12 scene changes; no shared runtime/Core changes.

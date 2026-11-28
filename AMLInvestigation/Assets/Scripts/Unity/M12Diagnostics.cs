@@ -20,16 +20,21 @@ namespace AmlTrainer.Unity
         public M12DeskFocus Focus;
         M2CasePresenter P=>Focus.Presenter;M1DeskController Desk=>P.Desk;M9HomeMenu Home=>P.HomeMenu;M11HomeShell Shell=>Home.Modern;
         Mouse mouse;Keyboard keys;string output;int checks,clicks;
-        void Update(){if(mouse!=null){mouse.MakeCurrent();keys.MakeCurrent();}} // Test-only device ownership for the legacy world-pointer reader.
+        M12PointerTrace pointerTrace;
+        void Update(){if(mouse!=null){pointerTrace?.Sample("Update/before-current");mouse.MakeCurrent();keys.MakeCurrent();pointerTrace?.Sample("Update/after-current");}} // Test-only device ownership for the legacy world-pointer reader.
+        void LateUpdate(){pointerTrace?.Sample("LateUpdate/after-desk");}
         IEnumerator Start()
         {
             var args=Environment.GetCommandLineArgs();bool reload=args.Contains("--m9-reload");int arg=Array.IndexOf(args,reload?"--m9-reload":"--m9-diagnostics");if(arg<0)yield break;
             output=args[arg+1];Directory.CreateDirectory(output);InputSystem.settings.backgroundBehavior=InputSettings.BackgroundBehavior.IgnoreFocus;
             mouse=InputSystem.AddDevice<Mouse>("M12Pointer");keys=InputSystem.AddDevice<Keyboard>("M12Keys");
+            bool reference=args.Contains("--m12-pointer-reference");
+            if(reference||args.Contains("--m12-pointer-trace"))pointerTrace=new M12PointerTrace(Focus,mouse,output,reference);
             EventSystem.current.GetComponent<InputSystemUIInputModule>().actionsAsset.devices=new InputDevice[]{mouse,keys};
             var stack=new Stack<IEnumerator>();stack.Push(reload?Reload():Run());Exception error=null;
             while(stack.Count>0){object step=null;try{var routine=stack.Peek();if(!routine.MoveNext()){stack.Pop();continue;}step=routine.Current;if(step is IEnumerator child){stack.Push(child);continue;}}catch(Exception e){error=e;break;}yield return step;}
             string result=error==null?"PASS "+checks+" checks / "+clicks+" virtual clicks / "+Screen.width+"x"+Screen.height:"FAIL "+error;
+            if(error!=null){try{pointerTrace?.Failure(error);}catch(Exception traceError){Debug.LogError("[M12_TRACE_ERROR] "+traceError);}}
             File.WriteAllText(Path.Combine(output,reload?"reload-result.txt":"result.txt"),result);Debug.Log("[M12] "+result);
             if(error!=null){Destroy(Home);yield return null;}Application.Quit(error==null?0:1);
         }
@@ -132,10 +137,11 @@ namespace AmlTrainer.Unity
         void CameraIdle(){Check(Vector3.Distance(Desk.ViewCamera.transform.position,Focus.IdlePosition)<.0001f&&Quaternion.Angle(Desk.ViewCamera.transform.rotation,Focus.IdleRotation)<.001f&&Mathf.Abs(Desk.ViewCamera.fieldOfView-Focus.IdleFov)<.001f,"exact idle camera pose");}
         IEnumerator Settled(){yield return null;int frames=0;while(Shell.IsAnimating&&frames++<180)yield return null;Check(!Shell.IsAnimating,"transition settles");yield return null;}
         IEnumerator Click(UnityEngine.UI.Selectable control){yield return Settled();Check(control.isActiveAndEnabled&&control.IsInteractable(),"usable "+control.name);yield return Pointer(Bounds(control.transform).center);yield return Settled();}
-        IEnumerator Pointer(Vector2 point){var state=new MouseState{position=point};InputSystem.QueueStateEvent(mouse,state);yield return null;InputSystem.QueueStateEvent(mouse,state.WithButton(MouseButton.Left));yield return null;InputSystem.QueueStateEvent(mouse,state.WithButton(MouseButton.Left,false));yield return null;yield return null;clicks++;}
+        IEnumerator Pointer(Vector2 point){var state=new MouseState{position=point};pointerTrace?.Sample("Pointer/queue-hover");InputSystem.QueueStateEvent(mouse,state);yield return null;pointerTrace?.Sample("Pointer/queue-down");InputSystem.QueueStateEvent(mouse,state.WithButton(MouseButton.Left));yield return null;pointerTrace?.Sample("Pointer/queue-up");InputSystem.QueueStateEvent(mouse,state.WithButton(MouseButton.Left,false));yield return null;yield return null;clicks++;}
         IEnumerator World(DeskObjectKind kind)
         {
             yield return Settled();var target=Desk.Targets.Single(t=>t.Kind==kind);var collider=target.GetComponentsInChildren<Collider>().First();var point=(Vector2)Desk.ViewCamera.WorldToScreenPoint(collider.bounds.center);
+            pointerTrace?.Begin(kind,point);
             int focusFrames=0;while(!Application.isFocused&&focusFrames++<120)yield return null;
             Check(Application.isFocused,"native player window must be focused for world-pointer tests");
             Check(Desk.TargetAt(point)==target,"world ray hits "+kind);int before=Desk.OpenCount;yield return Pointer(point);
@@ -143,6 +149,7 @@ namespace AmlTrainer.Unity
             Check(Desk.OpenCount==before+1,"rapid world clicks open one target");
             var hits=new List<RaycastResult>();Desk.UiRaycaster.Raycast(new PointerEventData(EventSystem.current){position=point},hits);
             Check(Desk.CurrentObject==kind,"world click opens "+kind+" focused="+Application.isFocused+" state="+Focus.Flow.Phase+" ui="+string.Join(",",hits.Select(h=>h.gameObject.name))+" pointer="+Mouse.current?.name);
+            pointerTrace?.Complete();
         }
         IEnumerator PressKey(Key key){InputSystem.QueueStateEvent(keys,new KeyboardState(key));yield return null;InputSystem.QueueStateEvent(keys,new KeyboardState());yield return null;yield return null;}
         IEnumerator Type(TMP_InputField field,string text){yield return Click(field);field.ProcessEvent(new Event{type=EventType.KeyDown,keyCode=KeyCode.A,modifiers=EventModifiers.Control});foreach(char c in text)field.ProcessEvent(new Event{type=EventType.KeyDown,character=c});field.ForceLabelUpdate();field.DeactivateInputField();yield return null;Check(field.text==text,"typed notes retained");Check(field.textComponent.text.Contains(text),"test input label visibly contains typed notes");}
