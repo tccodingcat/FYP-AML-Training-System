@@ -1,8 +1,8 @@
-# M12 有界重構與 Git 交付方案 — 待 Project leader 核對
+# M12 有界重構與 Git 交付方案
 
-2026-11-28，第（1）步。依據 [現有系統架構](SYSTEM_ARCHITECTURE.md)，source baseline `ee9b281`。本文件是建議與安全操作方案，**尚未重構、merge 或 push**。Notebook 未重現點擊只維持風險記錄，不因此擴大測試。
+2026-11-28。第（1）步基線ee9b281、架構checkpoint19c50b8已核對；之後只實作批准的R1，code checkpoint c0c55df。[還原重構與回歸結果](R1-restore-refactor.md)已完成；R2留backlog。本文件後半保留安全Git交付流程，實際整合／發布狀態另附。Notebook未重現點擊只維持風險記錄，不因此擴大測試。
 
-擁有人透過 Project leader 指定依次：架構核對 → 有界重構 → selective push；最新交付目標為 GitHub **`M12`** 分支。第（1）步的交付 gate 仍有效，不能因已有後續推送方向而提前執行第（2）（3）步。
+擁有人指定依次：架構核對 → 有界重構 → selective push，目標GitHub **M12**。Project leader已核對架構並限定R1；R1回歸後依此流程進行第（3）步，不另做R2或更新main。
 
 ## 1. 建議重構清單
 
@@ -37,7 +37,7 @@
 - asmdef 全面切割、搬動 MonoBehaviour／改 public serialized 名稱、刪 legacy frontend／probes：會放大場景與 historical build 風險。
 - AML 規則、case IDs／facts、score weights、save Format／participant encoding／product identity：禁止作為本輪重構內容。
 
-**建議這輪上限為 R1＋R2；可由 Project leader 選擇只先做 R1。** 不因架構盤點發現其他債務就全部處理。
+**核對後決定：本輪只做R1；R2留backlog。** 不因架構盤點發現其他債務就全部處理。
 
 ## 2. Git 實況（已 fetch 核對）
 
@@ -106,4 +106,4 @@ git ls-remote --heads origin M12 main
 
 - [SYSTEM_ARCHITECTURE.md](SYSTEM_ARCHITECTURE.md)＋[架構圖SVG](Architecture/M12-system-architecture.svg)／[PNG](Architecture/M12-system-architecture.png)／[Mermaid](Architecture/M12-modules.mmd)。
 - Source inventory、saved-scene GUID inventory 提供實際程式／場景依據；文字明列 source／歷史自動證據／待實機驗證／未實作方案。
-- 請核對 R1／R2 的邊界和順序、handover consolidation 原則、交付到 M12 的整合方案。核對前不進入重構或 selective push。
+- 架構／Git方案已核對，R1邊界與順序已執行；R2不執行。handover consolidation與M12發布仍須按實際diff／祖先／排除清單檢查。

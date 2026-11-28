@@ -1,5 +1,15 @@
 # Implementation ledger — approved FYP plan, 21 October 2026
 
+28 November R1 c0c55df: architecture reviewed at19c50b8; only approved prepare→apply
+restore refactor implemented, public wrapper and validation-before-live-state retained.
+26target checks/1virtualclick before and after; initial test setup omitted required
+finding/link, corrected fixture only. Core96/0,27guards+pin; saved M9–M12 builds0/0.
+Each resolution M9 292/55+200/9; M10 488/81+211/9; M11 reduced706/55 oranimated703/54
++reload63/6+recovery65/6; M12 reduced293/50 oranimated298/54+reload9/0. One native-focus
+precondition failure retained; one bounded animated rerun passed.28accepted logs clean
+in scoped scan. No Core/schema/case/scene change, R2 or new Notebook investigation.
+Architecture updated to72C# files/R1 snapshot; publication targetM12, integration follows.
+
 28 November architecture stage1: authored SYSTEM_ARCHITECTURE.md, standalone
 PNG/SVG/Mermaid diagrams and source/scene inventories based on ee9b281 (71C# files,
 15saved scenes). Clearly separates logical Core/UI grouping from default runtime

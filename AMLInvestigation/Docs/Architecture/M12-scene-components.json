@@ -1,5 +1,5 @@
 {
-  "baseline": "ee9b281",
+  "baseline": "c0c55df4008a24c4ef32b8bc141fc75765f6da71",
   "scene": "Assets/Scenes/M12DeskFocus.unity",
   "method": "Count exact m_Script GUID references from tracked script metadata; excludes runtime-added components and engine/package components.",
   "components": [

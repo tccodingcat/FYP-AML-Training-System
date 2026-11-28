@@ -16,7 +16,7 @@ An FYP serious-game prototype for training frontline banking staff to assess AML
 
 ## Shared source of truth
 
-Current authorized sequence: first deliver SYSTEM_ARCHITECTURE.md and M12-refactor-and-git-plan.md for Project leader review, then bounded refactor, then selective delivery to GitHub branch M12. Only the architecture step is completed in this handoff; no refactor/merge/push. Fetched origin/M12 and origin/main both point to b5c4885; preserve other clone's unpublished ca2040b. Owner deferred the unknown Notebook miss as a recorded risk; do not expand its testing.
+Current sequence: architecture reviewed at19c50b8; approved R1 only completed atc0c55df, with26target checks before/after plus Core96／27guards and saved M9–M12 regressions. R2 stays backlog. Next selective delivery targets GitHub M12 only, preserving remote main and other clone ca2040b. Integration/publish state is recorded in the delivery plan. Owner deferred the unknown Notebook miss; do not expand its testing.
 
 Latest verification follow-up: M12-pointer-investigation.md records six bounded workflows without reproducing the Notebook click miss. Opt-in diagnostics now preserve frame state on a future failure; no player input fix or root cause is claimed. Physical acceptance remains pending.
 

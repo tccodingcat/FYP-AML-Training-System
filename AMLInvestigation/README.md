@@ -2,7 +2,8 @@
 
 [Current M12 system architecture](Docs/SYSTEM_ARCHITECTURE.md) and
 [bounded refactor / M12 branch delivery plan](Docs/M12-refactor-and-git-plan.md)
-document the stage1 review; refactor and push have not started.
+document the reviewed structure and delivery plan. [R1 restore refactor](Docs/R1-restore-refactor.md)
+is verified at c0c55df; R2 remains backlog. The collaboration delivery branch is `M12`.
 
 Latest implementation (28 November 2026): M12 on `codex/m11-home-slots` adds short
 desk-object camera focus, a monitor frame, folder/notebook cover reveals, one focused

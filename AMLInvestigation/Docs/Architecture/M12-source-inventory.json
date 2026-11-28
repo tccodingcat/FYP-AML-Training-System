@@ -1,5 +1,5 @@
 {
-  "baseline": "ee9b281ce98ad5789f3609703eff542c46935af2",
+  "baseline": "c0c55df4008a24c4ef32b8bc141fc75765f6da71",
   "date": "2026-11-28",
   "method": "Lexical unique-type references after basic comment/string removal, not Roslyn or a runtime call graph; nested duplicate names excluded. Source SHA256 is working-tree bytes.",
   "files": [
@@ -476,13 +476,14 @@
     },
     {
       "path": "AMLInvestigation/Assets/Scripts/Unity/M12Diagnostics.cs",
-      "lines": 161,
-      "sha256": "C7E18A3CF85D5901E8AAAE8498AAEF33DD3AB4DF02732543B3A46838238C1C92",
+      "lines": 203,
+      "sha256": "86510A45F7F3754ED78AEB64598737516AC197FB59BD1683085AB60B2C425BBA",
       "declares": [
         "M12Diagnostics"
       ],
       "references": [
         "DeskObjectKind",
+        "Disposition",
         "GameSave",
         "GameSaveStore",
         "M11HomeShell",
@@ -569,8 +570,8 @@
     },
     {
       "path": "AMLInvestigation/Assets/Scripts/Unity/M2CasePresenter.cs",
-      "lines": 406,
-      "sha256": "9A66F849E2EB8A90A271B96A0775487B711BF3A9336DD3261A0A6B07D246E996",
+      "lines": 409,
+      "sha256": "3279461A7AA2571D4A914644459B4B75C0B9BBF776E1BA87678F7E6F99C931F8",
       "declares": [
         "M2CasePresenter"
       ],
@@ -677,7 +678,7 @@
     {
       "path": "AMLInvestigation/Assets/Scripts/Unity/M9HomeMenu.cs",
       "lines": 374,
-      "sha256": "45E329497F64C8482EDDF1633C2BDE47D3E789AA8AAFECADECCE7F4D3D94B998",
+      "sha256": "02B205876473B680D8A2EA9B4E9CFAC0E7729CAC68982CE6DD82C0E8FC3355BE",
       "declares": [
         "M9HomeMenu"
       ],
@@ -692,7 +693,6 @@
         "M10SaveEntry",
         "M11HomeShell",
         "M2CasePresenter",
-        "M2Investigation",
         "SessionSnapshots",
         "TrainingRecordBook"
       ]
@@ -1101,6 +1101,17 @@
         "ScenarioAsset",
         "ScenarioCatalog",
         "TerminalUI"
+      ]
+    },
+    {
+      "path": "AMLInvestigation/Assets/Editor/R1ProjectVerification.cs",
+      "lines": 12,
+      "sha256": "8BCCCA8C8D77461D76317760801492AB5CFF440B6D0419CC23EB74EB85A547C6",
+      "declares": [
+        "R1ProjectVerification"
+      ],
+      "references": [
+        "M2ProjectSetup"
       ]
     }
   ]

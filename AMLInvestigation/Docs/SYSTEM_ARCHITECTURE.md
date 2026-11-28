@@ -1,6 +1,6 @@
 # M12 System Architecture — 現有實作盤點
 
-版本依據：`ee9b281`，2026-11-28，`codex/m11-home-slots`。本文件是第（1）步交付：描述實際程式、場景和資料契約；沒有實作重構、變更規則或推送。後續方案見 [M12-refactor-and-git-plan.md](M12-refactor-and-git-plan.md)，須先經 Project leader 核對。
+版本依據：R1 code checkpoint `c0c55df`，2026-11-28。架構第（1）步在19c50b8已經Project leader核對；之後只執行批准的R1，沒有做R2、改規則或新建服務。本文件已更新為R1後實際結構；驗證見[R1-restore-refactor.md](R1-restore-refactor.md)，Git交付見[M12-refactor-and-git-plan.md](M12-refactor-and-git-plan.md)。
 
 ## 1. Module Dependency Graph
 
@@ -33,14 +33,14 @@ flowchart TD
 
 現有產品是離線、英文、Windows x64 的 AML 教學遊戲。玩家檢視資料、選取及 pin 交易、將文件／交易連到 findings、要求補充資料，最後選 Close 或 internal Escalate。資料是虛構教學資料，內部升級不是對外提交 STR。沒有登入後端、遠端資料庫、同步存檔、多人服務或 AI 語意評分。
 
-- **已實作，並有既有自動驗證證據：** Core 調查／評分、M8 交易證據、M9–M11 存檔／Records／S1 Settings、M12 聚焦與裝飾層、Format1 還原。以 [M12-test-report.md](M12-test-report.md) 與 [M11-phase-results.md](M11-phase-results.md) 為準；本文件階段沒有重跑遊戲測試。
+- **已實作並有自動驗證證據：** Core調查／評分、M8交易證據、M9–M11存檔／Records／S1 Settings、M12聚焦／裝飾／Format1還原。原證據見[M12-test-report.md](M12-test-report.md)；R1後另完成有界M9–M12回歸，見[R1-restore-refactor.md](R1-restore-refactor.md)。
 - **已實作但仍待實機／外部驗證：** 真實輸入、轉場舒適度、原生視窗／DPI／正常離開、第二台 Windows 機、學習成效。Notebook 一次未重現點擊失敗維持未知風險；依最新決定只保留記錄，不再為它擴大測試。
-- **本次提出、尚未實作：** 有界重構及 Git 整合方案。圖中沒有把這些建議畫成現有元件。
+- **已實作並回歸：** R1共用已驗證restore candidate，保留public wrapper。**仍未實作：** R2 runner抽取及其他架構建議。Git整合／發布按交付方案記錄；圖不把提議服務畫成現有元件。
 - **未整合／非本輪範圍：** 原型的 network Level2 尚未整合進 M12 桌面；新增規則、案例、Settings、雲端服務或全盤重寫都不是本輪重構。
 
 ## 3. 目錄、場景與執行入口
 
-目前盤點為71個 C# production/tooling 檔：Core15、Unity34、Editor22；Assets/Scenes 有15個 `.unity`。這是指定三個程式目錄的盤點，沒有將套件／Library 或 Tests 當產品程式。完整清單、工作樹 SHA256 與詞彙型別引用見 [source inventory](Architecture/M12-source-inventory.json)。引用數是移除基本註解／字串後的詞彙分析，不是 Roslyn call graph，也不包含 Inspector 裝配邊。
+目前盤點為72個 C# production/tooling 檔：Core15、Unity34、Editor23（包括saved-M9 regression entry point）；Assets/Scenes 有15個 `.unity`。這是指定三個程式目錄的盤點，沒有將套件／Library 或 Tests 當產品程式。完整清單、工作樹 SHA256 與詞彙型別引用見 [source inventory](Architecture/M12-source-inventory.json)。引用數是移除基本註解／字串後的詞彙分析，不是 Roslyn call graph，也不包含 Inspector 裝配邊。
 
 | 位置 | 實際責任與閱讀入口 |
 | --- | --- |
@@ -94,7 +94,7 @@ flowchart LR
 - **TrainingRecordBook：** LocalStorage 的 Unity adapter、participant PlayerPrefs、評核 retry／CSV export、舊案分頁；M11HomeRecords 是讀取同一 raw records 的獨立 Home 呈現。
 - **M12DeskFocus：** camera／視覺過場、互動 gates、restore／snapshot stabilization。M12FocusFlow 只決定 DeskIdle→Opening→Focused→Closing；M12Visuals 只負責 shell／cover／mask。沒有將 camera pose 寫入 save。
 
-讀取關係的詞彙引用數最高者包括 M11HomeShell17、M9HomeMenu13、M2CasePresenter13；這是線索，不是品質分數或實際 fan-out。高耦合的具體證據是 Presenter.HomeMenu／Home.Presenter、Focus→Home.Modern.Settings、Home.Shift、Scene public fields，以及多個模組共同寫 CanvasGroup gates。
+讀取關係的詞彙引用數例子為 M11HomeShell17、M9HomeMenu12、M2CasePresenter13；這是線索，不是品質分數或實際 fan-out。高耦合的具體證據是 Presenter.HomeMenu／Home.Presenter、Focus→Home.Modern.Settings、Home.Shift、Scene public fields，以及多個模組共同寫 CanvasGroup gates。
 
 ## 5. 核心模型、案例與評分邊界
 
@@ -168,7 +168,7 @@ DataRoot/
 - 手動保存：M11 shell → ManualSlotService → GameSaveStore.SaveManualAtId；空位取最低位，滿位必須選位確認。確認綁定完整 expected target；覆蓋保留 ID，改變的是該 checkpoint 內容。成功寫檔後會重新掃描，區分 durable data 與 cleanup/index warning。
 - 檔案發布：實作用 UTF8、temp、backup、File.Copy／Move；**不是宣稱原子 transaction**。各 store 的復原／寫回策略不同：GameSaveStore.List 和 LocalStorage.Load 可把 backup 還原到 primary；slot index Read 復原保持唯讀，explicit operation 才 commit；Settings.Read 錯誤退預設，不自動改檔。不能無差別抽成一個新「atomic JSON writer」。
 - 完成評核：RecordBook.Complete → LocalStorage.Save；失敗留 pending／memory 可 retry，durable completion 才能解鎖後續案件；分數高低不當作解鎖條件。完成記錄與 rolling autosave 分離，舊草稿載入時 matching final record 優先，避免改寫既有完成結果。
-- 還原：Home.LoadSave 先驗證，Presenter.RestoreFile 再建立／驗證 restored investigation；目前有重複 Resume（下一份方案的 R1）。SessionSnapshots 檢查 case/rule version、identity、references、available evidence／pins／links；改 live UI 之前必須成功。
+- 還原：R1後Home.LoadSave先呼叫Presenter.PrepareFileRestore建立／驗證一次candidate，再在原applying try/finally內ApplyFileRestore；public RestoreFile保留prepare→apply wrapper。SessionSnapshots檢查case/rule version、identity、references、available evidence／pins／links；改live UI之前必須成功。沒有變更驗證規則或格式。
 - View：DeskViewState.Surface 的 -1／0／1／2 是既有 desk／computer／folder／notebook 契約；頁面、文件、finding、filter／scroll／staged/extract/link page 等保留。M12 BeginRestore／finally EndRestore 直接落在 stable Focused，不重播 camera animation。
 
 ## 7. Editor builder 與資產邊界
@@ -195,13 +195,13 @@ Unity adapters 用 JsonUtility；Core tests 用各測試 codec（System.Text.Jso
 
 M12 diagnostics 使用虛擬 Mouse／Keyboard，保留原生視窗焦點要求；明確旗標才執行。它們包含在 player，而非 Unity Test Runner 的 EditMode/PlayMode 測試組件。M12PointerTrace 成功 reference 能觀察當次路徑，不能推斷舊 miss 根因。依擁有人決定停在既有六輪的調查結果，不再擴大 Notebook 測試。
 
-既有紀錄：Core96/0，M12兩種模式／兩解像度及 reload 通過；M10/M11回歸與27 byte guards 見原報告。**本階段只查 source／scene／Git 與文件圖，沒有再跑 Unity／player 或宣稱新的實機驗收。** 重構後的相關回歸須依批准的改動範圍執行，不以新增未知風險為理由無限加測。
+第（1）步只做source／scene／Git與文件圖驗證；第（2）步R1後完成26項前後characterization、Core96/0、27guards、M9–M12兩解像度既定回歸，M11／M12含兩種motion設定。這些不是新的實機驗收，也沒有擴大未知Notebook問題調查；詳細結果／一次native-focus前提失敗補跑見R1報告。
 
 ## 9. Conventions 與已知技術債
 
 命名以里程碑演進而非純 feature package；M2／M3／M9 名字不表示它們只用於舊場景。Serializable public fields 配合 JsonUtility，MonoBehaviour public fields 配合 Inspector GUID 接線；不能僅因 public fields 就改 property／名稱。錯誤處理並非單一風格：bool＋LastError、SlotOperationResult.Success/Error/Warning、validation exception、pending retry 各有契約。操作順序與快照深複製也是相容性的一部分。
 
-1. **重複還原準備（本輪優先建議）。** Home.LoadSave 丟棄一次 M2Investigation.Resume 的結果，Presenter.RestoreFile 再做一次。好處原本是先驗證才改 UI，但同一決策有兩個位置；可以用 prepare→apply 邊界重用同一 candidate，保留舊 public wrapper。不是改 JSON 或 Resume 的規則。
+1. **重複還原準備（R1已處理）。** 盤點時Home.LoadSave丟棄一次Resume結果，Presenter再Resume。現在重用同一已驗證candidate，保留驗證先於改UI與public wrapper；26項前後characterization及M9–M12回歸通過。其餘耦合沒有因這個小改動消失，也沒有改JSON／Resume規則。
 2. **跨 UI 互動權責分散。** BranchShift.SetInteraction、M11Motion、M9HomeMenu、M12DeskFocus 都參與 modal／input／保存 gates；過去 source review 確實修過同 Folder refresh 及 idle save modal 覆寫。這是更改傳播風險，**不是 Notebook miss 的已證實根因**。本輪不先做大一統 UI manager；先界定讀／寫方與契約。
 3. **測試啟動重複。** RunM12／ProbeM12Pointer 都有視窗啟動、焦點、參數、結果新鮮度／尺寸檢查；實際已發現 reused batch 可能覆蓋證據。可先只共享這兩個 runner 的啟動部分，保留各自測試策略；不要順手重寫 M9–M11 歷史 runner。
 4. **儲存與 codec 的重複帶著差異。** M9 nested Codec 與 M11JsonCodec 有重複 JsonUtility 包裝；多個 store 有相似 temp/backup，但不同 durability／recovery 語意。為了少幾行改成 generic persistence framework 的風險高於收益；先保留 store 契約。
@@ -220,4 +220,4 @@ M12 diagnostics 使用虛擬 Mouse／Keyboard，保留原生視窗焦點要求�
 - [本次 Git snapshot](Architecture/M12-git-snapshot.json)：source baseline／fetch後refs／另一clone main／指定輸出檔案掃描；不是未來push前可免除的檢查。
 - [資料／規則邊界](Requirements-and-rules.md)、[M8交易契約](M8-transactions.md)、[M12現有證據](M12-test-report.md)、[未知點擊風險](M12-pointer-investigation.md)、[下一步建議與 Git 實況](M12-refactor-and-git-plan.md)。
 
-待核對：重構候選 R1／R2 的優先次序及是否只做其中一項；最後整合時遠端 M12 是否新增他人提交；handover consolidation 的內容合併。上述待核對項目沒有被畫成已完成架構。
+已核對並完成R1；R2明確留backlog。發布前仍須核對遠端M12新增提交、handover consolidation及祖先／publish-set檢查。上述Git動作的實際狀態記錄在交付方案，不能由本圖推斷已完成發布。
