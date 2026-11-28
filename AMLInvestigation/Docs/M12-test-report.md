@@ -2,6 +2,18 @@
 
 Scope: approved desk-interaction brief, continuing M11 `fd85e0b` on `codex/m11-home-slots`. Unity **6000.3.27f1**, Windows x64. The new scene is `Assets/Scenes/M12DeskFocus.unity`; local player is `Builds/M12/Windows/Northline-M12.exe`. Keep the complete Windows folder together. No push or merge.
 
+## Latest M12 bounded visual continuation
+
+After Project leader's review of implementation64d6b5b/handoff329511d, continued the original brief §§5–6. `Editor/M12PolishSetup.cs` adds a stable raised folder lid/hinges and paper stack, Notebook cover lining/spine recess/page edges, and chamfers to two desk props: the monitor (bezel/foot) and notebook (cover/pages). All live text/control anchors, fonts and original colliders stay unchanged. No runtime source, global lighting, postprocessing, hover logic, Core, package or data format changed. This is a small M12 continuation, not a new milestone or a realistic-material pass.
+
+Five generated mesh assets each contain180 indices/60 triangles, verified in serialized output. Replacing four12-triangle cubes adds192 triangles; two new page-edge renderers add120, for **net312 triangles and2 MeshRenderers**. Assets/M12 totals about69KB on disk including metadata. These are geometry/storage costs, not measured FPS or draw-call results; original soft shadow setup remains unchanged. Actual captures show the raised flap/hinges and stepped page edges while retaining readable content. No performance benefit is claimed.
+
+Final pinned-editor build using `M12ProjectSetup.Build` exited0; BuildReport0 errors/0 warnings. Log: `Temp/M12-tests/polish-final-build.log`. Reran RunM12.ps1 with/without -MotionOn: at EACH actual1366×768/1920×1080, reduced293 checks/50 virtual clicks, animated298/54, each reload9/0. Core96/0 and27 byte guards/editor pin pass. Final8 M12 logs have zero scoped exception/failure hits. All shared runtime/Core and M10/M11 scenes/builders are byte/source unchanged from the already-regressed baseline; their earlier results below are retained evidence, **not newly repeated M10/M11 runs in this decoration-only batch**.
+
+One final-candidate reduced run missed the Notebook world click (`rapid world clicks open one target`); the failed log/result are retained at `Docs/TestEvidence/M12-discarded/polish-world-notebook/`. Its exact cause was not established. No input code or focus guard was changed; the same build then passed both resolutions/modes. Do not relabel this as a proven focus issue. Physical rapid-click/Notebook acceptance remains important. An initial notebook stack left the Esc hint too close; narrowed drop .011→.007 and inspected final captures at both sizes. Independent read-only source/asset review found no blockers, verified mesh winding/bounds, supported repeated preparation, GUID preservation, raycast safety and cost arithmetic; it did not run tests or establish physical acceptance.
+
+Latest actual captures: [Folder1920](TestEvidence/M12-1920/folder-last-document.png), [Notebook1366](TestEvidence/M12-1366/notebook-crowded.png), [Notebook1920](TestEvidence/M12-1920/notebook-crowded.png), [desk1920](TestEvidence/M12-1920/desk.png). The earlier .011 stack capture is preserved at `TestEvidence/M12-polish-intermediate/notebook-crowded.png`. The attempted original before-polish archive under Temp was cleared by Unity startup; it is not available as an archived comparison set. Earlier source is preserved in329511d and earlier screenshots were reviewed in chat. Store durable captures outside Unity Temp. Build/TestEvidence remain local ignored outputs.
+
 ## Implemented and automatically verified
 
 - Bounds-derived camera focus, maximum .22m translation, FOV58→55; .36s opening, .28s cross-object fade and .22s closing on unscaled time. Closing starts from the current pose; idle returns to the exact captured camera pose.
@@ -63,6 +75,6 @@ Actual stable screenshots reviewed at both target sizes include [Computer/ledger
 
 Implemented but awaiting owner acceptance: physical mouse/keyboard typing, animation feel and camera comfort, rapid real clicks, all cross-object shortcuts, native Alt+Tab/window resize/DPI/fullscreen, normal window/in-game exit and the whole build on a second Windows machine without Unity. The desktop test launch/activation is not a physical-input test. No participant study, performance improvement or learning-effectiveness claim was made.
 
-No Core scoring/scenario/save format, settings schema, package pin or M10/M11 scene/builder changed. Real AppData saves and historical records were not used for persistence testing. Extensive 3D prop/lighting/hover polish and cinematic lateral cross-focus remain later proposals; they were not added to the approved priority implementation.
+No Core scoring/scenario/save format, settings schema, package pin or M10/M11 scene/builder changed. Real AppData saves and historical records were not used for persistence testing. Beyond the two small prop changes documented above, extensive3D/lighting/hover polish and cinematic lateral cross-focus remain later proposals.
 
 The approved brief is preserved unchanged. Its six historical `M12-design-evidence` links refer to the project mirror, not bundled repository evidence. The three approved concepts are copied into Docs/M12-mockups; current verifiable game captures are the TestEvidence links above.

@@ -12,6 +12,7 @@ An FYP serious-game prototype for training frontline banking staff to assess AML
 - Learning records and save slots are local. Escalation means internal review, not filing an STR. This is not a production AML monitoring or legal decision system.
 - The research proposal envisioned individual and linked-account investigation. The original prototype includes Level 2 network investigation; the latest M12 desk (with M10/M11 preserved) focuses on its existing Level 1/practice sequence. Integrating Level 2 into that desk is not assumed complete. M11 adds Home/slots/Records/S1 Settings; M12 adds object focus, decorative live UI shells and ledger spacing without changing M8 grading or Format 1 saves.
 - Current M12 scene/player: `Assets/Scenes/M12DeskFocus.unity` / `Builds/M12/Windows/Northline-M12.exe`. Implementation and automated evidence: `M12-desk-focus.md`, `M12-test-report.md`. Owner approved M12 continuation from M11 fd85e0b in the existing worktree; physical-input and second-machine acceptance remain separate. No push or merge.
+- M12 review continuation adds stable folder/notebook paper layers and low-cost monitor/notebook chamfers through Editor/M12PolishSetup.cs. Existing runtime/input/Core remain unchanged. See M12-polish-plan.md and the latest section of M12-test-report.md for verification status.
 
 ## Shared source of truth
 

@@ -1,5 +1,15 @@
 # Implementation ledger — approved FYP plan, 21 October 2026
 
+28 November M12 review continuation: clearer stable Folder cover/hinges/paper stack,
+Notebook lining/spine/page edges; only monitor/notebook desk props gain small chamfers.
+Editor-only builder/assets/new M12 scene changes; no shared runtime/Core changes.
+Final build0/0; each1366/1920 reduced293/50, animated298/54, reload9/0 per mode;
+Core96/0 and27 protected hashes+pin pass. Net312triangles/+2MeshRenderers is a geometry
+cost, not measured FPS. Independent source/asset review found no blocker. One Notebook
+world-click miss not reproduced on final same-build runs; retained with unverified
+cause. Physical/second-machine acceptance remains pending. See latest M12-test-report.md
+and M12-project-leader-handover.md; no new milestone, push or merge.
+
 28 November M12: owner approved desk concepts/brief and continuing from fd85e0b
 in the existing codex/m11-home-slots worktree. New M12DeskFocus scene/player adds
 bounded camera push, monitor bezel, folder/notebook cover reveals, single focused

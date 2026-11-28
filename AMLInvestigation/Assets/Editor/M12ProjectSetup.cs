@@ -44,6 +44,7 @@ public static class M12ProjectSetup
         var tools=p.ExtendedDesk;Place(tools.LedgerScroll.transform,0,.145f,.66f,.535f);
         Place(tools.RangeLabel.transform,0,.005f,.66f,.105f);tools.RangeLabel.fontSize=20;tools.RangeLabel.fontSizeMin=18;tools.RangeLabel.fontSizeMax=20;
         Plate(tools.LedgerPage.transform,"M12FooterRule",0,.119f,.66f,.122f,M11Theme.Edge);
+        M12PolishSetup.Apply(p,v,rounded);
         p.gameObject.AddComponent<M12Diagnostics>().Focus=focus;
         EditorSceneManager.SaveScene(scene,ScenePath);AssetDatabase.SaveAssets();
     }

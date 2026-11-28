@@ -12,6 +12,8 @@ While reading or transitioning, background DeskHUD/header/prompt and its standal
 
 ## Architecture / boundaries
 
+M12 review continuation adds Editor/M12PolishSetup.cs, called only by the M12 builder: static raised folder cover/hinges, layered paper/Notebook lining/spine, and chamfers on the existing monitor and desk notebook. Five generated meshes and one material live under Assets/M12; original interaction colliders and shared runtime sources remain unchanged. Final continuation evidence belongs in M12-test-report.md. This adds neither a new milestone nor realistic materials/global rendering effects.
+
 | File | Responsibility |
 | --- | --- |
 | Unity/M12FocusFlow.cs | Pure clock-driven DeskIdle/Opening/Focused/Closing state; duplicate/busy suppression, short cross switch, immediate restore/reduced state. No domain/save authority. |

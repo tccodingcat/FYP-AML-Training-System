@@ -6,6 +6,9 @@ operation row and more Transactions footer space. Existing wide documents, doubl
 Notebook, investigation behavior and M11 saves/settings remain. Reduce Motion keeps
 the camera and covers still. See `Docs/M12-desk-focus.md` and `Docs/M12-test-report.md`.
 Latest local player: `Builds/M12/Windows/Northline-M12.exe`.
+M12 review polish also adds stable cover/paper layers and simple chamfers on the
+desk monitor/notebook; current evidence and one non-reproduced input-test failure
+are documented in the latest section of `Docs/M12-test-report.md`.
 
 Retained M11 adds a
 four-entry Home, Autosave + seven manual slots, visible Older Saves, selected-slot

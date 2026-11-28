@@ -2,10 +2,18 @@
 
 M12 優先實作及自動驗證已完成，等待擁有人實機驗收。這份文件連同下列三張實際遊戲截圖交付；概念圖並非完成證據。
 
+## 審閱後的小批視覺拋光
+
+在原 M12 範圍內繼續完成：Folder 穩定畫面新增掀起的封面、鉸位及紙疊；Notebook 新增封面內襯、中央凹槽及頁邊。工作枱只修兩件物件：電腦邊框／底座，以及筆記本封面／紙頁，以簡單倒角及紙邊分隔改善外形。文字、按鈕與碰撞區保持原位，沒有寫實材質或新光影效果。
+
+最終建置0 errors／0 warnings；兩個解像度各完成 Reduce Motion293項／動畫298項，兩種模式的重啟讀檔各9項通過。Core96項、27個保護雜湊及 Unity版本通過。新增幾何成本312個三角形、2個MeshRenderers；未量度或宣稱FPS改善。共享 runtime、舊場景／規則均未修改；M10／M11沿用此前回歸證據，本次沒有重跑其 player。
+
+有一輪 Notebook 世界物件點擊未通過，同一建置其後四輪通過，原因尚未證實；失敗記錄已保留，請實機特別檢查快速點擊。獨立程式／資產審查未發現阻擋項。以下截圖已更新為本次實際畫面；[工作枱1920×1080](TestEvidence/M12-1920/desk.png)另可查看兩件物件外形。實機手感、原生視窗／輸入及第二台機驗收仍待擁有人確認。
+
 ## 目前版本與交付
 
 - Worktree：`C:\Users\tc\.codex\worktrees\m11-home-slots\Fyp prototypr`
-- Branch：`codex/m11-home-slots`；M12 實作提交：`64d6b5b`（由 M11 `fd85e0b` 繼續）。
+- Branch：`codex/m11-home-slots`；原 M12 實作提交：`64d6b5b`，交接329511d（由 M11 `fd85e0b` 繼續）；最新小批拋光見本文件上節及 Git log。
 - Unity：6000.3.27f1；場景：`Assets/Scenes/M12DeskFocus.unity`。
 - [新遊戲](../Builds/M12/Windows/Northline-M12.exe)：複製遊戲時須保留整個 Windows 資料夾。
 - [測試報告](M12-test-report.md)、[技術實作](M12-desk-focus.md)、[總交接](HANDOVER.md)、[執行記錄](M12-progress.md)。
