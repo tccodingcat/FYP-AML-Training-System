@@ -298,11 +298,11 @@ namespace AmlTrainer.Unity
                 if(index<0)throw new ArgumentException("This case is unavailable in this build.");
                 var final=Presenter.RecordBook.Records.FirstOrDefault(r=>r.AttemptId==save.Progress.Session.AttemptId);
                 // Validate before changing any live state. Completed records take precedence over older drafts.
-                M2Investigation.Resume(Presenter.FileAt(index).CreateRuntimeCopy(),save.Progress,final);
+                var restored=Presenter.PrepareFileRestore(index,save.Progress,final);
                 applying=true;
                 try
                 {
-                    GameId=save.Progress.Session.GameId;Presenter.RestoreFile(index,save.Progress,final);HasActive=true;
+                    GameId=save.Progress.Session.GameId;Presenter.ApplyFileRestore(index,save.Progress,restored);HasActive=true;
                     SaveName.SetTextWithoutNotify(save.Name);fingerprint="";HideHome();
                 }
                 finally{applying=false;}

@@ -237,9 +237,12 @@ namespace AmlTrainer.Unity
             v.Surface=!Desk.IsPanelOpen?-1:Desk.FolderPanel.activeSelf?1:Desk.NotebookPanel.activeSelf?2:0;
             ExtendedDesk?.CaptureView(v);TransactionEvidence?.CaptureView(v);return progress;
         }
+        internal M2Investigation PrepareFileRestore(int index,InvestigationProgress progress,InvestigationSession finalRecord)
+            =>M2Investigation.Resume(FileAt(index).CreateRuntimeCopy(),progress,finalRecord);
         public void RestoreFile(int index,InvestigationProgress progress,InvestigationSession finalRecord)
+            =>ApplyFileRestore(index,progress,PrepareFileRestore(index,progress,finalRecord));
+        internal void ApplyFileRestore(int index,InvestigationProgress progress,M2Investigation restored)
         {
-            var restored=M2Investigation.Resume(FileAt(index).CreateRuntimeCopy(),progress,finalRecord);
             Desk.Focus?.BeginRestore();
             try
             {

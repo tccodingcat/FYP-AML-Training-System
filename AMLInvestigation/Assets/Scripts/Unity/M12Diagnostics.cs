@@ -31,7 +31,7 @@ namespace AmlTrainer.Unity
             bool reference=args.Contains("--m12-pointer-reference");
             if(reference||args.Contains("--m12-pointer-trace"))pointerTrace=new M12PointerTrace(Focus,mouse,output,reference);
             EventSystem.current.GetComponent<InputSystemUIInputModule>().actionsAsset.devices=new InputDevice[]{mouse,keys};
-            var stack=new Stack<IEnumerator>();stack.Push(reload?Reload():Run());Exception error=null;
+            var stack=new Stack<IEnumerator>();stack.Push(reload?Reload():args.Contains("--r1-restore-checks")?RestoreContracts():Run());Exception error=null;
             while(stack.Count>0){object step=null;try{var routine=stack.Peek();if(!routine.MoveNext()){stack.Pop();continue;}step=routine.Current;if(step is IEnumerator child){stack.Push(child);continue;}}catch(Exception e){error=e;break;}yield return step;}
             string result=error==null?"PASS "+checks+" checks / "+clicks+" virtual clicks / "+Screen.width+"x"+Screen.height:"FAIL "+error;
             if(error!=null){try{pointerTrace?.Failure(error);}catch(Exception traceError){Debug.LogError("[M12_TRACE_ERROR] "+traceError);}}
@@ -127,6 +127,48 @@ namespace AmlTrainer.Unity
             Home.LoadCheckpoint(GameSaveStore.AutosaveId);yield return Settled();Stable(DeskObjectKind.Notebook);
             Check(P.Case.Notes=="M12 fresh-process notebook"&&P.Case.Session.AttemptId==File.ReadAllText(Path.Combine(output,"expected-attempt.txt")),"fresh process restores same notebook draft and identity");
             yield return Capture("reloaded-notebook");yield return PressKey(Key.Escape);yield return Settled();CameraIdle();
+        }
+        IEnumerator RestoreContracts()
+        {
+            yield return Settled();Shell.Settings.Value.ReduceMotion=true;Shell.Motion.PreferenceChanged();
+            yield return Click(Shell.HomeActions[0]);
+            P.Case.Notes="R1 saved draft";P.Notes.SetTextWithoutNotify(P.Case.Notes);
+            P.Case.PinTransactions(P.Case.Scenario.Transactions.Take(2).Select(t=>t.Id));
+            P.OpenDocumentAt(1);yield return Settled();
+            var draft=GameSave.Create(P.Case,"R1 valid draft");draft.Progress=P.CaptureProgress();
+            Check(!draft.Progress.HasAction,"draft intentionally has no selected action");
+            var invalid=GameSave.Create(P.Case,"R1 invalid draft");invalid.Progress=P.CaptureProgress();
+            invalid.Progress.Session.GameId=Guid.NewGuid().ToString("N");invalid.Progress.Draft.ReasonIds.Add("R1-unknown-finding");
+            var live=P.Case;string game=Home.GameId,view=JsonUtility.ToJson(P.CaptureProgress());
+            bool active=Home.HasActive,isHome=Home.IsHome;int file=P.FileIndex;
+            Check(Home.Store.SaveAutosave(invalid),"isolated invalid-reference fixture published");
+            Home.LoadCheckpoint(GameSaveStore.AutosaveId);
+            Check(ReferenceEquals(P.Case,live)&&Home.GameId==game&&P.FileIndex==file,"rejected Home load preserves live case identity/game/file");
+            Check(Home.HasActive==active&&Home.IsHome==isHome&&JsonUtility.ToJson(P.CaptureProgress())==view,"rejected Home load preserves active state and full view/draft");
+            Check(Home.LastMessage.StartsWith("Could not load this save."),"invalid Home load reports validation error");
+            bool rejected=false;try{P.RestoreFile(file,invalid.Progress,null);}catch(ArgumentException){rejected=true;}
+            Check(rejected&&ReferenceEquals(P.Case,live)&&JsonUtility.ToJson(P.CaptureProgress())==view,"public wrapper rejects before changing live investigation/view");
+            Check(Home.Store.SaveAutosave(draft),"valid unfinished fixture published");
+            P.Case.Notes="R1 unsaved later edit";P.Notes.SetTextWithoutNotify(P.Case.Notes);
+            Home.LoadCheckpoint(GameSaveStore.AutosaveId);yield return Settled();
+            Check(!ReferenceEquals(P.Case,live)&&Home.GameId==game&&P.Case.Session.AttemptId==draft.Progress.Session.AttemptId,"valid restore applies independent same-identity investigation");
+            Check(P.Case.Notes=="R1 saved draft"&&P.Notes.text==P.Case.Notes&&!P.Case.Action.HasValue,"draft restore retains notes and absent action");
+            Check(P.Case.PinnedTransactions.SetEquals(draft.Progress.Draft.PinnedTransactionIds),"draft restore retains pinned transaction identities");
+            Check(Desk.CurrentObject==DeskObjectKind.Folder&&P.DocumentIndex==draft.Progress.View.DocumentIndex&&Focus.Flow.Interactive,"draft restore retains stable folder/document view");
+            P.Case.Notes="R1 canonical final notes";P.Notes.SetTextWithoutNotify(P.Case.Notes);
+            P.Case.ToggleLink(P.Case.Scenario.Reasons[0].Id,P.Case.Session.AvailableEvidence[0]);
+            P.Case.ChooseAction(Disposition.Escalate);P.Submit();
+            Check(P.Case.Session.Completed&&P.RecordBook.HasSavedAttempt(P.Case.Session.AttemptId),"canonical final result durably stored in isolated record book");
+            var final=P.RecordBook.Records.Single(r=>r.AttemptId==draft.Progress.Session.AttemptId);
+            string submitted=JsonUtility.ToJson(final.Submission);int total=final.Result.Total,count=P.RecordBook.Count;
+            Check(Home.Store.SaveAutosave(draft),"older unfinished snapshot recreated without altering final record");
+            Home.LoadCheckpoint(GameSaveStore.AutosaveId);yield return Settled();
+            Check(P.Case.Session.Completed&&P.Case.Session.Result.Total==total&&JsonUtility.ToJson(P.Case.Session.Submission)==submitted,"Home restore gives canonical completed result precedence over draft");
+            Check(P.RecordBook.Count==count&&P.RecordBook.HasSavedAttempt(final.AttemptId),"restore does not duplicate or rewrite assessment identity");
+            Check(!Home.Store.List(final.ParticipantCode).Any(s=>s.Id==GameSaveStore.AutosaveId),"completed restore clears only its rolling draft autosave");
+            P.RestoreFile(file,draft.Progress,final);yield return Settled();
+            Check(P.Case.Session.Completed&&P.Case.Session.AttemptId==final.AttemptId&&JsonUtility.ToJson(P.Case.Session.Submission)==submitted,"existing public RestoreFile wrapper retains canonical-record contract");
+            yield return Capture("r1-restored-final");
         }
         void Stable(DeskObjectKind kind)
         {
