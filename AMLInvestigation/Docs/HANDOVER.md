@@ -15,7 +15,7 @@ The previous Notebook miss remains an unknown, deferred risk; no extra investiga
 
 Latest investigation: [M12 Notebook pointer report](M12-pointer-investigation.md). Original e9bc204 binary2 probes and fixed observation-only binary4 probes passed without reproducing the historical miss. Added opt-in failure-only diagnostic buffer and one explicit successful Notebook trace; normal player input/guards unchanged. Cause remains unknown, no player fix/RED→GREEN claimed. Probe batch reuse is now rejected to preserve evidence. Core96/0,27 guards+pin, diagnostic build0/0. Keep physical rapid-click acceptance pending.
 
-M12 continues completed M11 `fd85e0b` in the existing isolated branch `codex/m11-home-slots`. The owner approved the three concepts and M12 brief, explicitly authorizing this next milestone before outstanding M11 physical acceptance. Read [M12 implementation](M12-desk-focus.md), [final tests](M12-test-report.md), [execution ledger](M12-progress.md) and [approved brief](M12-design-brief.md). The original main checkout and remote are retained. **Do not push or merge without owner approval.**
+M12 continues completed M11 `fd85e0b` in the existing isolated branch `codex/m11-home-slots`. The owner approved the three concepts and M12 brief, explicitly authorizing this next milestone before outstanding M11 physical acceptance. Read [M12 implementation](M12-desk-focus.md), [final tests](M12-test-report.md), [execution ledger](M12-progress.md) and [approved brief](M12-design-brief.md). The original main checkout and remote are retained. The owner subsequently authorised the integration and normal push to the M12 branch for this delivery.
 
 Earlier M12 visual continuation added stable folder hinges/cover/paper stack, Notebook lining/spine/page edges and chamfers on two desk props through Editor/M12PolishSetup.cs / Assets/M12. No runtime or earlier-scene changes. Final current M12 build0/0, both resolutions reduced293/50 and animated298/54, reload9/0 each; Core96/0 and27 guards pass. One non-reproduced Notebook world-click test failure is retained; exact cause remains unverified. Read the latest test-report section before accepting physical interaction or performance. Previous M10/M11 player evidence was not rerun for this decoration-only batch.
 
@@ -73,9 +73,9 @@ The following consolidated handover is preserved from b5c4885 plus ca2040b. It i
 
 ### Consolidated M10 handover snapshot
 
-**Snapshot:** 28 November 2026, Asia/Hong_Kong.  
-**Project:** AML Investigation Trainer / Northline.  
-**Latest delivered milestone:** M10, save management.  
+**Snapshot:** 28 November 2026, Asia/Hong_Kong.
+**Project:** AML Investigation Trainer / Northline.
+**Latest delivered milestone:** M10, save management.
 **Audience:** Gemini for research and exploration, Claude for architecture and planning, GPT/Codex for implementation and testing, with the project owner approving scope and acceptance.
 
 This is a continuation of an existing Unity project, not permission to restart it. The prototype, earlier milestones, authored AML scenarios, saved assessments and academic documents must be preserved. This handover combines the available development conversation with inspection of the current source, documentation, build reports and test-result files. It does not claim a fresh build or test run on 28 November.
