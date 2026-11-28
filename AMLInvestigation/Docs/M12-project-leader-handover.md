@@ -1,0 +1,57 @@
+# M12 給 Project leader 的進度交接 — 2026-11-28
+
+M12 優先實作及自動驗證已完成，等待擁有人實機驗收。這份文件連同下列三張實際遊戲截圖交付；概念圖並非完成證據。
+
+## 目前版本與交付
+
+- Worktree：`C:\Users\tc\.codex\worktrees\m11-home-slots\Fyp prototypr`
+- Branch：`codex/m11-home-slots`；M12 實作提交：`64d6b5b`（由 M11 `fd85e0b` 繼續）。
+- Unity：6000.3.27f1；場景：`Assets/Scenes/M12DeskFocus.unity`。
+- [新遊戲](../Builds/M12/Windows/Northline-M12.exe)：複製遊戲時須保留整個 Windows 資料夾。
+- [測試報告](M12-test-report.md)、[技術實作](M12-desk-focus.md)、[總交接](HANDOVER.md)、[執行記錄](M12-progress.md)。
+
+## 已實作及自動驗證
+
+1. 三物件短距離鏡頭聚焦，電腦顯示器薄邊框、下巴及電源燈。
+2. Case Folder 掀蓋及遮罩展開；Notebook 封面與雙頁展開。保留寬文件、雙頁內容及現有輸入框尺寸，概念圖沒有作為遊戲 UI 貼圖。
+3. 聚焦時隱藏背景工作枱頂欄／提示／獨立存檔訊息，只保留介面內 Guide／Home／Save／Back 一組操作。過場完成後才開放互動。
+4. Transactions 捲動區與固定頁腳分隔；文字、金額、筆數及標籤繼續讀取遊戲資料。
+5. Reduce Motion 沿用 S1，鏡頭／FOV／封面變換不移動。支援 Esc、忙碌／重複點擊保護、跨物件切換，以及直接還原穩定存檔畫面。
+
+| 最終檢查 | 結果 |
+| --- | --- |
+| Core | 96 passed / 0 failed |
+| M12／M11／M10 建置 | 各 0 errors / 0 warnings |
+| M12 Reduce Motion | 每個解像度 293 checks / 50 virtual clicks |
+| M12 動畫開啟 | 每個解像度 298 checks / 54 virtual clicks |
+| M12 重新啟動讀檔 | 每個解像度、每模式 9 checks / 0 clicks |
+| 解像度 | 實際 1366×768 及 1920×1080，runner 核對尺寸 |
+| M10／M11 回歸 | 兩個解像度通過；各套精確數字見測試報告 |
+| 相容性保護 | 27 個保護雜湊及 Unity 版本一致；Core／格式／評分／舊場景保留 |
+| 最終 M12 執行記錄 | 8 份，指定例外／失敗掃描 0 hits |
+
+獨立 source review 的同 Folder TX／文件刷新及 idle desk 存檔對話框穿透問題已修正，新增失敗後通過的回歸驗證。測試使用隔離合成存檔；沒有使用真實 AppData 存檔或歷史評核記錄。沒有 push／merge。
+
+## 實際遊戲截圖
+
+**電腦／Transactions，1920×1080，清單捲到底部。** 可檢視顯示器外框、單一操作列及頁腳空間；圖中資料是測試當下遊戲狀態。
+
+![M12 Computer Transactions 1920×1080](TestEvidence/M12-1920/transactions-bottom.png)
+
+**Case Folder，1920×1080，開啟後的文件 E6。** 保留寬紙面、動態文件／TX 標籤及跨物件操作。
+
+![M12 Case Folder 1920×1080](TestEvidence/M12-1920/folder-last-document.png)
+
+**Notebook，1366×768，擁擠內容／證據連結及已輸入筆記。** 左右雙頁維持原本分工。
+
+![M12 Notebook 1366×768](TestEvidence/M12-1366/notebook-crowded.png)
+
+以上是實際 standalone player 截圖。其他解像度、動畫中途及重新讀檔截圖在對應 TestEvidence 目錄，動畫模式在 MotionOn 子目錄。建置與 TestEvidence 是本機忽略產物，不會隨 Git 自動傳到另一台電腦。
+
+## 待實機驗收／下一步
+
+自動流程使用虛擬輸入，尚未代替：真實滑鼠／鍵盤輸入、快速連點與 Esc 手感、動畫舒適度、Alt+Tab、視窗縮放／DPI／全螢幕、正常離開，以及沒有 Unity Editor 的第二台 Windows 機測試。
+
+請以已批准的 M12 brief 與概念圖審閱畫面及實作範圍，再由擁有人確認實機體驗。大量 3D 模型／光影拋光、Level2 整合、額外 Settings 或評分修改未納入本次；未開始新的里程碑。此進度匯報不代表實機驗收或新範圍批准。
+
+之後交接沿用「完成內容＋版本／檔案＋驗證／限制＋實際截圖＋下一步」格式，同時交付聊天文字及本機文件。

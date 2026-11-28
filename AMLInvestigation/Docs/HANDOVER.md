@@ -45,5 +45,7 @@ Rerun relevant gates when behavior changes. Latest harness uses virtual input; p
 
 ## Next handoff
 
+Owner delivery preference: give progress text plus actual game screenshots in chat and a local handoff document. Current delivery: [M12 Project leader handoff](M12-project-leader-handover.md). Follow AI_WORKFLOW.md for format, evidence limits and authorized cross-session reporting.
+
 Read TASKS.md, M12-desk-focus.md and M12-test-report.md first. Next gate is owner physical acceptance of M12 and retained M11 behaviors; M12 was explicitly approved despite that earlier pending gate. No further milestone is inferred. The historical full-marks explanation remains a separate backlog item; derive it from current rules/tests. Level2 integration, additional settings, rubric changes and extensive3D polish need separate scope approval.
 

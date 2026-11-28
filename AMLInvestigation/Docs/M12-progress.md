@@ -33,4 +33,6 @@ Base fd85e0b, existing codex/m11-home-slots worktree. Owner explicitly approves 
 
 ## Final local commands
 
+Owner requested a text-and-screenshots report to the existing Project leader session. Created M12-project-leader-handover.md with three actual player screenshots/build/report links; sent the equivalent report via send_message_to_thread to local thread01a21dbc-f257-7651-8c0a-94128165862c. The tool returned success. This confirms delivery, not reviewer approval or owner physical acceptance. Future handoff format is recorded in AI_WORKFLOW.md.
+
 Unity CLI build with pinned editor and --execute-method M12ProjectSetup.BuildSaved; logs Temp/M12-tests/final-build.log and Builds/M12/build-result.txt. Regression methods: M11ProjectSetup.BuildSaved and M11Phase0Verification.BuildM10Baseline, logs M11-regression-build.log/M10-regression-build.log in the same Temp folder. RunM12.ps1 with/without -MotionOn; RunM11.ps1 with/without -MotionOn (1920 animated rerun separately); RunM11Phase0.ps1. Fresh Core command uses -p:UseSharedCompilation=false and TEMP/TMP under Temp/M12-tests/core; VerifyM12Guards.ps1 verifies unchanged protected sources. See the report for complete copyable commands and local ignored output locations.
