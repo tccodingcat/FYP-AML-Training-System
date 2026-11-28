@@ -18,6 +18,7 @@ namespace AmlTrainer.Unity
         public M1DeskObject[] Targets;
         // Optional case presenter keeps the proven desk/pointer behaviour shared.
         public bool ExternalCaseMode;
+        public M12DeskFocus Focus;
         public event System.Action<DeskObjectKind> ObjectOpened;
         public System.Func<bool> DismissPopup;
 
@@ -58,6 +59,7 @@ namespace AmlTrainer.Unity
         private void LateUpdate()
         {
             if (!ready || !Application.isFocused || Time.frameCount <= suppressThroughFrame) return;
+            if(Focus!=null&&Focus.IsAnimating)return;
             if (IsPanelOpen)
             {
                 if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame && DismissPopup?.Invoke()!=true) Close();
@@ -84,8 +86,11 @@ namespace AmlTrainer.Unity
         }
 
         public void Open(M1DeskObject target)
+        {if(Focus!=null&&Focus.Ready&&target!=null)Focus.Open(target.Kind);else if(!IsPanelOpen)OpenImmediate(target);}
+        internal void OpenImmediate(M1DeskObject target)
         {
-            if (IsPanelOpen || target == null) return;
+            if(target==null)return;
+            if(IsPanelOpen){if(CurrentObject==target.Kind)return;CloseImmediate();}
             SetHover(null);
             CurrentObject = target.Kind;
             OpenCount++;
@@ -104,8 +109,11 @@ namespace AmlTrainer.Unity
             ObjectOpened?.Invoke(target.Kind);
             Debug.Log("[M1] OPEN " + target.Kind + " count=" + OpenCount);
         }
+        internal void RefreshCurrent(){if(CurrentObject.HasValue)ObjectOpened?.Invoke(CurrentObject.Value);}
 
         public void Close()
+        {if(Focus!=null&&Focus.Ready)Focus.Close();else CloseImmediate();}
+        internal void CloseImmediate()
         {
             if (!IsPanelOpen) return;
             Overlay.SetActive(false);

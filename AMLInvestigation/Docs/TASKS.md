@@ -8,9 +8,10 @@ Status labels: Done (evidence recorded), In progress, Pending approval, Pending 
 | P0 | Publish GitHub remote | Done: owner accepted Public visibility; `main` pushed to `tccodingcat/FYP-AML-Training-System`, and `origin/main` verified at `d540e44`. |
 | P0 | Reproducible baseline | Done for this isolated checkout: Phase 0 freshly passed Core69, M10 build0/0, workflow488/reload211 at each supported resolution, three compatibility checks and native legacy-codec verification. See M11-phase0-audit.md. |
 | P0 | Implement reviewed M11 | Owner approved direction B, 8 slots/full warning/selected confirmed overwrite, visible older-save access and S1 Settings. Implemented on codex/m11-home-slots, no push/merge. Final automated evidence and owner acceptance checklist: M11-phase-results.md and M11-home-and-slots.md. |
+| P0 | Implement approved M12 desk focus | Done for implementation/automated evidence; pending owner physical acceptance. Core96/0, builds0/0, both resolutions/motion modes pass; M10/M11 regressions and27 protected hashes pass. See M12-test-report.md, M12-progress.md and M12-desk-focus.md. Existing M11 worktree retained; no push/merge. |
 | P1 | Complete full-marks explanation from current scoring rules | Pending: inspect policy, M8 cases and tests, distinguish current scenario-specific evidence/decision rules from historical builds. |
 | P1 | Physical input and second Windows machine check | Pending verification: user verifies real input, UI layout and standalone distribution without Unity Editor. |
-| P1 | Decide milestone after M11 | Pending approval after M11 physical acceptance: review Level 1/polish or Level 2 network integration; define acceptance criteria before additional scope. |
+| P1 | Decide milestone after M12 | Pending approval after physical acceptance: review Level1/polish or Level2 network integration; define acceptance criteria before additional scope. M12 itself was explicitly approved from M11. |
 | P2 | FYP domain and research evaluation | Pending approval/verification: supervisor review, approved protocol, pilot and independent learning measures. |
 
-The current source and the dated `Implementation-ledger.md` / `M10-save-management.md` establish the M10 baseline. Do not restart M0–M10 or invent a future milestone's completed status.
+Current source and M12-test-report.md establish the latest implementation; Implementation-ledger.md retains earlier milestones. Preserve M0–M11 scenes/data; do not invent physical acceptance or a future milestone's completed status.

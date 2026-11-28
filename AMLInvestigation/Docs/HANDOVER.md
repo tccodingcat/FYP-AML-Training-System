@@ -2,16 +2,18 @@
 
 ## Current baseline
 
-M11 continues the existing M10 project on the isolated branch `codex/m11-home-slots`, based on `8709260`; Phase 0 checkpoints are `d4be03a` and `e14ccbe`. The original main checkout and remote are retained. **Do not push or merge without owner approval.** Read [M11 implementation and contracts](M11-home-and-slots.md), [phase results](M11-phase-results.md), [phase-zero differences](M11-phase0-audit.md) and the unchanged [reviewed spec](M11-spec-reviewed.md). Settings S1 was explicitly chosen after the spec: Reduce Motion + Windowed/Fullscreen.
+M12 continues completed M11 `fd85e0b` in the existing isolated branch `codex/m11-home-slots`. The owner approved the three concepts and M12 brief, explicitly authorizing this next milestone before outstanding M11 physical acceptance. Read [M12 implementation](M12-desk-focus.md), [final tests](M12-test-report.md), [execution ledger](M12-progress.md) and [approved brief](M12-design-brief.md). The original main checkout and remote are retained. **Do not push or merge without owner approval.**
+
+M11 continues M10 from `8709260`; Phase 0 checkpoints are `d4be03a` and `e14ccbe`. Retain [M11 contracts](M11-home-and-slots.md), [phase results](M11-phase-results.md), [phase-zero differences](M11-phase0-audit.md) and [reviewed spec](M11-spec-reviewed.md). Settings S1 remains Reduce Motion + Windowed/Fullscreen; M12 uses that same setting.
 
 The [full technical handover](HANDOVER_FULL.md) remains a dated snapshot of earlier source/scoring/research context; its Git/latest-milestone statements predate M11. Initial commits `4bf05c8`/`d540e44` and their earlier publication are historical context, not authorization to publish this branch. Preserve the project and existing data formats.
 
 | Component | Current baseline |
 |---|---|
 | Editor | Unity 6000.3.27f1; exact revision in `ProjectSettings/ProjectVersion.txt` |
-| Player | M11 Windows x64; `Builds/M11/Windows/Northline-M11.exe` (local ignored build); M10 retained separately |
-| Latest scene | `Assets/Scenes/M11HomeAndSlots.unity`; M9/M10 source scenes protected |
-| Build | AML > M11 > Build home and slots; reads saved M10 scene and writes only the new M11 scene |
+| Player | M12 Windows x64; `Builds/M12/Windows/Northline-M12.exe` (local ignored build); M10/M11 retained separately |
+| Latest scene | `Assets/Scenes/M12DeskFocus.unity`; M9/M10/M11 source scenes protected |
+| Build | AML > M12 > Build focused investigation desk forks saved M11 to M12; M12ProjectSetup.BuildSaved builds saved M12 without regeneration |
 | Cases | A101, P301, P401 sequence in latest desk; previous network scenario remains in original prototype |
 | Milestones | Original two-level prototype, independent M0 input demo, M1–M10 investigation desk evolution |
 
@@ -26,6 +28,7 @@ The [full technical handover](HANDOVER_FULL.md) remains a dated snapshot of earl
 
 ## Implemented and documented as verified
 
+- M12: short bounded camera focus and cancellable opening/closing/cross-object state, procedural monitor/folder/notebook shells and reveal masks, hidden background HUD, stable-only reader interaction, ledger footer spacing, zero-motion S1 behavior and immediate save restoration. Existing full-width documents, notebook pages, Core rules and Format1 data remain. See M12-test-report.md for independent source review, regressions and physical acceptance limits.
 - M11: four-entry Home, eight cards (one Autosave + seven manual), deterministic lazy sidecar assignments, visible overflow, confirmed same-ID overwrite/deletion, Home-only session-independent Records and S1 Settings. Unscaled animation, Reduce Motion, modal input/focus protection and Feedback retry preserve the durability/unlock gate. M11 intentionally has no rename UI. Exact automated results and outstanding physical acceptance are in `M11-phase-results.md`.
 - M8: transaction selection, pinned extracts, structured transaction-to-finding links; linking rubric retained. No points merely for pinning.
 - M9: Home, level selection, one rolling Autosave, independent manual snapshots, completed assessment history distinct from save slots.
@@ -34,11 +37,13 @@ The [full technical handover](HANDOVER_FULL.md) remains a dated snapshot of earl
 
 ## Verification evidence and limitations
 
-On 28 November Phase 0 freshly reran the original 69 Core tests and the saved M10 build/workflow/reload at both resolutions. M11's expanded Core harness now passes 89 checks (69 retained + 17 slot/settings + 3 controlled-clock timeline checks). See `M11-phase-results.md` for final M11 workflow, healthy reload, recovery and fresh M10 regression counts; these are separate suites, not a combined milestone total.
+On 28 November M12's final Core harness passes96/0 (89 retained +7 focus lifecycle checks). At each supported resolution: reduced workflow293/50 virtual clicks, animated298/54, each fresh-process reload9/0. All27 protected byte hashes and editor pin pass. M12/M11/M10 builds each0 errors/warnings; fresh saved-scene M11/M10 regression results remain in M12-test-report.md. The eight final M12 runtime logs have no scanned exception/failure hits. Still images are actual player output, not physical acceptance.
 
-Rerun relevant gates when the checkout or behavior changes. The original prototype's early callback smoke tests were not physical keyboard/mouse acceptance. Latest harness uses virtual input; physical device/fullscreen/DPI/normal-exit and no-Editor machine acceptance remain pending. Formal study and study approval remain pending. Keep all diagnostic fixtures under `Temp/M11-tests`; never use real AppData records for tests.
+Historical M11 Phase0 reran the original69 Core tests; M11's own harness had89 checks (69 retained +17 slot/settings +3 timeline). M11-phase-results.md remains that milestone's evidence, not a combined total.
+
+Rerun relevant gates when behavior changes. Latest harness uses virtual input; physical device/fullscreen/DPI/normal-exit and no-Editor machine acceptance remain pending. Formal study and study approval remain pending. Keep M12 fixtures under Temp/M12-tests; old regression runners use Temp/M11-tests. Never use real AppData records for tests.
 
 ## Next handoff
 
-Read `TASKS.md`, `M11-home-and-slots.md` and the final phase results first. Owner accepts M11 on real hardware before any further milestone. The historical full-marks explanation remains a separate backlog item; derive it from current rules/tests. Level 2 integration, additional settings and rubric changes are outside M11 and need separate scope approval.
+Read TASKS.md, M12-desk-focus.md and M12-test-report.md first. Next gate is owner physical acceptance of M12 and retained M11 behaviors; M12 was explicitly approved despite that earlier pending gate. No further milestone is inferred. The historical full-marks explanation remains a separate backlog item; derive it from current rules/tests. Level2 integration, additional settings, rubric changes and extensive3D polish need separate scope approval.
 

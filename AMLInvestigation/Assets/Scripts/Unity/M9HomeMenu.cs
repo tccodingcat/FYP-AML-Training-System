@@ -81,12 +81,13 @@ namespace AmlTrainer.Unity
                 else if(SaveContext!=null&&SaveContext.activeSelf)CloseSaveContext();
                 else if(Confirmation.activeSelf){Modern?.ConsumeEscape();CancelConfirmation();}
             }
-            if(!ready||applying||!HasActive||IsHome||(Modern!=null&&Modern.BlockAutoSave))return;
+            if(!ready||applying||!HasActive||IsHome||(Modern!=null&&Modern.BlockAutoSave)||(Presenter.Desk.Focus!=null&&Presenter.Desk.Focus.IsAnimating))return;
             if(Time.unscaledTime>=nextCheck || dirtyAt>=0&&Time.unscaledTime>=dirtyAt)
             {nextCheck=Time.unscaledTime+1;dirtyAt=-1;SaveNow();}
         }
         GameSave Capture()
         {
+            Presenter.Desk.Focus?.StabilizeForSnapshot();
             var save=GameSave.Create(Presenter.Case,SaveName.text);
             save.Progress=Presenter.CaptureProgress();
             if(IsHome&&parkedView!=null)save.Progress.View=parkedView;
@@ -131,6 +132,7 @@ namespace AmlTrainer.Unity
             var color=error?new Color(.64f,.18f,.09f):new Color(.10f,.30f,.29f);
             Status.color=color;SaveStatus.color=error?new Color(1,.65f,.4f):new Color(.92f,.94f,.86f);
             Modern?.ShowMessage(concise,error);
+            Presenter.Desk.Focus?.ApplyInteraction();
         }
         public bool ReturnHome()
         {

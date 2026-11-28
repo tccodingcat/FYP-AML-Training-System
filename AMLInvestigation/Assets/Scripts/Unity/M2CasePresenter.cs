@@ -103,6 +103,7 @@ namespace AmlTrainer.Unity
         }
         public void OpenObject(DeskObjectKind kind)
         {
+            if(Desk.Focus!=null&&Desk.Focus.Ready){Desk.Focus.Open(kind,true);return;}
             Desk.Close();
             Desk.Open(Desk.Targets.Single(t=>t.Kind==kind));
         }
@@ -239,6 +240,9 @@ namespace AmlTrainer.Unity
         public void RestoreFile(int index,InvestigationProgress progress,InvestigationSession finalRecord)
         {
             var restored=M2Investigation.Resume(FileAt(index).CreateRuntimeCopy(),progress,finalRecord);
+            Desk.Focus?.BeginRestore();
+            try
+            {
             FileIndex=index;Case=restored;ResetDesk();
             var v=progress.View??new DeskViewState();
             Notes.SetTextWithoutNotify(Case.Notes);
@@ -251,6 +255,8 @@ namespace AmlTrainer.Unity
             else if(v.Surface==2){OpenObject(DeskObjectKind.Notebook);ActiveReason=Mathf.Clamp(v.ActiveReason,-1,Case.Scenario.Reasons.Count-1);RefreshNotebook();}
             else if(v.Surface<0)Desk.Close();
             RefreshEvidenceViews();
+            }
+            finally{Desk.Focus?.EndRestore();}
         }
         private void NextFile()
         {

@@ -28,7 +28,7 @@ namespace AmlTrainer.Unity
         public string Code=>Home.Presenter.RecordBook.NextCode;
         public bool CanSave=>Home.HasActive&&!Home.Presenter.Case.Session.Completed&&Home.Presenter.Case.Session.ParticipantCode==Code;
         public bool BlockAutoSave=>ModalRoot!=null&&ModalRoot.activeSelf;
-        public bool IsAnimating=>Motion!=null&&Motion.IsAnimating;
+        public bool IsAnimating=>Motion!=null&&Motion.IsAnimating||Home.Presenter.Desk.Focus!=null&&Home.Presenter.Desk.Focus.IsAnimating;
         public bool Ready {get;private set;}
         GameSave pending;
         string contextId="",contextLabel="";

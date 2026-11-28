@@ -79,6 +79,7 @@ namespace AmlTrainer.Unity
             ReadingGroup.interactable=ReadingGroup.blocksRaycasts=!modal;
             Case.Desk.DeskHud.interactable=Case.Desk.DeskHud.blocksRaycasts=!modal&&!Case.Desk.IsPanelOpen;
             Case.Desk.DeskHud.alpha=Handover.activeSelf?0:1;
+            Case.Desk.Focus?.ApplyInteraction();
         }
         private void StartShift()
         {

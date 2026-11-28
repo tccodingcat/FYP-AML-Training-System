@@ -39,5 +39,6 @@ foreach($width in $Widths){
         $result=Get-Content -LiteralPath $file -Raw
         Write-Output "M11 $width motion=$MotionOn $pass $result"
         if($player.ExitCode -ne 0 -or (Get-Item -LiteralPath $file).LastWriteTimeUtc -lt $started -or !$result.StartsWith('PASS')){throw "M11 player failed: $log"}
+        if(!$result.Trim().EndsWith("${width}x${height}")){throw "Native render size differs from requested ${width}x${height}: $result"}
     }
 }

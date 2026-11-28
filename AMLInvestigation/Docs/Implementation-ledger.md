@@ -1,5 +1,20 @@
 # Implementation ledger — approved FYP plan, 21 October 2026
 
+28 November M12: owner approved desk concepts/brief and continuing from fd85e0b
+in the existing codex/m11-home-slots worktree. New M12DeskFocus scene/player adds
+bounded camera push, monitor bezel, folder/notebook cover reveals, single focused
+operation row and ledger footer space. Reduce Motion uses existing S1; full-width
+documents/two-page notebook and Format1 saves remain. Build M12/M11/M10 each0/0.
+Core96/0 (89 retained+7 lifecycle);27 protected hashes plus editor pin pass.
+At EACH resolution1366x768/1920x1080: reduced293 checks/50 virtual clicks,
+animated298/54; each mode fresh reload9/0. Fresh M11 reduced706/55, animated703/54,
+reload63/6 and recovery65/6 per mode; M10 workflow488/81 and reload211/9.
+Final eight M12 logs have no scanned exception/failure hits. Independent source
+review findings fixed with failing-then-passing regressions; see M12-test-report.md.
+Actual screenshots reviewed; physical-input/animation comfort/native display/normal
+exit/second-machine checks pending. No Core/scoring/schema/package change, real
+saves or records touched, push or merge. Extensive3D polish remains outside this batch.
+
 28 November M11: implemented reviewed Home/slots/Records/S1 Settings on isolated
 codex/m11-home-slots from 8709260; no push/merge. Build: Builds/M11/Windows/Northline-M11.exe,
 Unity 6000.3.27f1, 0 errors/warnings. Core: 89 pass (69 retained + 17 slot/settings + 3 timeline).

@@ -6,4 +6,5 @@
   <ItemGroup><Compile Include="M9Tests.cs"/></ItemGroup>
   <ItemGroup><Compile Include="M11Tests.cs"/></ItemGroup>
   <ItemGroup><Compile Include="../Assets/Scripts/Unity/M11Timeline.cs"/></ItemGroup>
+  <ItemGroup><Compile Include="M12FocusTests.cs"/><Compile Include="../Assets/Scripts/Unity/M12FocusFlow.cs"/></ItemGroup>
 </Project>

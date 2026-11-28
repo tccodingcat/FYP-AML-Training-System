@@ -1,11 +1,18 @@
 # AML Investigation Trainer
 
-Latest implementation (28 November 2026): M11 on `codex/m11-home-slots` adds a
+Latest implementation (28 November 2026): M12 on `codex/m11-home-slots` adds short
+desk-object camera focus, a monitor frame, folder/notebook cover reveals, one focused
+operation row and more Transactions footer space. Existing wide documents, double-page
+Notebook, investigation behavior and M11 saves/settings remain. Reduce Motion keeps
+the camera and covers still. See `Docs/M12-desk-focus.md` and `Docs/M12-test-report.md`.
+Latest local player: `Builds/M12/Windows/Northline-M12.exe`.
+
+Retained M11 adds a
 four-entry Home, Autosave + seven manual slots, visible Older Saves, selected-slot
 confirmed overwrite, independent Home Records and S1 Settings (Reduce Motion and
 Windowed/Fullscreen). M11 has no rename UI; M10's scene and rename API are retained.
 Completed assessment records remain separate from checkpoints; M8 grading is unchanged.
-Latest local player: `Builds/M11/Windows/Northline-M11.exe`.
+Retained M11 player: `Builds/M11/Windows/Northline-M11.exe`.
 See `Docs/M11-home-and-slots.md` and `Docs/M11-phase-results.md` for current
 verification, the independent M10 regression and remaining physical acceptance.
 The branch has not been pushed or merged.
@@ -16,22 +23,24 @@ an STR, and the game is not legal advice or a production monitoring system.
 
 ## Run
 
-Open `Builds/M11/Windows/Northline-M11.exe` for the latest seated investigation desk.
+Open `Builds/M12/Windows/Northline-M12.exe` for the latest seated investigation desk.
+M11 remains separately available under `Builds/M11/Windows/Northline-M11.exe`.
 M10 remains separately available under `Builds/M10/Windows/Northline-M10.exe`.
 The original prototype remains under `Builds/Windows/AMLInvestigation.exe`. Keep
 the executable beside its `_Data` folder, UnityPlayer.dll and other build files.
 Do not distribute only the `.exe`.
 
 For development, open this folder in Unity **6000.3.27f1**. Let package imports finish.
-Open `Assets/Scenes/M11HomeAndSlots.unity`, then Play. Use **AML > M11 > Build home and slots**
-for the latest standalone build. This forks the saved M10 scene without regenerating it.
+Open `Assets/Scenes/M12DeskFocus.unity`, then Play. Use **AML > M12 > Build focused investigation desk**
+to fork saved M11 and regenerate only M12. `M12ProjectSetup.BuildSaved` instead builds
+the existing saved M12 scene, preserving its edits. M10/M11 builders/scenes are retained.
 Earlier milestone preparation regenerates scenario assets from
 `ScenarioCatalog`, so source-controlled case changes remain reproducible. Edit the
 catalog and increment its scenario/rule version before regenerating changed content.
 
 ## Play
 
-For M11: enter an anonymous player code and APPLY. Choose New Game or Load Game,
+For M12/M11: enter an anonymous player code and APPLY. Choose New Game or Load Game,
 select an occupied card, then LOAD SELECTED. HOME/normal exit retains the rolling
 Autosave. SAVE GAME (or SAVE CURRENT in Load Game) fills the lowest empty manual
 slot; when full, choose Save 1–7 and confirm overwrite. Older Saves retains excess

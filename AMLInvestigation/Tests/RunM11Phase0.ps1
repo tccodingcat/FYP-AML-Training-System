@@ -24,5 +24,6 @@ foreach($width in $Widths){
         $result=Get-Content -LiteralPath $file -Raw
         Write-Output "M10 baseline $width $result"
         if($player.ExitCode -ne 0 -or (Get-Item -LiteralPath $file).LastWriteTimeUtc -lt $started -or !$result.StartsWith('PASS')){throw "Baseline player failed: $log"}
+        if(!$result.Trim().EndsWith("${width}x${height}")){throw "Native render size differs from requested ${width}x${height}: $result"}
     }
 }

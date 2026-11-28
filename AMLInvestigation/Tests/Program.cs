@@ -42,6 +42,7 @@ M6FeedbackTests.Run(Check);
 M8Tests.Run(Check);
 M9Tests.Run(Check);
 M11Tests.Run(Check);
+M12FocusTests.Run(Check);
 Check("amount range accepts blank endpoints, grouping and cents",()=>{
     Equal(true,LedgerAmountRange.TryParse("", "", out var min,out var max,out _));Equal(0d,min);Equal(false,max.HasValue);
     Equal(true,LedgerAmountRange.TryParse("39,000", "40000.00", out min,out max,out _));Equal(39000d,min);Equal(40000d,max.Value);
