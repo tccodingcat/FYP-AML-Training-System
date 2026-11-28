@@ -1,5 +1,9 @@
 # AML Investigation Trainer
 
+[Current M12 system architecture](Docs/SYSTEM_ARCHITECTURE.md) and
+[bounded refactor / M12 branch delivery plan](Docs/M12-refactor-and-git-plan.md)
+document the stage1 review; refactor and push have not started.
+
 Latest implementation (28 November 2026): M12 on `codex/m11-home-slots` adds short
 desk-object camera focus, a monitor frame, folder/notebook cover reveals, one focused
 operation row and more Transactions footer space. Existing wide documents, double-page

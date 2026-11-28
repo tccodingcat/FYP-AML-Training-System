@@ -1,0 +1,1107 @@
+{
+  "baseline": "ee9b281ce98ad5789f3609703eff542c46935af2",
+  "date": "2026-11-28",
+  "method": "Lexical unique-type references after basic comment/string removal, not Roslyn or a runtime call graph; nested duplicate names excluded. Source SHA256 is working-tree bytes.",
+  "files": [
+    {
+      "path": "AMLInvestigation/Assets/Scripts/Core/AppSettings.cs",
+      "lines": 42,
+      "sha256": "F6B9D393196A4190346E7C5F700B95288D6A8F3317CDA6ADBE1EA9112D102A0D",
+      "declares": [
+        "AppSettings",
+        "AppSettingsStore",
+        "IAppSettingsCodec"
+      ],
+      "references": []
+    },
+    {
+      "path": "AMLInvestigation/Assets/Scripts/Core/GameSave.cs",
+      "lines": 77,
+      "sha256": "5E8667A8168365C9A4F164531D44535DC21CA0516DB10A99E9A39EFB3E0FB7A4",
+      "declares": [
+        "DeskViewState",
+        "GameSave",
+        "InvestigationProgress",
+        "SessionSnapshots"
+      ],
+      "references": [
+        "DecisionSubmission",
+        "Disposition",
+        "EvaluationResult",
+        "EvidencePair",
+        "GameSaveStore",
+        "InvestigationSession",
+        "M2Investigation",
+        "RequestRecord",
+        "ScenarioDefinition",
+        "SessionEvent",
+        "TransactionReasonLink"
+      ]
+    },
+    {
+      "path": "AMLInvestigation/Assets/Scripts/Core/GameSaveStore.cs",
+      "lines": 155,
+      "sha256": "212FC4955A8DCD64E6D3A38648FFDCCCA2FD390F434C8BB572C4708C9DA4C44C",
+      "declares": [
+        "GameSaveStore",
+        "IGameSaveCodec"
+      ],
+      "references": [
+        "GameSave"
+      ]
+    },
+    {
+      "path": "AMLInvestigation/Assets/Scripts/Core/LedgerAmountRange.cs",
+      "lines": 37,
+      "sha256": "D4BB740D105C544993539991FBA3DCAA94CAE630B9CE382920FC2660D6D19B40",
+      "declares": [
+        "LedgerAmountRange"
+      ],
+      "references": []
+    },
+    {
+      "path": "AMLInvestigation/Assets/Scripts/Core/LocalStorage.cs",
+      "lines": 93,
+      "sha256": "6D047D81D350FB7CE06EDEFB1158E4BED407D818F55D3E42D9AD80B1D3A562E9",
+      "declares": [
+        "IRecordCodec",
+        "LocalStorage"
+      ],
+      "references": [
+        "InvestigationSession",
+        "TransactionReasonLink"
+      ]
+    },
+    {
+      "path": "AMLInvestigation/Assets/Scripts/Core/M2Investigation.cs",
+      "lines": 203,
+      "sha256": "199A224D176F2407C30956CAE36C7B810953BD3399BDEF168B3E1E82AA79123F",
+      "declares": [
+        "M2Investigation"
+      ],
+      "references": [
+        "DecisionSubmission",
+        "Disposition",
+        "EvidencePair",
+        "InvestigationProgress",
+        "InvestigationSession",
+        "M6Cases",
+        "ScenarioCatalog",
+        "ScenarioDefinition",
+        "SessionController",
+        "SessionSnapshots",
+        "TransactionReasonLink"
+      ]
+    },
+    {
+      "path": "AMLInvestigation/Assets/Scripts/Core/M3Ledger.cs",
+      "lines": 73,
+      "sha256": "E6574B106FA15682EC5E9DEF2F7579F6D7B49DF384349EF47DAD6B8C4EB46ED2",
+      "declares": [
+        "LedgerDirection",
+        "M3Ledger"
+      ],
+      "references": [
+        "ScenarioCatalog",
+        "ScenarioDefinition",
+        "TransactionData"
+      ]
+    },
+    {
+      "path": "AMLInvestigation/Assets/Scripts/Core/M6Cases.cs",
+      "lines": 63,
+      "sha256": "B9D9AE94093DA543D1D562C6B261B70CB530548AAE80459687009A724F3E2C63",
+      "declares": [
+        "M6Cases"
+      ],
+      "references": [
+        "DecisionSubmission",
+        "LedgerExample",
+        "M3Ledger",
+        "ScenarioCatalog",
+        "ScenarioDefinition"
+      ]
+    },
+    {
+      "path": "AMLInvestigation/Assets/Scripts/Core/M6Supervisor.cs",
+      "lines": 58,
+      "sha256": "B01C89D85A4C5E62F6978B46BEFE77DD49D23C4C392979C26B5C40A574B7C02D",
+      "declares": [
+        "M6Supervisor"
+      ],
+      "references": [
+        "DecisionSubmission",
+        "Disposition",
+        "InvestigationSession",
+        "M6Cases",
+        "ScenarioDefinition"
+      ]
+    },
+    {
+      "path": "AMLInvestigation/Assets/Scripts/Core/M8Cases.cs",
+      "lines": 49,
+      "sha256": "895EDE537BBC129F310956126B743D61EBC0E1A68068281A6B8BD4FFE26DFF21",
+      "declares": [
+        "M8Cases"
+      ],
+      "references": [
+        "DecisionSubmission",
+        "M6Cases",
+        "ScenarioDefinition",
+        "TransactionLinkRule",
+        "TransactionReasonLink"
+      ]
+    },
+    {
+      "path": "AMLInvestigation/Assets/Scripts/Core/Model.cs",
+      "lines": 70,
+      "sha256": "A0524D92410978F8AFF7A43F6A24D199A8E0C9BDACDD158B814B1938B205A87E",
+      "declares": [
+        "AccountData",
+        "ActionPolicy",
+        "DecisionSubmission",
+        "Disposition",
+        "EvaluationResult",
+        "EvidenceData",
+        "EvidencePair",
+        "InvestigationSession",
+        "LedgerExample",
+        "ReasonData",
+        "RequestData",
+        "RequestRecord",
+        "RuleData",
+        "ScenarioDefinition",
+        "SessionEvent",
+        "TransactionData",
+        "TransactionLinkRule",
+        "TransactionReasonLink"
+      ],
+      "references": []
+    },
+    {
+      "path": "AMLInvestigation/Assets/Scripts/Core/PolicyEngine.cs",
+      "lines": 70,
+      "sha256": "1E967CEFC17DC6E12EFC4B79FF2C643626C354337D5DAA9B2C634B3FA6081F2A",
+      "declares": [
+        "PolicyEngine"
+      ],
+      "references": [
+        "DecisionSubmission",
+        "Disposition",
+        "EvaluationResult",
+        "InvestigationSession",
+        "M6Cases",
+        "M8Cases",
+        "ScenarioDefinition"
+      ]
+    },
+    {
+      "path": "AMLInvestigation/Assets/Scripts/Core/SaveSlots.cs",
+      "lines": 152,
+      "sha256": "EA65590FD260F122E9D375FD960566BE47658C4E42FAD4720DAC12652082459B",
+      "declares": [
+        "ISaveSlotIndexCodec",
+        "ManualSlotService",
+        "SaveSlotAssignment",
+        "SaveSlotEntry",
+        "SaveSlotIndex",
+        "SaveSlotIndexStore",
+        "SaveSlots",
+        "SaveSlotView",
+        "SlotOperationResult"
+      ],
+      "references": [
+        "GameSave",
+        "GameSaveStore",
+        "IGameSaveCodec"
+      ]
+    },
+    {
+      "path": "AMLInvestigation/Assets/Scripts/Core/ScenarioCatalog.cs",
+      "lines": 104,
+      "sha256": "328E6A8A611B622EF93C7DD5627E323F0B5CA1D741A158CBA19AB657252A2AF5",
+      "declares": [
+        "ScenarioCatalog"
+      ],
+      "references": [
+        "AccountData",
+        "ActionPolicy",
+        "Disposition",
+        "EvidenceData",
+        "ReasonData",
+        "RequestData",
+        "RuleData",
+        "ScenarioDefinition",
+        "TransactionData"
+      ]
+    },
+    {
+      "path": "AMLInvestigation/Assets/Scripts/Core/SessionController.cs",
+      "lines": 73,
+      "sha256": "51BA92E0298BEA9F48D67FC2DA51437C3AFDF1D0B523E86E0393D2A6D5A7F468",
+      "declares": [
+        "SessionController"
+      ],
+      "references": [
+        "DecisionSubmission",
+        "Disposition",
+        "EvaluationResult",
+        "EvidencePair",
+        "InvestigationSession",
+        "PolicyEngine",
+        "RequestRecord",
+        "ScenarioDefinition",
+        "SessionEvent",
+        "SessionSnapshots",
+        "TransactionReasonLink"
+      ]
+    },
+    {
+      "path": "AMLInvestigation/Assets/Scripts/Unity/BranchShift.cs",
+      "lines": 139,
+      "sha256": "9D3FF5DB96EB599D63803A3D1A805FDABB584BB6FA2FC412D025AAA368C4B143",
+      "declares": [
+        "BranchShift"
+      ],
+      "references": [
+        "M2CasePresenter",
+        "M3DeskTools",
+        "TrainingRecordBook"
+      ]
+    },
+    {
+      "path": "AMLInvestigation/Assets/Scripts/Unity/LedgerColumns.cs",
+      "lines": 20,
+      "sha256": "146570144BF8B7FC5310F15FCEAC0CC05DABF0C3D7EE2A137C3BE23A57FCA2F0",
+      "declares": [
+        "LedgerColumns"
+      ],
+      "references": [
+        "TransactionData"
+      ]
+    },
+    {
+      "path": "AMLInvestigation/Assets/Scripts/Unity/M0InputDemo.cs",
+      "lines": 129,
+      "sha256": "160E8CCABE30E027D3D5F4681737F68429249B1F06F71CA2678E7EE68F72F6F2",
+      "declares": [
+        "M0InputDemo"
+      ],
+      "references": []
+    },
+    {
+      "path": "AMLInvestigation/Assets/Scripts/Unity/M10SaveEntry.cs",
+      "lines": 58,
+      "sha256": "0AB2D4D74E17023B6E6048B72404F9D2225A04A37B0CA80C72DD49D1FEA9A070",
+      "declares": [
+        "M10SaveEntry"
+      ],
+      "references": [
+        "GameSave",
+        "GameSaveStore",
+        "M9HomeMenu"
+      ]
+    },
+    {
+      "path": "AMLInvestigation/Assets/Scripts/Unity/M11ButtonHover.cs",
+      "lines": 21,
+      "sha256": "9C3E7A769281FC49ED21403FA1E27D698C38B544C79A84EE86EEC9177FA46228",
+      "declares": [
+        "M11ButtonHover"
+      ],
+      "references": [
+        "M11HomeShell"
+      ]
+    },
+    {
+      "path": "AMLInvestigation/Assets/Scripts/Unity/M11Diagnostics.cs",
+      "lines": 234,
+      "sha256": "DA29E703E6C0B5F1B17B8C36C66F3CD7873ACD69C527A7CC25567C304FAAC0AD",
+      "declares": [
+        "M11Diagnostics",
+        "RecordCodec"
+      ],
+      "references": [
+        "DecisionSubmission",
+        "DeskObjectKind",
+        "Disposition",
+        "EvaluationResult",
+        "GameSave",
+        "GameSaveStore",
+        "InvestigationSession",
+        "IRecordCodec",
+        "LocalStorage",
+        "M10SaveEntry",
+        "M11HomeShell",
+        "M2CasePresenter",
+        "M2Investigation",
+        "M3DeskTools",
+        "M9HomeMenu",
+        "SaveSlotIndexStore"
+      ]
+    },
+    {
+      "path": "AMLInvestigation/Assets/Scripts/Unity/M11HomeRecords.cs",
+      "lines": 68,
+      "sha256": "73055B47E51AE2AF8B36FEC2761E81AF4F1DF5375A87578C6719B1EC0B91503A",
+      "declares": [
+        "M11HomeRecords"
+      ],
+      "references": [
+        "InvestigationSession",
+        "M11HomeShell",
+        "M11SaveSlotCard",
+        "M2CasePresenter",
+        "TrainingRecordBook",
+        "TransactionReasonLink"
+      ]
+    },
+    {
+      "path": "AMLInvestigation/Assets/Scripts/Unity/M11HomeShell.cs",
+      "lines": 199,
+      "sha256": "CA62F4C032E0DCBA13BD388C0DC544EBDE01B9B8EAB19A3DD1FA7D68141F4EA2",
+      "declares": [
+        "M11HomeShell",
+        "M11JsonCodec"
+      ],
+      "references": [
+        "AppSettings",
+        "GameSave",
+        "GameSaveStore",
+        "IAppSettingsCodec",
+        "IGameSaveCodec",
+        "ISaveSlotIndexCodec",
+        "M11HomeRecords",
+        "M11Motion",
+        "M11SaveSlotCard",
+        "M11SettingsPanel",
+        "M11SlotPanel",
+        "M11Theme",
+        "M9HomeMenu",
+        "ManualSlotService",
+        "SaveSlotIndex",
+        "SaveSlotIndexStore",
+        "TrainingRecordBook"
+      ]
+    },
+    {
+      "path": "AMLInvestigation/Assets/Scripts/Unity/M11Motion.cs",
+      "lines": 108,
+      "sha256": "B5BD4BB81E81F84A43AAE909EC854F60506D12BC818C76CFD6EADE1782C2607A",
+      "declares": [
+        "M11Motion"
+      ],
+      "references": [
+        "M11HomeShell",
+        "M11SaveSlotCard",
+        "M11Theme",
+        "M11Timeline"
+      ]
+    },
+    {
+      "path": "AMLInvestigation/Assets/Scripts/Unity/M11SaveSlotCard.cs",
+      "lines": 47,
+      "sha256": "FD7F5D0DE2335ADF18A438A387A818F947D1E7C9F9503F9A333A0004D874071B",
+      "declares": [
+        "M11SaveSlotCard"
+      ],
+      "references": [
+        "GameSave",
+        "M11HomeShell",
+        "M11Theme"
+      ]
+    },
+    {
+      "path": "AMLInvestigation/Assets/Scripts/Unity/M11SettingsPanel.cs",
+      "lines": 38,
+      "sha256": "23971A9FC2C7DA9C667FA86DADA86873ADC31A4D9785405370C1EBF3CA9DB1AC",
+      "declares": [
+        "M11SettingsPanel"
+      ],
+      "references": [
+        "AppSettings",
+        "AppSettingsStore",
+        "M11HomeShell"
+      ]
+    },
+    {
+      "path": "AMLInvestigation/Assets/Scripts/Unity/M11SlotPanel.cs",
+      "lines": 55,
+      "sha256": "A55D5FEFFB1FFDDEF7C57EFEE905AFAF3307E1D0EFC3B84EBFA2378CCD250C14",
+      "declares": [
+        "M11SlotPanel"
+      ],
+      "references": [
+        "M11HomeShell",
+        "M11SaveSlotCard",
+        "SaveSlotView"
+      ]
+    },
+    {
+      "path": "AMLInvestigation/Assets/Scripts/Unity/M11Theme.cs",
+      "lines": 11,
+      "sha256": "23D8A63E4DF6C3273E8EDC3D7722A585DDC7713FB817CAA6744D7241C488F3B5",
+      "declares": [
+        "M11Theme"
+      ],
+      "references": []
+    },
+    {
+      "path": "AMLInvestigation/Assets/Scripts/Unity/M11Timeline.cs",
+      "lines": 38,
+      "sha256": "4E3802CB13FFA418A69076250F3025A67B9FAFF9B5C7A208E07E82D0649F0284",
+      "declares": [
+        "M11Timeline",
+        "Track"
+      ],
+      "references": []
+    },
+    {
+      "path": "AMLInvestigation/Assets/Scripts/Unity/M12DeskFocus.cs",
+      "lines": 124,
+      "sha256": "8EF9A403FEC2C067DB2F052DF9B35BD5CA40BE5BE64EA9DAE8B8B6F05ABEAEC2",
+      "declares": [
+        "M12DeskFocus"
+      ],
+      "references": [
+        "DeskObjectKind",
+        "M12FocusFlow",
+        "M12FocusPhase",
+        "M12Visuals",
+        "M1DeskController",
+        "M1DeskObject",
+        "M2CasePresenter",
+        "M9HomeMenu"
+      ]
+    },
+    {
+      "path": "AMLInvestigation/Assets/Scripts/Unity/M12Diagnostics.cs",
+      "lines": 161,
+      "sha256": "C7E18A3CF85D5901E8AAAE8498AAEF33DD3AB4DF02732543B3A46838238C1C92",
+      "declares": [
+        "M12Diagnostics"
+      ],
+      "references": [
+        "DeskObjectKind",
+        "GameSave",
+        "GameSaveStore",
+        "M11HomeShell",
+        "M12DeskFocus",
+        "M12FocusPhase",
+        "M12PointerTrace",
+        "M1DeskController",
+        "M2CasePresenter",
+        "M2Investigation",
+        "M3DeskTools",
+        "M9HomeMenu"
+      ]
+    },
+    {
+      "path": "AMLInvestigation/Assets/Scripts/Unity/M12FocusFlow.cs",
+      "lines": 38,
+      "sha256": "6FBD7D8093C1320AF27F1D15C871EB7AF8758B9AF4F03253A07D5E5B6722AEC7",
+      "declares": [
+        "M12FocusFlow",
+        "M12FocusPhase"
+      ],
+      "references": []
+    },
+    {
+      "path": "AMLInvestigation/Assets/Scripts/Unity/M12PointerTrace.cs",
+      "lines": 78,
+      "sha256": "AA865C4C816A8522F42F525A224328A32B649658A797AC73CBC12E03230EEF8F",
+      "declares": [
+        "M12PointerTrace"
+      ],
+      "references": [
+        "DeskObjectKind",
+        "M12DeskFocus",
+        "M1DeskController"
+      ]
+    },
+    {
+      "path": "AMLInvestigation/Assets/Scripts/Unity/M12Visuals.cs",
+      "lines": 43,
+      "sha256": "6BEF0D98A489776F8A88A4E7EF35210315B6DAB19516EED418EFA4CA2DE084CF",
+      "declares": [
+        "M12Visuals"
+      ],
+      "references": [
+        "DeskObjectKind",
+        "M11Theme",
+        "M2CasePresenter"
+      ]
+    },
+    {
+      "path": "AMLInvestigation/Assets/Scripts/Unity/M1DeskController.cs",
+      "lines": 168,
+      "sha256": "93697561DDFDB8BB96A81A8D14BF7DF8AC108291F961D4633527694B32DC1CC6",
+      "declares": [
+        "M1DeskController"
+      ],
+      "references": [
+        "DeskObjectKind",
+        "M12DeskFocus",
+        "M1DeskObject"
+      ]
+    },
+    {
+      "path": "AMLInvestigation/Assets/Scripts/Unity/M1DeskObject.cs",
+      "lines": 19,
+      "sha256": "C71E01B71E44419E9BA527590F22F3A4CF075A7AB88DD01F6D0D3814BF894DB9",
+      "declares": [
+        "DeskObjectKind",
+        "M1DeskObject"
+      ],
+      "references": []
+    },
+    {
+      "path": "AMLInvestigation/Assets/Scripts/Unity/M1Diagnostics.cs",
+      "lines": 110,
+      "sha256": "D4E1EE176330EF72A26EA4C1A839302256778980ED2A233E9C95FFCFDCC3245F",
+      "declares": [
+        "M1Diagnostics"
+      ],
+      "references": [
+        "DeskObjectKind",
+        "M1DeskController"
+      ]
+    },
+    {
+      "path": "AMLInvestigation/Assets/Scripts/Unity/M2CasePresenter.cs",
+      "lines": 406,
+      "sha256": "9A66F849E2EB8A90A271B96A0775487B711BF3A9336DD3261A0A6B07D246E996",
+      "declares": [
+        "M2CasePresenter"
+      ],
+      "references": [
+        "DeskObjectKind",
+        "DeskViewState",
+        "Disposition",
+        "InvestigationProgress",
+        "InvestigationSession",
+        "M1DeskController",
+        "M2Investigation",
+        "M3DeskTools",
+        "M6Cases",
+        "M8TransactionEvidence",
+        "M9HomeMenu",
+        "ScenarioAsset",
+        "TrainingRecordBook"
+      ]
+    },
+    {
+      "path": "AMLInvestigation/Assets/Scripts/Unity/M2Diagnostics.cs",
+      "lines": 143,
+      "sha256": "9772D988F7998CAD0B51C4D298FE071898670C8A795641AF4E4EAC254EB5D350",
+      "declares": [
+        "M2Diagnostics"
+      ],
+      "references": [
+        "DeskObjectKind",
+        "Disposition",
+        "M2CasePresenter"
+      ]
+    },
+    {
+      "path": "AMLInvestigation/Assets/Scripts/Unity/M3DeskTools.cs",
+      "lines": 315,
+      "sha256": "2821B277949E000638BD26376DD1148239EA5F42CBC27FF8DF20BBDBFC781A2E",
+      "declares": [
+        "M3DeskTools"
+      ],
+      "references": [
+        "DeskObjectKind",
+        "DeskViewState",
+        "LedgerAmountRange",
+        "LedgerColumns",
+        "LedgerDirection",
+        "M2CasePresenter",
+        "M2Investigation",
+        "M3Ledger",
+        "M6Cases",
+        "TransactionData"
+      ]
+    },
+    {
+      "path": "AMLInvestigation/Assets/Scripts/Unity/M3Diagnostics.cs",
+      "lines": 537,
+      "sha256": "9D1092C4ACEC64CBBB9AB24A752F6705C14F8A4695F3C586367AAEA5D14B7EFE",
+      "declares": [
+        "M3Diagnostics"
+      ],
+      "references": [
+        "BranchShift",
+        "DeskObjectKind",
+        "Disposition",
+        "LedgerDirection",
+        "M2CasePresenter",
+        "M3DeskTools",
+        "M3Ledger"
+      ]
+    },
+    {
+      "path": "AMLInvestigation/Assets/Scripts/Unity/M8TransactionEvidence.cs",
+      "lines": 174,
+      "sha256": "29F277E2632D9885322A91D6739647D9F66CEF36FB561E638669196F5D096B43",
+      "declares": [
+        "M8TransactionEvidence"
+      ],
+      "references": [
+        "DeskObjectKind",
+        "DeskViewState",
+        "M2CasePresenter",
+        "M2Investigation",
+        "M3DeskTools",
+        "M6Cases",
+        "TransactionData"
+      ]
+    },
+    {
+      "path": "AMLInvestigation/Assets/Scripts/Unity/M9Diagnostics.cs",
+      "lines": 242,
+      "sha256": "5E96919E763372155CAC6999A15C1508C54DB4FE9E8BCD1088FE93E2D8C0B32F",
+      "declares": [
+        "M9Diagnostics"
+      ],
+      "references": [
+        "DeskObjectKind",
+        "Disposition",
+        "GameSaveStore",
+        "M10SaveEntry",
+        "M2CasePresenter",
+        "M3DeskTools",
+        "M9HomeMenu"
+      ]
+    },
+    {
+      "path": "AMLInvestigation/Assets/Scripts/Unity/M9HomeMenu.cs",
+      "lines": 374,
+      "sha256": "45E329497F64C8482EDDF1633C2BDE47D3E789AA8AAFECADECCE7F4D3D94B998",
+      "declares": [
+        "M9HomeMenu"
+      ],
+      "references": [
+        "BranchShift",
+        "DeskObjectKind",
+        "DeskViewState",
+        "GameSave",
+        "GameSaveStore",
+        "IGameSaveCodec",
+        "InvestigationProgress",
+        "M10SaveEntry",
+        "M11HomeShell",
+        "M2CasePresenter",
+        "M2Investigation",
+        "SessionSnapshots",
+        "TrainingRecordBook"
+      ]
+    },
+    {
+      "path": "AMLInvestigation/Assets/Scripts/Unity/RecordReloadProbe.cs",
+      "lines": 46,
+      "sha256": "9E89EAA30399AD6D8FDBB2369F392751B265DC42052430C5BD39D9AC895A7027",
+      "declares": [
+        "RecordReloadProbe"
+      ],
+      "references": [
+        "TrainingRecordBook"
+      ]
+    },
+    {
+      "path": "AMLInvestigation/Assets/Scripts/Unity/RuntimeSmoke.cs",
+      "lines": 49,
+      "sha256": "F4C90D8E1EAEC0E26553E3883BF24D10F19FE49304A296B753DB717BAE0A970D",
+      "declares": [
+        "RuntimeSmoke"
+      ],
+      "references": [
+        "TerminalUI"
+      ]
+    },
+    {
+      "path": "AMLInvestigation/Assets/Scripts/Unity/ScenarioAsset.cs",
+      "lines": 13,
+      "sha256": "830D3E0CA5B38D4230EA0A087787693A12A7BEDA977901317381033A38E66379",
+      "declares": [
+        "ScenarioAsset"
+      ],
+      "references": [
+        "ScenarioDefinition"
+      ]
+    },
+    {
+      "path": "AMLInvestigation/Assets/Scripts/Unity/TerminalUI.cs",
+      "lines": 201,
+      "sha256": "14812965E780640DECC964BA7A48F55C2DB32DB0251E7FA51689358ED0B0A3C7",
+      "declares": [
+        "TerminalUI",
+        "UnityRecordCodec"
+      ],
+      "references": [
+        "AccountData",
+        "DecisionSubmission",
+        "Disposition",
+        "EvaluationResult",
+        "EvidencePair",
+        "InvestigationSession",
+        "IRecordCodec",
+        "LocalStorage",
+        "RequestData",
+        "ScenarioAsset",
+        "ScenarioCatalog",
+        "ScenarioDefinition",
+        "SessionController"
+      ]
+    },
+    {
+      "path": "AMLInvestigation/Assets/Scripts/Unity/TrainingRecordBook.cs",
+      "lines": 216,
+      "sha256": "695F8D4261FE3A02876DA0FCED494F00846822E5591B0470B85D3E5A3BE3F757",
+      "declares": [
+        "JsonCodec",
+        "TrainingRecordBook"
+      ],
+      "references": [
+        "InvestigationSession",
+        "IRecordCodec",
+        "LocalStorage",
+        "M2CasePresenter",
+        "M6Supervisor"
+      ]
+    },
+    {
+      "path": "AMLInvestigation/Assets/Editor/M0ProjectSetup.cs",
+      "lines": 235,
+      "sha256": "A5612AE79990A8D9FB6A08E3AB300BDB1AD5EE54BEDD343356A8A8E7182FE3AA",
+      "declares": [
+        "M0ProjectSetup"
+      ],
+      "references": [
+        "M0InputDemo"
+      ]
+    },
+    {
+      "path": "AMLInvestigation/Assets/Editor/M10ProjectSetup.cs",
+      "lines": 58,
+      "sha256": "0AB47FD40BB03563F5F0D744802249FE094436C03EE9D680D89D16DC827087A9",
+      "declares": [
+        "M10ProjectSetup"
+      ],
+      "references": [
+        "M10SaveEntry",
+        "M2CasePresenter",
+        "M2ProjectSetup",
+        "M3ProjectSetup",
+        "M4ProjectSetup"
+      ]
+    },
+    {
+      "path": "AMLInvestigation/Assets/Editor/M11Phase0Verification.cs",
+      "lines": 33,
+      "sha256": "9A03784B790C840610A30A247C333F6195B9DB4F2A82A495C548016DBECEC726",
+      "declares": [
+        "M11Phase0Verification"
+      ],
+      "references": [
+        "InvestigationSession",
+        "IRecordCodec",
+        "LocalStorage",
+        "M2ProjectSetup"
+      ]
+    },
+    {
+      "path": "AMLInvestigation/Assets/Editor/M11ProjectSetup.cs",
+      "lines": 212,
+      "sha256": "34931C1266CC31F3194ED21034908D764A5FB45EC86D22BC2F309AD80C6A8FED",
+      "declares": [
+        "M11ProjectSetup"
+      ],
+      "references": [
+        "M10SaveEntry",
+        "M11ButtonHover",
+        "M11Diagnostics",
+        "M11HomeRecords",
+        "M11HomeShell",
+        "M11SaveSlotCard",
+        "M11SettingsPanel",
+        "M11SlotPanel",
+        "M11Theme",
+        "M2CasePresenter",
+        "M2ProjectSetup",
+        "M3ProjectSetup",
+        "M4ProjectSetup",
+        "M9Diagnostics",
+        "M9HomeMenu"
+      ]
+    },
+    {
+      "path": "AMLInvestigation/Assets/Editor/M12PolishSetup.cs",
+      "lines": 113,
+      "sha256": "8FDF947F9AE76034E2A50C3882D299FECE2C860A38A8C91CBAC02C68C7897C2E",
+      "declares": [
+        "M12PolishSetup"
+      ],
+      "references": [
+        "DeskObjectKind",
+        "M12Visuals",
+        "M2CasePresenter",
+        "M4ProjectSetup"
+      ]
+    },
+    {
+      "path": "AMLInvestigation/Assets/Editor/M12ProjectSetup.cs",
+      "lines": 66,
+      "sha256": "BAB4DB5D394BCDD1558CAE66B55EF73A34DAF011707A110E4AECF0F039053D59",
+      "declares": [
+        "M12ProjectSetup"
+      ],
+      "references": [
+        "M11Diagnostics",
+        "M11Theme",
+        "M12DeskFocus",
+        "M12Diagnostics",
+        "M12PolishSetup",
+        "M12Visuals",
+        "M2CasePresenter",
+        "M2ProjectSetup",
+        "M3ProjectSetup",
+        "M4ProjectSetup"
+      ]
+    },
+    {
+      "path": "AMLInvestigation/Assets/Editor/M12SceneAudit.cs",
+      "lines": 32,
+      "sha256": "4023BFF231310CB5C82002AA40EAD853E740815B17B89D18C422C01022996597",
+      "declares": [
+        "M12SceneAudit"
+      ],
+      "references": [
+        "M2CasePresenter"
+      ]
+    },
+    {
+      "path": "AMLInvestigation/Assets/Editor/M1BankGeometry.cs",
+      "lines": 182,
+      "sha256": "2D482ADFDF7DB5E89095BE2508BE5ADF4E544A0670FF198FCE184A6D7410380A",
+      "declares": [
+        "M1BankGeometry"
+      ],
+      "references": [
+        "DeskObjectKind",
+        "M1DeskObject"
+      ]
+    },
+    {
+      "path": "AMLInvestigation/Assets/Editor/M1ProjectSetup.cs",
+      "lines": 165,
+      "sha256": "F23083647109610F9498306C4A8D0D0643FFBC6E6AB4BDD3B20447965AB527BD",
+      "declares": [
+        "M1ProjectSetup"
+      ],
+      "references": [
+        "M1BankGeometry",
+        "M1DeskController",
+        "M1Diagnostics"
+      ]
+    },
+    {
+      "path": "AMLInvestigation/Assets/Editor/M2PaperUI.cs",
+      "lines": 126,
+      "sha256": "5B4E2CA631F7663D2352B05A0B91DFA7B29FD037155C338438360ECF984E5128",
+      "declares": [
+        "M2PaperUI"
+      ],
+      "references": [
+        "M2CasePresenter"
+      ]
+    },
+    {
+      "path": "AMLInvestigation/Assets/Editor/M2ProjectSetup.cs",
+      "lines": 154,
+      "sha256": "75D4DCF2B1AE521528E801E8CF102F3333F99E5657AAF74409198ACE1E15E476",
+      "declares": [
+        "M2ProjectSetup"
+      ],
+      "references": [
+        "Disposition",
+        "M1DeskController",
+        "M1Diagnostics",
+        "M2CasePresenter",
+        "M2Diagnostics",
+        "M2Investigation",
+        "M2PaperUI",
+        "ScenarioAsset"
+      ]
+    },
+    {
+      "path": "AMLInvestigation/Assets/Editor/M3ProjectSetup.cs",
+      "lines": 232,
+      "sha256": "1CEC93F24E125BC9DBCC38A3754FB26CAA2896F2014BEE4B22BA0121C78110D6",
+      "declares": [
+        "M3ProjectSetup"
+      ],
+      "references": [
+        "M2CasePresenter",
+        "M2Diagnostics",
+        "M2ProjectSetup",
+        "M3DeskTools",
+        "M3Diagnostics",
+        "M3Ledger",
+        "ScenarioAsset"
+      ]
+    },
+    {
+      "path": "AMLInvestigation/Assets/Editor/M4ProjectSetup.cs",
+      "lines": 101,
+      "sha256": "80EF9DE11371ECEE80E3BA0926ED02C51A03B7863D1D170F9210F88FFB8A7F1C",
+      "declares": [
+        "M4ProjectSetup"
+      ],
+      "references": [
+        "M2CasePresenter",
+        "M2ProjectSetup",
+        "M3ProjectSetup",
+        "RecordReloadProbe",
+        "ScenarioAsset",
+        "TrainingRecordBook"
+      ]
+    },
+    {
+      "path": "AMLInvestigation/Assets/Editor/M5ProjectSetup.cs",
+      "lines": 177,
+      "sha256": "D35430892E8BDE9E883D0CDB4AD0EC8D6D9A8EE7A1DFD6AA43645172FDF07F15",
+      "declares": [
+        "M5ProjectSetup"
+      ],
+      "references": [
+        "BranchShift",
+        "LedgerColumns",
+        "M2CasePresenter",
+        "M2ProjectSetup",
+        "M3ProjectSetup",
+        "M4ProjectSetup"
+      ]
+    },
+    {
+      "path": "AMLInvestigation/Assets/Editor/M6FeedbackSetup.cs",
+      "lines": 35,
+      "sha256": "082672EE07D46E23F4BC54826BA1DAC28AB0AECC1C11F8BE0DA5E66B1E9E014A",
+      "declares": [
+        "M6FeedbackSetup"
+      ],
+      "references": [
+        "M2CasePresenter",
+        "M3ProjectSetup"
+      ]
+    },
+    {
+      "path": "AMLInvestigation/Assets/Editor/M6LedgerSetup.cs",
+      "lines": 24,
+      "sha256": "91E928895AC02B57F924291356676D3863C57A191F8B5F557B5A119294E6CD66",
+      "declares": [
+        "M6LedgerSetup"
+      ],
+      "references": [
+        "M2CasePresenter",
+        "M3ProjectSetup"
+      ]
+    },
+    {
+      "path": "AMLInvestigation/Assets/Editor/M6PracticeSetup.cs",
+      "lines": 68,
+      "sha256": "497CD5F0684320322B6193F61BF9B22E46FB42856B31187F629F1CD29713652B",
+      "declares": [
+        "M6PracticeSetup"
+      ],
+      "references": [
+        "BranchShift",
+        "M2CasePresenter",
+        "M3ProjectSetup",
+        "M4ProjectSetup",
+        "M6Cases",
+        "ScenarioAsset"
+      ]
+    },
+    {
+      "path": "AMLInvestigation/Assets/Editor/M6ProjectSetup.cs",
+      "lines": 35,
+      "sha256": "521B3733D44A337E0CD35A713F3AF81987C78A019DFB0A19F8A666C2BF7927D5",
+      "declares": [
+        "M6ProjectSetup"
+      ],
+      "references": [
+        "M2CasePresenter",
+        "M2ProjectSetup",
+        "M3ProjectSetup",
+        "M6Cases",
+        "M6FeedbackSetup",
+        "M6LedgerSetup",
+        "M6PracticeSetup",
+        "ScenarioAsset"
+      ]
+    },
+    {
+      "path": "AMLInvestigation/Assets/Editor/M7ProjectSetup.cs",
+      "lines": 66,
+      "sha256": "DAFA0745BD7567AB741DBFE2E332A3EDADE972148E4A4EAFF7DE987E1AA7116C",
+      "declares": [
+        "M7ProjectSetup"
+      ],
+      "references": [
+        "BranchShift",
+        "M2CasePresenter",
+        "M2ProjectSetup",
+        "M3ProjectSetup"
+      ]
+    },
+    {
+      "path": "AMLInvestigation/Assets/Editor/M8ProjectSetup.cs",
+      "lines": 83,
+      "sha256": "C917C12E98232EF801E8F8886D1CA0F597CE7EA44F54A239E1B46A6D340F42F8",
+      "declares": [
+        "M8ProjectSetup"
+      ],
+      "references": [
+        "M2CasePresenter",
+        "M2ProjectSetup",
+        "M3ProjectSetup",
+        "M4ProjectSetup",
+        "M8Cases",
+        "M8TransactionEvidence",
+        "ScenarioAsset"
+      ]
+    },
+    {
+      "path": "AMLInvestigation/Assets/Editor/M9ProjectSetup.cs",
+      "lines": 112,
+      "sha256": "6D528EE7D25F1FC46792B520C4C642692D8DBAC0787E2CD37185283A4C492F5D",
+      "declares": [
+        "M9ProjectSetup"
+      ],
+      "references": [
+        "BranchShift",
+        "M2CasePresenter",
+        "M2ProjectSetup",
+        "M3ProjectSetup",
+        "M4ProjectSetup",
+        "M9Diagnostics",
+        "M9HomeMenu"
+      ]
+    },
+    {
+      "path": "AMLInvestigation/Assets/Editor/ProjectSetup.cs",
+      "lines": 49,
+      "sha256": "13BFA7FB62D09231CFE11C7E4716FBD4D100BECA6F3EE50C362884ABF63AF884",
+      "declares": [
+        "ProjectSetup"
+      ],
+      "references": [
+        "RuntimeSmoke",
+        "ScenarioAsset",
+        "ScenarioCatalog",
+        "TerminalUI"
+      ]
+    }
+  ]
+}

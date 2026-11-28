@@ -1,5 +1,16 @@
 # Implementation ledger — approved FYP plan, 21 October 2026
 
+28 November architecture stage1: authored SYSTEM_ARCHITECTURE.md, standalone
+PNG/SVG/Mermaid diagrams and source/scene inventories based on ee9b281 (71C# files,
+15saved scenes). Clearly separates logical Core/UI grouping from default runtime
+assembly and direct Core file I/O. Identifies duplicate Resume preparation and M12
+runner launch duplication as bounded proposals; no refactor performed. Fetch confirmed
+new remote M12 and main both b5c4885; common ancestor8709260, other clone's ca2040b
+unpublished doc commit preserved. Integration plan retains both histories and pushes
+only M12 after review/refactor/regression. No Unity/player reruns, no push/merge.
+Owner defers Notebook miss to risk record. Source hashes and document/image/link
+validation are documentation evidence, not new runtime acceptance.
+
 28 November M12 pointer investigation: bounded original e9bc2042 runs and fixed
 observation-only binary4 runs passed; old Notebook OpenCount miss not reproduced.
 Added opt-in memory trace with failure-only export and one explicit success reference,

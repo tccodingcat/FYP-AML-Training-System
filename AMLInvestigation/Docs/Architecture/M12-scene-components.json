@@ -1,0 +1,107 @@
+{
+  "baseline": "ee9b281",
+  "scene": "Assets/Scenes/M12DeskFocus.unity",
+  "method": "Count exact m_Script GUID references from tracked script metadata; excludes runtime-added components and engine/package components.",
+  "components": [
+    {
+      "script": "BranchShift.cs",
+      "guid": "683d9acc39924c345ad53f066ab44092",
+      "serializedInstances": 1
+    },
+    {
+      "script": "LedgerColumns.cs",
+      "guid": "e6a1bf8ff00d57547a1fd8b1ac5752db",
+      "serializedInstances": 35
+    },
+    {
+      "script": "M11ButtonHover.cs",
+      "guid": "339604d7d33cb71478b41720d6745457",
+      "serializedInstances": 34
+    },
+    {
+      "script": "M11HomeRecords.cs",
+      "guid": "5e071160ca633a34aa8bd9e1f1b2c775",
+      "serializedInstances": 1
+    },
+    {
+      "script": "M11HomeShell.cs",
+      "guid": "906c8b44b856c3548a0f2065ea38fb1c",
+      "serializedInstances": 1
+    },
+    {
+      "script": "M11SaveSlotCard.cs",
+      "guid": "f5257287980004c4aa46f887ffe9d6bc",
+      "serializedInstances": 19
+    },
+    {
+      "script": "M11SettingsPanel.cs",
+      "guid": "af9a0a8d52225aa44b915f23c11e78bb",
+      "serializedInstances": 1
+    },
+    {
+      "script": "M11SlotPanel.cs",
+      "guid": "79d01fe7ed9ef7d4182429a96ab1b4a1",
+      "serializedInstances": 1
+    },
+    {
+      "script": "M12DeskFocus.cs",
+      "guid": "6c2120d37d4c5964180c5f5d1c73d2e0",
+      "serializedInstances": 1
+    },
+    {
+      "script": "M12Diagnostics.cs",
+      "guid": "701770d73cf4d8d4dbfe26302d86dfce",
+      "serializedInstances": 1
+    },
+    {
+      "script": "M12Visuals.cs",
+      "guid": "4e164c9d1d6915141a974aedabd605f2",
+      "serializedInstances": 1
+    },
+    {
+      "script": "M1DeskController.cs",
+      "guid": "c7c0c246009d14848af08bdb0aff3f1f",
+      "serializedInstances": 1
+    },
+    {
+      "script": "M1DeskObject.cs",
+      "guid": "17e0937eceb379b49893ca1514fd8528",
+      "serializedInstances": 3
+    },
+    {
+      "script": "M2CasePresenter.cs",
+      "guid": "aba28a1a06b885642b33c437aba1703d",
+      "serializedInstances": 1
+    },
+    {
+      "script": "M3DeskTools.cs",
+      "guid": "ffe1321767248a54fadd3b80f5df47ab",
+      "serializedInstances": 1
+    },
+    {
+      "script": "M3Diagnostics.cs",
+      "guid": "64d3f28c5ce819a458c24e66af1e9d2f",
+      "serializedInstances": 1
+    },
+    {
+      "script": "M8TransactionEvidence.cs",
+      "guid": "e71627ab1040fca44a2d33940990504c",
+      "serializedInstances": 1
+    },
+    {
+      "script": "M9HomeMenu.cs",
+      "guid": "b1f32e9cc0523684ab95fae11e5c4f46",
+      "serializedInstances": 1
+    },
+    {
+      "script": "RecordReloadProbe.cs",
+      "guid": "23c805deb9b1ff74eb59601c59af83df",
+      "serializedInstances": 1
+    },
+    {
+      "script": "TrainingRecordBook.cs",
+      "guid": "4c404a6e67c8c6d4cb70c8fdbe2f7665",
+      "serializedInstances": 1
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1100" viewBox="0 0 1440 1100">
+<rect width="1440" height="1100" fill="#f7f8f8"/>
+<text x="48" y="59" font-family="Segoe UI, sans-serif" font-size="34" font-weight="700" fill="#18313a">M12 system architecture</text>
+<text x="48" y="91" font-family="Segoe UI, sans-serif" font-size="19" font-weight="400" fill="#51666c">Implemented snapshot ee9b281  |  28 Nov 2026  |  logical groups, not separate runtime assemblies</text>
+<rect x="48" y="130" width="420" height="140" rx="12" fill="#eaf1f7" stroke="#b8c8cc" stroke-width="2"/>
+<text x="68" y="168" font-family="Segoe UI, sans-serif" font-size="23" font-weight="700" fill="#18313a">Editor-only tooling</text>
+<text x="68" y="203" font-family="Segoe UI, sans-serif" font-size="18" font-weight="400" fill="#51666c">M12ProjectSetup / M12PolishSetup</text>
+<text x="68" y="231" font-family="Segoe UI, sans-serif" font-size="18" font-weight="400" fill="#51666c">Prepare forks saved M11; BuildSaved</text>
+<text x="68" y="259" font-family="Segoe UI, sans-serif" font-size="18" font-weight="400" fill="#51666c">builds the existing M12 scene.</text>
+<rect x="610" y="130" width="780" height="140" rx="12" fill="#eaf1f7" stroke="#b8c8cc" stroke-width="2"/>
+<text x="630" y="168" font-family="Segoe UI, sans-serif" font-size="23" font-weight="700" fill="#18313a">Saved scene and assets</text>
+<text x="630" y="203" font-family="Segoe UI, sans-serif" font-size="18" font-weight="400" fill="#51666c">M12DeskFocus.unity + scenario ScriptableObjects + .meta GUID wiring</text>
+<text x="630" y="231" font-family="Segoe UI, sans-serif" font-size="18" font-weight="400" fill="#51666c">Scenario IDs: M6-L1 / P-CLOSE / P-REQUEST; rule version M8.0</text>
+<text x="630" y="259" font-family="Segoe UI, sans-serif" font-size="18" font-weight="400" fill="#51666c">Account labels: A101 / P301 / P401. Historical scenes retained.</text>
+<polyline points="468,196 610,196" fill="none" stroke="#116b69" stroke-width="3" stroke-dasharray="8 7"/>
+<polygon points="610,196 598.0,201.0 598.0,191.0" fill="#116b69"/>
+<text x="480" y="176" font-family="Segoe UI, sans-serif" font-size="16" font-weight="400" fill="#51666c">writes M12</text>
+<polyline points="1000,270 1000,320" fill="none" stroke="#116b69" stroke-width="3" stroke-dasharray="8 7"/>
+<polygon points="1000,320 995.0,308.0 1005.0,308.0" fill="#116b69"/>
+<rect x="48" y="320" width="1342" height="210" rx="12" fill="#e7f2ef" stroke="#b8c8cc" stroke-width="2"/>
+<text x="68" y="361" font-family="Segoe UI, sans-serif" font-size="25" font-weight="700" fill="#18313a">Unity runtime presentation  /  Assembly-CSharp</text>
+<rect x="68" y="385" width="405" height="123" rx="12" fill="white" stroke="#b8c8cc" stroke-width="2"/>
+<text x="88" y="423" font-family="Segoe UI, sans-serif" font-size="23" font-weight="700" fill="#18313a">Presenter and desk</text>
+<text x="88" y="458" font-family="Segoe UI, sans-serif" font-size="18" font-weight="400" fill="#51666c">M2CasePresenter / M1DeskController</text>
+<text x="88" y="486" font-family="Segoe UI, sans-serif" font-size="18" font-weight="400" fill="#51666c">Ledger, Notebook, pin / link UI</text>
+<rect x="514" y="385" width="405" height="123" rx="12" fill="white" stroke="#b8c8cc" stroke-width="2"/>
+<text x="534" y="423" font-family="Segoe UI, sans-serif" font-size="23" font-weight="700" fill="#18313a">Home, slots and records</text>
+<text x="534" y="458" font-family="Segoe UI, sans-serif" font-size="18" font-weight="400" fill="#51666c">M9HomeMenu / M11HomeShell</text>
+<text x="534" y="486" font-family="Segoe UI, sans-serif" font-size="18" font-weight="400" fill="#51666c">TrainingRecordBook + S1 Settings</text>
+<rect x="960" y="385" width="410" height="123" rx="12" fill="white" stroke="#b8c8cc" stroke-width="2"/>
+<text x="980" y="423" font-family="Segoe UI, sans-serif" font-size="23" font-weight="700" fill="#18313a">Focus and visuals</text>
+<text x="980" y="458" font-family="Segoe UI, sans-serif" font-size="18" font-weight="400" fill="#51666c">M12DeskFocus / M12Visuals</text>
+<text x="980" y="486" font-family="Segoe UI, sans-serif" font-size="18" font-weight="400" fill="#51666c">Optional hooks preserve old scenes</text>
+<polyline points="254,530 254,595" fill="none" stroke="#116b69" stroke-width="3"/>
+<polygon points="254,595 249.0,583.0 259.0,583.0" fill="#116b69"/>
+<polyline points="719,530 719,595" fill="none" stroke="#116b69" stroke-width="3"/>
+<polygon points="719,595 714.0,583.0 724.0,583.0" fill="#116b69"/>
+<polyline points="1165,530 1165,595" fill="none" stroke="#116b69" stroke-width="3"/>
+<polygon points="1165,595 1160.0,583.0 1170.0,583.0" fill="#116b69"/>
+<rect x="48" y="595" width="415" height="158" rx="12" fill="#e7f2ef" stroke="#b8c8cc" stroke-width="2"/>
+<text x="68" y="633" font-family="Segoe UI, sans-serif" font-size="23" font-weight="700" fill="#18313a">Core: investigation</text>
+<text x="68" y="668" font-family="Segoe UI, sans-serif" font-size="18" font-weight="400" fill="#51666c">Model / M2Investigation</text>
+<text x="68" y="696" font-family="Segoe UI, sans-serif" font-size="18" font-weight="400" fill="#51666c">SessionController / PolicyEngine</text>
+<text x="68" y="724" font-family="Segoe UI, sans-serif" font-size="18" font-weight="400" fill="#51666c">Scenario and authored rule factories</text>
+<rect x="512" y="595" width="415" height="158" rx="12" fill="#e7f2ef" stroke="#b8c8cc" stroke-width="2"/>
+<text x="532" y="633" font-family="Segoe UI, sans-serif" font-size="23" font-weight="700" fill="#18313a">Core: local persistence</text>
+<text x="532" y="668" font-family="Segoe UI, sans-serif" font-size="18" font-weight="400" fill="#51666c">Save / record / slot / settings stores</text>
+<text x="532" y="696" font-family="Segoe UI, sans-serif" font-size="18" font-weight="400" fill="#51666c">Codec interfaces; direct System.IO</text>
+<text x="532" y="724" font-family="Segoe UI, sans-serif" font-size="18" font-weight="400" fill="#51666c">Format1 checkpoints and sidecars</text>
+<rect x="976" y="595" width="414" height="158" rx="12" fill="#e7f2ef" stroke="#b8c8cc" stroke-width="2"/>
+<text x="996" y="633" font-family="Segoe UI, sans-serif" font-size="23" font-weight="700" fill="#18313a">Pure C# state and clocks</text>
+<text x="996" y="668" font-family="Segoe UI, sans-serif" font-size="18" font-weight="400" fill="#51666c">M11Timeline / M12FocusFlow</text>
+<text x="996" y="696" font-family="Segoe UI, sans-serif" font-size="18" font-weight="400" fill="#51666c">Source files live in Scripts/Unity</text>
+<text x="996" y="724" font-family="Segoe UI, sans-serif" font-size="18" font-weight="400" fill="#51666c">No UnityEngine dependency</text>
+<polyline points="719,753 719,835" fill="none" stroke="#116b69" stroke-width="3"/>
+<polygon points="719,835 714.0,823.0 724.0,823.0" fill="#116b69"/>
+<text x="740" y="799" font-family="Segoe UI, sans-serif" font-size="16" font-weight="400" fill="#51666c">JSON / backups / CSV</text>
+<rect x="48" y="835" width="415" height="152" rx="12" fill="#eaf1f7" stroke="#b8c8cc" stroke-width="2"/>
+<text x="68" y="873" font-family="Segoe UI, sans-serif" font-size="23" font-weight="700" fill="#18313a">Tests and diagnostics</text>
+<text x="68" y="908" font-family="Segoe UI, sans-serif" font-size="18" font-weight="400" fill="#51666c">.NET10: Core + pure clock sources</text>
+<text x="68" y="936" font-family="Segoe UI, sans-serif" font-size="18" font-weight="400" fill="#51666c">PowerShell: standalone virtual input</text>
+<text x="68" y="964" font-family="Segoe UI, sans-serif" font-size="18" font-weight="400" fill="#51666c">Opt-in probes ship in runtime.</text>
+<rect x="512" y="835" width="415" height="152" rx="12" fill="#eaf1f7" stroke="#b8c8cc" stroke-width="2"/>
+<text x="532" y="873" font-family="Segoe UI, sans-serif" font-size="23" font-weight="700" fill="#18313a">Local data root</text>
+<text x="532" y="908" font-family="Segoe UI, sans-serif" font-size="18" font-weight="400" fill="#51666c">Attempts / Saves / SaveSlots / Exports</text>
+<text x="532" y="936" font-family="Segoe UI, sans-serif" font-size="18" font-weight="400" fill="#51666c">Device settings + participant identity</text>
+<text x="532" y="964" font-family="Segoe UI, sans-serif" font-size="18" font-weight="400" fill="#51666c">Completed records != draft saves</text>
+<rect x="976" y="835" width="414" height="152" rx="12" fill="white" stroke="#b8c8cc" stroke-width="2"/>
+<text x="996" y="873" font-family="Segoe UI, sans-serif" font-size="23" font-weight="700" fill="#18313a">Preserved boundaries</text>
+<text x="996" y="908" font-family="Segoe UI, sans-serif" font-size="18" font-weight="400" fill="#51666c">No new architecture implemented</text>
+<text x="996" y="936" font-family="Segoe UI, sans-serif" font-size="18" font-weight="400" fill="#51666c">No rules / save format changes</text>
+<text x="996" y="964" font-family="Segoe UI, sans-serif" font-size="18" font-weight="400" fill="#51666c">Physical acceptance still pending.</text>
+<polyline points="254,835 254,753" fill="none" stroke="#51666c" stroke-width="3" stroke-dasharray="8 7"/>
+<polygon points="254,753 259.0,765.0 249.0,765.0" fill="#51666c"/>
+<text x="48" y="1038" font-family="Segoe UI, sans-serif" font-size="18" font-weight="400" fill="#51666c">Solid: runtime dependency / file access. Dashed: build, scene composition or test relation.</text>
+<text x="48" y="1067" font-family="Segoe UI, sans-serif" font-size="17" font-weight="400" fill="#51666c">Source: tracked C# and saved-scene GUID inventory. Detail and coupling map: Docs/SYSTEM_ARCHITECTURE.md.</text>
+</svg>

@@ -2,6 +2,8 @@
 
 ## Current baseline
 
+Current stage1 delivery: [system architecture](SYSTEM_ARCHITECTURE.md), [rendered diagram](Architecture/M12-system-architecture.png) and [bounded refactor/Git plan](M12-refactor-and-git-plan.md), based on ee9b281. Owner requested architecture review before refactor and selective push to new remote M12. Fetch confirmed origin/main=origin/M12=b5c4885; the other local clone has unpublished ca2040b. Neither main nor that clone was changed. No implementation/refactor/push has occurred in this documentation step. Notebook's old unknown miss is deferred as a risk, with no expanded tests.
+
 Latest investigation: [M12 Notebook pointer report](M12-pointer-investigation.md). Original e9bc204 binary2 probes and fixed observation-only binary4 probes passed without reproducing the historical miss. Added opt-in failure-only diagnostic buffer and one explicit successful Notebook trace; normal player input/guards unchanged. Cause remains unknown, no player fix/RED→GREEN claimed. Probe batch reuse is now rejected to preserve evidence. Core96/0,27 guards+pin, diagnostic build0/0. Keep physical rapid-click acceptance pending.
 
 M12 continues completed M11 `fd85e0b` in the existing isolated branch `codex/m11-home-slots`. The owner approved the three concepts and M12 brief, explicitly authorizing this next milestone before outstanding M11 physical acceptance. Read [M12 implementation](M12-desk-focus.md), [final tests](M12-test-report.md), [execution ledger](M12-progress.md) and [approved brief](M12-design-brief.md). The original main checkout and remote are retained. **Do not push or merge without owner approval.**
@@ -51,5 +53,5 @@ Rerun relevant gates when behavior changes. Latest harness uses virtual input; p
 
 Owner delivery preference: give progress text plus actual game screenshots in chat and a local handoff document. Current delivery: [M12 Project leader handoff](M12-project-leader-handover.md). Follow AI_WORKFLOW.md for format, evidence limits and authorized cross-session reporting.
 
-Read TASKS.md, M12-desk-focus.md and M12-test-report.md first. Next gate is owner physical acceptance of M12 and retained M11 behaviors; M12 was explicitly approved despite that earlier pending gate. No further milestone is inferred. The historical full-marks explanation remains a separate backlog item; derive it from current rules/tests. Level2 integration, additional settings, rubric changes and extensive3D polish need separate scope approval.
+Read TASKS.md, SYSTEM_ARCHITECTURE.md and M12-refactor-and-git-plan.md first. Next gate is Project leader's architecture/plan review, followed by the owner's requested bounded refactor and selective push to M12; do not start those later steps in the stage1 handoff. Physical acceptance remains a separate pending item. No new feature milestone is inferred. The historical full-marks explanation remains separate. Level2 integration, additional settings, rubric changes and extensive3D polish remain outside this scope.
 

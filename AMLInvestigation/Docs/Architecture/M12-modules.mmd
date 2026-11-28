@@ -1,0 +1,38 @@
+flowchart TD
+  subgraph EditorAssembly["Editor-only tooling / Assembly-CSharp-Editor"]
+    Editor["4. Assets/Editor: milestone builders"]
+  end
+  Scene["Saved M12 scene + ScriptableObjects + .meta GUIDs"]
+  subgraph RuntimeAssembly["Runtime / Assembly-CSharp — logical groups, no project asmdef"]
+    UI["1. Scripts/Unity: presenter, desk, Home, Records, slots, focus"]
+    Domain["2. Scripts/Core: model, investigation, policy, scenario factories"]
+    Storage["3. Scripts/Core: save/record/index/settings stores + codec interfaces"]
+    Clocks["Pure C# clocks in Scripts/Unity: M11Timeline + M12FocusFlow"]
+    Diagnostics["Opt-in Unity diagnostics; shipped components, not a test assembly"]
+  end
+  Engine["UnityEngine / uGUI-TMP / Input System / URP"]
+  IO["System.IO: local JSON files and CSV exports"]
+  Tests["Tests: .NET 10 source-linked harness + PowerShell player runners"]
+  Editor --> UI
+  Editor --> Domain
+  Editor --> Engine
+  Editor -. writes only selected milestone .-> Scene
+  Scene -. serialized composition .-> UI
+  UI --> Domain
+  UI --> Storage
+  UI --> Clocks
+  UI --> Engine
+  Storage --> Domain
+  Storage --> IO
+  Diagnostics --> UI
+  Diagnostics --> Engine
+  Tests -. source-link .-> Domain
+  Tests -. source-link .-> Storage
+  Tests -. source-link .-> Clocks
+  Tests -. standalone flags / virtual input .-> Diagnostics
+  classDef start fill:#339af0,color:#fff,stroke:#1c7ed6
+  classDef next fill:#9775fa,color:#fff,stroke:#7950f2
+  classDef last fill:#e9ecef,color:#18252c,stroke:#adb5bd
+  class UI,Domain start
+  class Storage,Clocks next
+  class Editor,Scene,Engine,IO,Tests,Diagnostics last

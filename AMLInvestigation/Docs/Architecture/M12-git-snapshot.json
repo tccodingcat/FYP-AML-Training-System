@@ -1,0 +1,21 @@
+{
+  "date": "2026-11-28",
+  "sourceBaseline": "ee9b281ce98ad5789f3609703eff542c46935af2",
+  "sourceBranch": "codex/m11-home-slots",
+  "gitCommonDir": "C:/Users/tc/OneDrive/Documents/ChatGPT/Fyp prototypr/.git",
+  "localMain": "87092609d68b9ede507ac2c5a10a674fce2eebf0",
+  "fetchedRemoteMain": "b5c48857cb8b2a317c46cfc7337e2196e8a02bab",
+  "fetchedRemoteM12": "b5c48857cb8b2a317c46cfc7337e2196e8a02bab",
+  "otherCloneMain": "ca2040b81b47184f6850fc052de52702835df9f9",
+  "sourceRemoteMergeBase": "87092609d68b9ede507ac2c5a10a674fce2eebf0",
+  "sourceAheadRemoteBehind": [
+    7,
+    1
+  ],
+  "scope": "Stage1 documentation/source inspection only; fetch --no-tags completed, no merge/refactor/push.",
+  "assetsAsmdefCount": 0,
+  "savedSceneCount": 15,
+  "trackedExcludedCandidates": 0,
+  "sourceReachableHistoryExcludedCandidates": 0,
+  "candidatePattern": "Library|Temp|Builds|TestEvidence|UserSettings|Logs|bin|obj directories; docx/pdf/pptx/xlsx suffixes; not a comprehensive privacy scan."
+}
